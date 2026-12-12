@@ -50,7 +50,7 @@ function installPool(query) {
   };
 }
 
-test("lists only stores scoped to the authenticated workspace", async () => {
+test("lists stores on a same-origin GET without an Origin header", async () => {
   const oldDb = process.env.DATABASE_URL;
   process.env.DATABASE_URL = "postgresql://test";
   const pool = installPool((sql, params) => {
@@ -66,13 +66,31 @@ test("lists only stores scoped to the authenticated workspace", async () => {
   });
   try {
     const res = response();
-    await handler(request("GET"), res);
+    await handler(request("GET", {}, {
+      origin: undefined,
+      "sec-fetch-site": "same-origin",
+    }), res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.stores[0].store_domain, "example.com");
   } finally {
     pool.restore();
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
   }
+});
+
+test("rejects origin-less GET requests without same-origin Fetch Metadata", async () => {
+  const res = response();
+  await handler(request("GET", {}, { origin: undefined }), res);
+  assert.equal(res.statusCode, 403);
+});
+
+test("rejects origin-less state-changing requests", async () => {
+  const res = response();
+  await handler(request("POST", { store_url: "https://example.com" }, {
+    origin: undefined,
+    "sec-fetch-site": "same-origin",
+  }), res);
+  assert.equal(res.statusCode, 403);
 });
 
 test("adds a normalized HTTPS competitor to the authenticated workspace", async () => {
