@@ -4,11 +4,13 @@ import EdgeTouch from "./components/EdgeTouch";
 import AlertiLanding from "./alerti/AlertiLanding";
 import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
+import StoresPage from "./alerti/StoresPage";
 import CrewChat from "./alerti/CrewChat";
 import AlertiIsland from "./alerti/AlertiIsland";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
+import "./alerti/stores.css";
 import Home, { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
@@ -27,11 +29,6 @@ import "./alerti/topic-pages.css";
 import "./alerti/crew-chat.css";
 import "./alerti/landing.css";
 
-/**
- * The main site already uses <Reveal> in places; this adds the same
- * data-motion vocabulary to everything else, and re-runs on every route
- * change so a new page's blocks are observed too.
- */
 function MotionRoot() {
   const { pathname } = useLocation();
   useScrollMotion([pathname]);
@@ -48,8 +45,9 @@ export default function App() {
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
         <Route path="/alerti/app" element={<Workspace />}>
           <Route index element={<WorkspacePlaceholder />} />
+          <Route path="stores" element={<StoresPage />} />
           <Route path="crew" element={<CrewChat />} />
-          {["stores", "products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
+          {["products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

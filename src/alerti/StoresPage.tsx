@@ -1,0 +1,106 @@
+import { useCallback, useEffect, useState } from "react";
+import type { FormEvent } from "react";
+import { Icon } from "../components/Icon";
+
+type Store = {
+  id: string;
+  store_url: string;
+  store_domain: string;
+  platform: string;
+  status: string;
+  created_at: string;
+};
+
+export default function StoresPage() {
+  const [stores, setStores] = useState<Store[]>([]);
+  const [url, setUrl] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [removing, setRemoving] = useState<string | null>(null);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+
+  const loadStores = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      const response = await fetch("/api/alerti/stores", { credentials: "same-origin" });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to load competitor stores.");
+      setStores(Array.isArray(payload.stores) ? payload.stores : []);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to load competitor stores.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => { void loadStores(); }, [loadStores]);
+
+  async function addStore(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/alerti/stores", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ store_url: url.trim() }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to add this competitor.");
+      setStores(current => [payload.store, ...current]);
+      setUrl("");
+      setNotice("Competitor saved to this private workspace. Storefront verification and monitoring are not active yet.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to add this competitor.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  async function removeStore(id: string) {
+    setRemoving(id);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/alerti/stores", {
+        method: "DELETE",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to remove this competitor.");
+      setStores(current => current.filter(store => store.id !== id));
+      setNotice("Competitor removed from this workspace.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to remove this competitor.");
+    } finally {
+      setRemoving(null);
+    }
+  }
+
+  return <section className="alerti-stores-page">
+    <div className="alerti-stores-heading">
+      <div><span className="crew-overline">COMPETITOR MONITORING</span><h1>Stores<span>.</span></h1><p>Add public Shopify storefronts you want Alerti to watch.</p></div>
+      <span className="alerti-stores-count">{stores.length} / 10 stores</span>
+    </div>
+    <div className="alerti-stores-panel">
+      <div className="alerti-stores-panel__intro"><span className="alerti-stores-icon"><Icon name="plus" size={19} /></span><div><h2>Add a competitor</h2><p>Enter the public website of a Shopify competitor. Do not add your own store unless it is also a competitor you want to track.</p></div></div>
+      <form className="alerti-store-form" onSubmit={addStore}>
+        <label htmlFor="alerti-store-url">Competitor storefront URL</label>
+        <div className="alerti-store-form__row"><input id="alerti-store-url" type="url" inputMode="url" placeholder="https://competitor.com" value={url} onChange={event => setUrl(event.target.value)} required maxLength={2048} /><button type="submit" disabled={saving || stores.length >= 10}>{saving ? "Saving..." : "Add competitor"} <Icon name="arrow" size={15} /></button></div>
+        <small>Public HTTPS domains only. Maximum 10 stores in this beta workspace.</small>
+      </form>
+    </div>
+    {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
+    {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
+    <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>Only stores saved in this browser workspace appear here.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
+    {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first Shopify competitor above. Alerti will save it privately to this workspace.</p></div> :
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>Shopify · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">Pending verification</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id} aria-label={`Remove ${store.store_domain}`}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Saving a URL does not start monitoring. Storefront compatibility and monitoring will be connected in the next milestone.</p>
+  </section>;
+}
