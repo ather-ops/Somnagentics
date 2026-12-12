@@ -34,7 +34,14 @@ export async function getAlertiWorkspaceId(req, client) {
 
 export function isAlertiSameOrigin(req) {
   const origin = req.headers?.origin;
-  if (!origin) return false;
+
+  // Browsers commonly omit Origin on same-origin GET requests. Only allow
+  // that case when Fetch Metadata explicitly identifies the request as same-origin.
+  if (!origin) {
+    return req.method === "GET" &&
+      req.headers?.["sec-fetch-site"] === "same-origin";
+  }
+
   try {
     const parsed = new URL(origin);
     const host = req.headers?.host;
