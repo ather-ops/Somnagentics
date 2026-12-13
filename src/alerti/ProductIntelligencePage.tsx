@@ -166,7 +166,7 @@ export default function ProductIntelligencePage() {
   return <section className="alerti-products-page">
     <header className="alerti-products-heading">
       <div><span className="alerti-overline">COMPETITIVE INTELLIGENCE</span><h1>Product intelligence<span>.</span></h1><p>Track competitor products, observed prices and stock changes over time.</p></div>
-      <button type="button" className="alerti-products-refresh" onClick={() => void loadProducts()} disabled={loading}><Icon name="refresh" size={15} /> Refresh data</button>
+      <button type="button" className="alerti-products-refresh" onClick={() => void loadProducts()} disabled={loading}><Icon name="search" size={15} /> Refresh data</button>
     </header>
 
     <div className="alerti-products-stats">
