@@ -17,6 +17,56 @@ function send(res, status, body) {
   return res.status(status).json(body);
 }
 
+export function isValidReportEmail(email) {
+  return typeof email === "string" && email.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+async function sendSetupEmail({ to, stores, verifiedCount }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.ALERTI_FROM_EMAIL;
+  if (!apiKey || !from) {
+    return { sent: false, message: "Email delivery is not configured yet. Add RESEND_API_KEY and ALERTI_FROM_EMAIL in Vercel." };
+  }
+
+  const allVerified = verifiedCount === stores.length;
+  const subject = allVerified
+    ? "Alerti: competitor store setup successful"
+    : "Alerti: competitor store verification summary";
+  const storeLines = stores.map(store =>
+    `- ${store.store_domain}: ${store.status === "active" && store.platform === "shopify" ? "Shopify verified" : "Needs attention"}`
+  );
+  const text = [
+    allVerified ? "Your Alerti competitor store setup was successful." : "Alerti finished checking your competitor stores. Some stores need attention.",
+    "",
+    `Verified: ${verifiedCount} of ${stores.length}`,
+    "",
+    "Store results:",
+    ...storeLines,
+    "",
+    "You can return to your Alerti workspace to manage your competitor list.",
+    "This email was sent because you added this address as your Alerti report recipient.",
+  ].join("\n");
+
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ from, to: [to], subject, text }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) {
+      return { sent: false, message: "Email provider rejected the message. Check the Resend sender configuration." };
+    }
+    return { sent: true, message: "Setup email sent." };
+  } catch {
+    return { sent: false, message: "Email provider could not be reached. Store verification results were saved." };
+  }
+}
+
 function normalizeStoreUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return null;
   let parsed;
@@ -29,6 +79,24 @@ function normalizeStoreUrl(value) {
       /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) || hostname.includes(":")) return null;
   if (!hostname.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return null;
   return { storeUrl: `https://${hostname}`, domain: hostname };
+}
+
+async function verifyAndSaveStore(client, workspaceId, store) {
+  const verification = await verifyShopifyStorefront(store.store_url);
+  const updated = await client.query(
+    `UPDATE public.alerti_competitors
+        SET platform = $1,
+            status = $2,
+            verified_at = CASE WHEN $3 THEN now() ELSE NULL END,
+            last_verification_at = now(),
+            verification_error = $4,
+            updated_at = now()
+      WHERE id = $5 AND workspace_id = $6
+      RETURNING id, store_url, store_domain, platform, status, created_at,
+                verified_at, last_verification_at, verification_error`,
+    [verification.platform, verification.verified ? "active" : "error", verification.verified, verification.error, store.id, workspaceId],
+  );
+  return updated.rows[0];
 }
 
 export async function handler(req, res) {
@@ -73,7 +141,7 @@ export async function handler(req, res) {
 
     if (req.method === "POST" && req.body?.action === "save-recipient") {
       const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
-      if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (!isValidReportEmail(email)) {
         return send(res, 400, { error: "Enter a valid email address for monitoring reports." });
       }
       await client.query(
@@ -85,39 +153,46 @@ export async function handler(req, res) {
       return send(res, 200, { ok: true, report_email: email, message: "Report recipient saved to this private workspace." });
     }
 
-    if (req.method === "POST" && req.body?.action === "verify") {
-      const id = req.body?.id;
-      if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) {
-        return send(res, 400, { error: "A valid store ID is required." });
+    if (req.method === "POST" && req.body?.action === "verify-all") {
+      const [workspace, result] = await Promise.all([
+        client.query(
+          "SELECT report_email FROM public.alerti_anonymous_workspaces WHERE id = $1 LIMIT 1",
+          [workspaceId],
+        ),
+        client.query(
+          `SELECT id, store_url, store_domain, platform, status, created_at
+             FROM public.alerti_competitors
+            WHERE workspace_id = $1
+            ORDER BY created_at DESC`,
+          [workspaceId],
+        ),
+      ]);
+      const recipient = workspace.rows[0]?.report_email || "";
+      if (!isValidReportEmail(recipient)) {
+        return send(res, 400, { error: "Save a valid report email before verifying your stores." });
       }
-      const selected = await client.query(
-        `SELECT id, store_url FROM public.alerti_competitors
-          WHERE id = $1 AND workspace_id = $2 LIMIT 1`,
-        [id, workspaceId],
-      );
-      if (!selected.rowCount) return send(res, 404, { error: "Store not found in this workspace." });
+      if (!result.rowCount) return send(res, 400, { error: "Add at least one competitor store before verification." });
 
-      const verification = await verifyShopifyStorefront(selected.rows[0].store_url);
-      const updated = await client.query(
-        `UPDATE public.alerti_competitors
-            SET platform = $1,
-                status = $2,
-                verified_at = CASE WHEN $3 THEN now() ELSE NULL END,
-                last_verification_at = now(),
-                verification_error = $4,
-                updated_at = now()
-          WHERE id = $5 AND workspace_id = $6
-          RETURNING id, store_url, store_domain, platform, status, created_at,
-                    verified_at, last_verification_at, verification_error`,
-        [verification.platform, verification.verified ? "active" : "error", verification.verified, verification.error, id, workspaceId],
-      );
+      const verifiedStores = [];
+      for (const store of result.rows) {
+        verifiedStores.push(await verifyAndSaveStore(client, workspaceId, store));
+      }
+      const verifiedCount = verifiedStores.filter(store =>
+        store.status === "active" && store.platform === "shopify"
+      ).length;
+      const email = await sendSetupEmail({
+        to: recipient,
+        stores: verifiedStores,
+        verifiedCount,
+      });
       return send(res, 200, {
         ok: true,
-        verified: verification.verified,
-        store: updated.rows[0],
-        message: verification.verified
-          ? "Shopify storefront verified. Product discovery can now be enabled."
-          : "This storefront could not be verified as a public Shopify catalogue.",
+        stores: verifiedStores,
+        total_count: verifiedStores.length,
+        verified_count: verifiedCount,
+        email_sent: email.sent,
+        email_message: email.message,
+        message: `${verifiedCount} of ${verifiedStores.length} competitor stores verified.`,
       });
     }
 
