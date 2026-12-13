@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { ALERTI_TOPICS } from "./topics";
-import { crewWelcome } from "./crewKnowledge";
 import { useScrollMotion, useParallax } from "../components/Motion";
 import MotionText from "../components/MotionText";
 import Wordmark from "./Wordmark";
@@ -86,12 +85,12 @@ const FAQ = [
   { q: "Which stores can it monitor?", a: "The intended scope is publicly accessible Shopify product catalogs. It is not a login integration, so private or password-protected stores are out of scope." },
   { q: "How often would checks run?", a: "Scheduling is planned to let you choose a cadence. Available intervals, limits and delivery times have not been announced, and no check runs in this preview." },
   { q: "What happens to my data?", a: "The plan is public product information only — no customer data, no logins. Nothing you type into this preview is sent to a server, and the AI backend is not connected." },
-  { q: "Can crew configure Alerti for me?", a: "Not yet. crew answers from the published product copy only and cannot add a store, change a schedule or send an alert." },
+  { q: "How do I get started?", a: "Open your workspace, add a public competitor storefront URL, and save it. Storefront verification and scheduled monitoring are being connected for beta." },
   { q: "How does Alerti differ from a price tracker?", a: "Price tracking is one planned part. Alerti is intended to combine catalog, price and stock changes with summaries and alerts, so you get the story rather than a list." },
 ];
 
 const FOOTER_GROUPS = [
-  { title: "Product", links: [["The vision", "#alerti-features"], ["How it works", "#alerti-how"], ["Workspace", "/alerti/app"], ["Meet crew", "/alerti/app/crew"]] },
+  { title: "Product", links: [["The vision", "#alerti-features"], ["How it works", "#alerti-how"], ["Workspace", "/alerti/app"], ["Competitors", "/alerti/app/stores"]] },
   { title: "Company", links: [["Atherva", "/"], ["Contact", "/contact"], ["Privacy", "/policy/privacy"]] },
 ];
 
@@ -105,20 +104,21 @@ const STAGE_PHOTO: Record<string, { src: string; alt: string }> = {
 };
 
 /* the chat mock that sits on the mesh, as in the reference */
-function ChatDemo({ slug }: { slug: string }) {
+function CatalogDemo({ slug }: { slug: string }) {
   const photo = STAGE_PHOTO[slug];
   return (
     <div className="al-shotwrap" data-motion="scale">
       <img className="al-shot" src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
       <span className="al-shot__veil" aria-hidden="true" />
-      <div className="al-chat" aria-hidden="true">
-        <div className="al-chat__row al-chat__row--in">Are you monitoring Shopify storefronts already?</div>
-        <div className="al-chat__row al-chat__row--out">Yes — two public catalogs.</div>
-        <div className="al-chat__row al-chat__row--in">Noted. I'll keep an eye on new listings and price moves for those two.</div>
-        <div className="al-chat__field">
-          <span>Ask crew about this…</span>
-          <i><Icon name="arrow" size={13} /></i>
-        </div>
+      <div className="al-insight" aria-hidden="true">
+        <span className="al-insight__tag">Illustrative monitoring</span>
+        <strong>Competitor catalog</strong>
+        <ul>
+          <li><i />Public storefront added</li>
+          <li><i />New product listings detected</li>
+          <li><i />Price and stock changes tracked</li>
+        </ul>
+        <div className="al-insight__foot">Example interface · monitoring not active</div>
       </div>
     </div>
   );
@@ -146,8 +146,6 @@ function InsightDemo() {
 export default function AlertiLanding() {
   const { hash } = useLocation();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [crewDraft, setCrewDraft] = useState("");
-  const [crewReply, setCrewReply] = useState<string | null>(null);
 
   useScrollMotion([hash]);
   useParallax();
@@ -178,7 +176,7 @@ export default function AlertiLanding() {
         </nav>
         <div className="al-nav__actions">
           <Link className="al-ghost" to="/alerti/app">Workspace</Link>
-          <Link className="al-solid" to="/alerti/app/crew">Meet crew</Link>
+          <Link className="al-solid" to="/alerti/app/stores">Add a competitor</Link>
         </div>
       </header>
 
@@ -292,7 +290,7 @@ export default function AlertiLanding() {
                 Read the full page <Icon name="arrow" size={13} />
               </Link>
             </div>
-            {stage.demo === "summary" ? <InsightDemo /> : <ChatDemo slug={stage.slug} />}
+            {stage.demo === "summary" ? <InsightDemo /> : <CatalogDemo slug={stage.slug} />}
           </article>
         ))}
       </section>
@@ -312,7 +310,7 @@ export default function AlertiLanding() {
           </ol>
           <div className="al-deploy">
             <div className="al-deploy__side" aria-hidden="true">
-              {["Overview", "Stores", "Products", "Alerts", "crew"].map((item, i) => (
+              {["Overview", "Stores", "Products", "Alerts", "Insights"].map((item, i) => (
                 <span key={item} className={i === 4 ? "is-on" : ""}>{item}</span>
               ))}
             </div>
@@ -339,15 +337,11 @@ export default function AlertiLanding() {
         <p>A monitored catalog moves quickly. Alerti is being designed to keep the useful signal in front of you, and to say plainly when it is not happening yet.</p>
         <div className="al-scale__grid" data-motion="rise">
           <div className="al-generate">
-            <span className="al-generate__kicker">Illustrative preview</span>
+            <span className="al-generate__kicker">Quick setup</span>
             <div className="al-orbs" aria-hidden="true"><i /><i /><i /></div>
-            <p className="al-generate__note">No account needed. Nothing is generated, connected or sent.</p>
-            <form className="al-generate__form" onSubmit={(event) => { event.preventDefault(); setCrewReply("This is a preview — no workspace is generated. Open the concept workspace to look around."); }}>
-              <label className="sr-only" htmlFor="al-site">A public storefront</label>
-              <input id="al-site" placeholder="yourstore.myshopify.com" value={crewDraft} onChange={(event) => setCrewDraft(event.target.value)} />
-              <button type="submit" className="al-solid">Preview it</button>
-            </form>
-            {crewReply && <p className="al-generate__reply">{crewReply}</p>}
+            <p className="al-generate__note">Add a public competitor storefront to your private Alerti workspace.</p>
+            <Link to="/alerti/app/stores" className="al-solid">Add a competitor <Icon name="arrow" size={14} /></Link>
+            <p className="al-generate__reply">Storefront verification and live monitoring are being connected for beta.</p>
           </div>
           <div className="al-scale__cards">
             {SCALE.map((card) => (
@@ -389,9 +383,9 @@ export default function AlertiLanding() {
       {/* ── closing cta ───────────────────────────────────────────── */}
       <section className="al-cta" data-motion="rise">
         <MotionText as="h2" step={40}>Give every catalog<br />a <em>second look</em></MotionText>
-        <p>Ask crew anything, or read the seven planned capabilities in full.</p>
+        <p>Set up competitor monitoring in seconds with Alerti. Add a storefront and explore the intelligence workflow.</p>
         <div className="al-cta__actions">
-          <Link to="/alerti/app/crew" className="al-solid">Meet crew <Icon name="arrow" size={14} /></Link>
+          <Link to="/alerti/app/stores" className="al-solid">Add a competitor <Icon name="arrow" size={14} /></Link>
           <Link to="/alerti/features/products" className="al-soft">Read the plan</Link>
         </div>
       </section>
@@ -419,7 +413,6 @@ export default function AlertiLanding() {
         </div>
       </footer>
 
-      <p className="sr-only">{crewWelcome}</p>
     </div>
   );
 }
