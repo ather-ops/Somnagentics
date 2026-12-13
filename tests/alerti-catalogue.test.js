@@ -87,3 +87,55 @@ test("does not bypass a blocked public product catalogue", async () => {
   });
   assert.deepEqual(result, { ok: false, error: "catalogue_access_denied" });
 });
+
+test("falls back to public Shopify product sitemaps when products.json is oversized", async () => {
+  const requested = [];
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      requested.push(url.pathname);
+      if (url.pathname === "/products.json") throw new Error("response_too_large");
+      if (url.pathname === "/sitemap.xml") {
+        return {
+          statusCode: 200,
+          headers: { "content-type": "application/xml" },
+          body: '<?xml version="1.0"?><sitemapindex><sitemap><loc>https://shop.example.com/sitemap_products_1.xml</loc></sitemap></sitemapindex>',
+        };
+      }
+      if (url.pathname === "/sitemap_products_1.xml") {
+        return {
+          statusCode: 200,
+          headers: { "content-type": "application/xml" },
+          body: '<urlset><url><loc>https://shop.example.com/products/field-bag</loc></url></urlset>',
+        };
+      }
+      if (url.pathname === "/products/field-bag.js") {
+        return json({ id: 44, title: "Field Bag", handle: "field-bag", variants: [{ price: 12900, available: true }] });
+      }
+      throw new Error("unexpected_request");
+    },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.discovery_method, "sitemap");
+  assert.equal(result.products.length, 1);
+  assert.equal(result.products[0].title, "Field Bag");
+  assert.equal(result.products[0].price, 129);
+  assert.ok(requested.includes("/sitemap.xml"));
+  assert.ok(requested.includes("/sitemap_products_1.xml"));
+});
+
+test("does not use sitemap fallback when Shopify explicitly denies catalogue access", async () => {
+  const requested = [];
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      requested.push(url.pathname);
+      if (url.pathname === "/products.json") {
+        return { statusCode: 403, headers: { "content-type": "text/html" }, body: "Forbidden" };
+      }
+      throw new Error("unexpected_request");
+    },
+  });
+  assert.deepEqual(result, { ok: false, error: "catalogue_access_denied" });
+  assert.deepEqual(requested, ["/products.json"]);
+});
