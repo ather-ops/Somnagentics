@@ -12,6 +12,7 @@ export default function StoresPage() {
   const [stores, setStores] = useState<Store[]>([]);
   const [url, setUrl] = useState("");
   const [reportEmail, setReportEmail] = useState("");
+  const [dailyReportTime, setDailyReportTime] = useState("08:00");
   const [loading, setLoading] = useState(true);
   const [settingUp, setSettingUp] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
@@ -26,6 +27,7 @@ export default function StoresPage() {
       if (!response.ok) throw new Error(payload?.error || "Unable to load competitor stores.");
       setStores(Array.isArray(payload.stores) ? payload.stores : []);
       setReportEmail(typeof payload.report_email === "string" ? payload.report_email : "");
+      setDailyReportTime(typeof payload.daily_report_time === "string" ? payload.daily_report_time.slice(0, 5) : "08:00");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load competitor stores.");
     } finally { setLoading(false); }
@@ -43,11 +45,13 @@ export default function StoresPage() {
           action: "setup-and-verify",
           email: reportEmail.trim(),
           store_url: url.trim(),
+          daily_report_time: dailyReportTime,
         }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload?.error || "Unable to set up this competitor.");
       setReportEmail(payload.report_email || reportEmail.trim());
+      setDailyReportTime(payload.daily_report_time || dailyReportTime);
       if (payload.store) {
         setStores(current => [payload.store, ...current.filter(store => store.id !== payload.store.id)]);
       }
@@ -111,7 +115,11 @@ export default function StoresPage() {
           <input id="alerti-store-url" type="url" inputMode="url" placeholder="https://competitor.com" value={url} onChange={event => setUrl(event.target.value)} required maxLength={2048} />
           <button type="submit" disabled={settingUp || stores.length >= 10}>{settingUp ? "Saving & verifying..." : "Verify & send email"} <Icon name="arrow" size={15} /></button>
         </div>
-        <small>One click saves your email and competitor, verifies the public storefront, and sends the result. Maximum 10 competitors per beta workspace.</small>
+        <label htmlFor="alerti-daily-report-time">Daily intelligence email time (IST)</label>
+        <div className="alerti-store-form__row alerti-store-form__schedule">
+          <input id="alerti-daily-report-time" type="time" value={dailyReportTime} onChange={event => setDailyReportTime(event.target.value)} required />
+        </div>
+        <small>Your selected time is saved with this workspace. Daily report delivery will activate when monitoring automation is connected. Timezone: Asia/Kolkata (IST). Maximum 10 competitors per beta workspace.</small>
       </form>
     </div>
     {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
