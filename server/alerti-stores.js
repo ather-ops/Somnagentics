@@ -22,6 +22,10 @@ export function isValidReportEmail(email) {
     /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+export function isValidDailyReportTime(value) {
+  return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
 async function sendSetupEmail({ to, stores, verifiedCount }) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.ALERTI_FROM_EMAIL;
@@ -128,7 +132,9 @@ export async function handler(req, res) {
           [workspaceId],
         ),
         client.query(
-          `SELECT report_email FROM public.alerti_anonymous_workspaces WHERE id = $1 LIMIT 1`,
+          `SELECT report_email, to_char(daily_report_time, 'HH24:MI') AS daily_report_time,
+                 report_timezone
+            FROM public.alerti_anonymous_workspaces WHERE id = $1 LIMIT 1`,
           [workspaceId],
         ),
       ]);
@@ -136,6 +142,8 @@ export async function handler(req, res) {
         ok: true,
         stores: result.rows,
         report_email: workspace.rows[0]?.report_email || "",
+        daily_report_time: workspace.rows[0]?.daily_report_time || "08:00",
+        report_timezone: workspace.rows[0]?.report_timezone || "Asia/Kolkata",
       });
     }
 
@@ -146,13 +154,22 @@ export async function handler(req, res) {
       }
       const normalized = normalizeStoreUrl(req.body?.store_url);
       if (!normalized) return send(res, 400, { error: "Enter a valid public HTTPS competitor storefront URL." });
+      const dailyReportTime = req.body?.daily_report_time;
+      if (!isValidDailyReportTime(dailyReportTime)) {
+        return send(res, 400, { error: "Choose a valid daily report time." });
+      }
 
       const savedWorkspace = await client.query(
         `UPDATE public.alerti_anonymous_workspaces
-            SET report_email = $1, report_email_updated_at = now(), updated_at = now()
-          WHERE id = $2
-          RETURNING id, report_email`,
-        [email, workspaceId],
+            SET report_email = $1,
+                daily_report_time = $2::time,
+                report_timezone = 'Asia/Kolkata',
+                report_email_updated_at = now(),
+                updated_at = now()
+          WHERE id = $3
+          RETURNING id, report_email, to_char(daily_report_time, 'HH24:MI') AS daily_report_time,
+                    report_timezone`,
+        [email, dailyReportTime, workspaceId],
       );
       if (!savedWorkspace.rowCount) {
         return send(res, 409, { error: "Your Alerti workspace could not be found. Refresh the page to create a new workspace." });
@@ -184,6 +201,8 @@ export async function handler(req, res) {
       return send(res, 200, {
         ok: true,
         report_email: savedWorkspace.rows[0].report_email,
+        daily_report_time: savedWorkspace.rows[0].daily_report_time,
+        report_timezone: savedWorkspace.rows[0].report_timezone,
         store: verifiedStore,
         verified_count: verifiedCount,
         total_count: 1,
