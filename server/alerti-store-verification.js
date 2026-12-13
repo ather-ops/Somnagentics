@@ -81,7 +81,7 @@ function requestPinned(url, pinnedAddress, accept = "application/json") {
   });
 }
 
-async function requestPublicUrl(startUrl, accept, options) {
+export async function requestPublicUrl(startUrl, accept, options = {}) {
   let current = new URL(startUrl);
   for (let redirects = 0; redirects <= 3; redirects += 1) {
     if (current.protocol !== "https:" || current.port || current.username || current.password) {
