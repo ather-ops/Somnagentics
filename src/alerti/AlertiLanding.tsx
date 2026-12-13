@@ -383,7 +383,7 @@ export default function AlertiLanding() {
       {/* ── closing cta ───────────────────────────────────────────── */}
       <section className="al-cta" data-motion="rise">
         <MotionText as="h2" step={40}>Give every catalog<br />a <em>second look</em></MotionText>
-        <p>Set up competitor monitoring in seconds with Alerti. Add a storefront and explore the intelligence workflow.</p>
+        <p>Set up competitor monitoring in seconds with Alerti agents. Add a public storefront and get a clearer view of the product changes that matter.</p>
         <div className="al-cta__actions">
           <Link to="/alerti/app/stores" className="al-solid">Add a competitor <Icon name="arrow" size={14} /></Link>
           <Link to="/alerti/features/products" className="al-soft">Read the plan</Link>
