@@ -1,7 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { requestPublicUrl } from "./alerti-store-verification.js";
 
-const LIST_LIMITS = [250, 100, 50, 25, 10];
+// The public storefront endpoint may ignore `fields` and include full variant/image
+// payloads. Start small and fall back to one product so a large catalogue cannot
+// make every discovery attempt fail at the 1 MB response guard.
+const LIST_LIMITS = [10, 5, 1];
 const MAX_PRODUCTS_PER_SCAN = 20;
 const DETAIL_CONCURRENCY = 4;
 

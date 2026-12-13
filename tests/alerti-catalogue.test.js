@@ -54,15 +54,15 @@ test("retries an oversized lean product list with smaller limits", async () => {
       if (url.pathname === "/products.json") {
         const limit = Number(url.searchParams.get("limit"));
         limits.push(limit);
-        if (limit > 50) throw new Error("response_too_large");
+        if (limit > 1) throw new Error("response_too_large");
         return json({ products: [{ id: 9, title: "Shoe", handle: "shoe" }] });
       }
       return json({ id: 9, title: "Shoe", handle: "shoe", variants: [{ price: 9900, available: true }] });
     },
   });
-  assert.deepEqual(limits, [250, 100, 50]);
+  assert.deepEqual(limits, [10, 5, 1]);
   assert.equal(result.ok, true);
-  assert.equal(result.requested_limit, 50);
+  assert.equal(result.requested_limit, 1);
   assert.equal(result.products[0].price, 99);
 });
 
