@@ -23,7 +23,6 @@ export function isPublicAddress(address) {
   const normalized = address.toLowerCase();
   if (normalized.startsWith("::ffff:")) return false;
   const first = Number.parseInt(normalized.split(":")[0] || "0", 16);
-  // Global unicast only; documentation prefix 2001:db8::/32 is not public.
   return first >= 0x2000 && first <= 0x3fff && !normalized.startsWith("2001:db8:");
 }
 
@@ -102,12 +101,33 @@ export function hasShopifyHtmlSignals(html) {
   return signals.filter(pattern => pattern.test(source)).length >= 2;
 }
 
-function failure(error) {
-  if (error?.message === "request_timeout") return "timeout";
-  if (error?.message === "unsafe_address") return "unsafe_or_unresolvable_host";
-  if (error?.message === "unsafe_redirect") return "unsafe_redirect";
-  if (error?.message === "redirect_limit") return "redirect_limit";
-  return "unreachable";
+// Convert Node/network failures into safe, stable diagnostic codes. Never return
+// raw error messages, hostnames, addresses, or stack traces to the browser.
+export function classifyVerificationFailure(error) {
+  const message = String(error?.message || "");
+  const code = String(error?.code || error?.cause?.code || "");
+  if (message === "request_timeout" || ["ETIMEDOUT", "ESOCKETTIMEDOUT", "ECONNABORTED"].includes(code)) return "timeout";
+  if (message === "response_too_large") return "response_too_large";
+  if (message === "unsafe_address") return "unsafe_address";
+  if (message === "unsafe_redirect") return "unsafe_redirect";
+  if (message === "redirect_limit") return "redirect_limit";
+  if (["ENOTFOUND", "EAI_AGAIN", "EAI_FAIL", "ENODATA"].includes(code)) return "dns_lookup_failed";
+  if (["ECONNREFUSED"].includes(code)) return "connection_refused";
+  if (["ECONNRESET", "EPIPE"].includes(code)) return "connection_reset";
+  if (["ENETUNREACH", "EHOSTUNREACH"].includes(code)) return "network_unreachable";
+  if (code.startsWith("ERR_TLS") || code.startsWith("ERR_SSL") ||
+      code.startsWith("CERT_") || code.startsWith("UNABLE_TO_") ||
+      ["EPROTO", "ERR_SSL_WRONG_VERSION_NUMBER"].includes(code)) return "tls_handshake_failed";
+  if (["ECONN", "EHOST", "ENET", "EAI", "ERR_SOCKET"].some(prefix => code.startsWith(prefix))) return "socket_error";
+  return "request_failed";
+}
+
+function withPhase(phase, diagnostic) {
+  return `${phase}_${diagnostic}`;
+}
+
+function httpDiagnostic(response) {
+  return `http_${response.statusCode || 0}`;
 }
 
 export async function verifyShopifyStorefront(storeUrl, options = {}) {
@@ -126,20 +146,34 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
       "application/json",
       options,
     );
-  } catch (error) {
-    const reason = failure(error);
-    // A blocked legacy catalogue endpoint does not prove the storefront is not Shopify.
+  } catch (catalogueError) {
+    const catalogueFailure = classifyVerificationFailure(catalogueError);
     try {
       const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options);
       if (homepage.statusCode === 200 &&
           String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
           hasShopifyHtmlSignals(homepage.body)) {
-        return { verified: false, platform: "shopify", error: "catalogue_blocked", detection_method: "storefront_html" };
+        return {
+          verified: false,
+          platform: "shopify",
+          error: "catalogue_blocked_" + withPhase("catalogue", catalogueFailure),
+          detection_method: "storefront_html",
+        };
       }
-    } catch {
-      // Preserve the original catalogue request failure for useful diagnostics.
+      return {
+        verified: false,
+        platform: "unknown",
+        error: withPhase("catalogue", catalogueFailure) + "_homepage_" +
+          (homepage.statusCode === 200 ? "not_shopify" : httpDiagnostic(homepage)),
+      };
+    } catch (homepageError) {
+      return {
+        verified: false,
+        platform: "unknown",
+        error: withPhase("catalogue", catalogueFailure) + "_homepage_" +
+          classifyVerificationFailure(homepageError),
+      };
     }
-    return { verified: false, platform: "unknown", error: reason };
   }
 
   if (catalogueResponse.statusCode === 200 &&
@@ -150,7 +184,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         return { verified: true, platform: "shopify", error: null, product_count_sample: payload.products.length, detection_method: "products_json" };
       }
     } catch {
-      // Continue to storefront HTML detection; malformed JSON is not proof of another platform.
+      // Malformed JSON is not proof of another platform. Check public HTML signals.
     }
   }
 
@@ -159,21 +193,30 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
     if (homepage.statusCode === 200 &&
         String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
         hasShopifyHtmlSignals(homepage.body)) {
-      return { verified: false, platform: "shopify", error: "catalogue_blocked", detection_method: "storefront_html" };
+      return {
+        verified: false,
+        platform: "shopify",
+        error: "catalogue_blocked_" + (catalogueResponse.statusCode === 200
+          ? "catalogue_invalid_json_or_content_type"
+          : withPhase("catalogue", httpDiagnostic(catalogueResponse))),
+        detection_method: "storefront_html",
+      };
     }
     if (homepage.statusCode === 200 && !hasShopifyHtmlSignals(homepage.body)) {
       return { verified: false, platform: "unknown", error: "not_shopify_catalogue" };
     }
-  } catch {
-    // Return the catalogue endpoint's more specific failure below.
+    return {
+      verified: false,
+      platform: "unknown",
+      error: withPhase("catalogue", catalogueResponse.statusCode === 200
+        ? "invalid_response" : httpDiagnostic(catalogueResponse)) +
+        "_homepage_" + httpDiagnostic(homepage),
+    };
+  } catch (homepageError) {
+    return {
+      verified: false,
+      platform: "unknown",
+      error: withPhase("homepage", classifyVerificationFailure(homepageError)),
+    };
   }
-
-  if (catalogueResponse.statusCode === 403 || catalogueResponse.statusCode === 401 ||
-      catalogueResponse.statusCode === 429) {
-    return { verified: false, platform: "unknown", error: "catalogue_access_blocked" };
-  }
-  if (catalogueResponse.statusCode !== 200) {
-    return { verified: false, platform: "unknown", error: "shopify_endpoint_unavailable" };
-  }
-  return { verified: false, platform: "unknown", error: "invalid_catalogue_response" };
 }
