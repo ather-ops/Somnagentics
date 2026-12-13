@@ -101,3 +101,49 @@ uvicorn main:app --reload
 ```
 
 Set `DATABASE_URL` to a SQLAlchemy PostgreSQL URL using the `postgresql+psycopg` driver. Environment variables override `.env`; never commit actual credentials. The engine is initialized only when a database session is requested; starting the health endpoint does not verify the connection or create tables. The existing Node API uses its own `DATABASE_URL` format and `db/001_feature_requests.sql` migration; this Python scaffold does not run or replace it. Configure TLS and appropriate access controls for any remote database.
+
+
+## Alerti scheduled competitor catalogue monitoring
+
+The scheduled monitoring endpoint is designed to be called by an n8n Cloud Schedule Trigger. n8n is the scheduler/orchestrator; competitor storefront requests are performed by the Vercel API using the existing DNS-pinned public HTTPS fetcher. Do not fetch customer-supplied URLs directly from n8n, and do not bypass storefront access controls.
+
+### Database
+
+Apply migrations in order if they have not already been applied:
+
+```sh
+psql "$DATABASE_URL" -f db/007_alerti_catalogue_access_status.sql
+psql "$DATABASE_URL" -f db/008_alerti_hourly_catalogue_monitoring.sql
+```
+
+Migration 008 adds per-competitor monitoring enablement and next/last scan timestamps. A new verified Shopify competitor is due immediately. A successful scan schedules the next scan in 60 minutes. Blocked or unavailable catalogues back off for 24 hours; other scan errors back off for six hours.
+
+### Vercel secret
+
+Create a random secret of at least 32 characters and configure it as the server-only Vercel Production environment variable:
+
+- `ALERTI_N8N_SECRET`
+
+Do not use a `VITE_` prefix, put the value in frontend code, commit it, or expose it in workflow execution logs. Redeploy after adding the variable.
+
+### n8n Cloud workflow
+
+Create one workflow with these two nodes:
+
+1. **Schedule Trigger**: run every 5 minutes.
+2. **HTTP Request**:
+   - Method: `POST`
+   - URL: `https://atherva-automations.vercel.app/api/internal/alerti/monitor`
+   - Authentication: Header Auth credential
+   - Header name: `Authorization`
+   - Header value: `Bearer <your ALERTI_N8N_SECRET>`
+   - Send JSON body: `{"limit":1}`
+   - Response format: JSON
+
+Use n8n Credentials for the header instead of hardcoding the secret into a node or exporting it in a workflow. Activate the workflow and inspect one successful execution before relying on it. The endpoint returns counts for claimed, accessible, blocked, unavailable and failed competitors.
+
+The endpoint claims at most one due competitor per call and uses a short lease to prevent overlapping scheduler executions from scanning the same store. At a five-minute schedule, up to 12 competitors can be scanned per hour. This is a beta throughput limit, not a promise of an exact hourly interval for every competitor when the queue grows.
+
+Only competitors with `monitoring_enabled = true`, `status = 'active'`, and `platform = 'shopify'` are eligible. Catalogue-blocked stores remain blocked and are retried after a 24-hour backoff; Alerti never attempts to evade a 403 response. Each successful scan updates the product records and appends timestamped observations to `alerti_catalog_product_history`, including unchanged prices so the chart can show a timeline.
+
+This phase does not yet generate or email daily AI reports. Daily report delivery at the customer's saved Asia/Kolkata time is a separate follow-up phase.
