@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { getAlertiWorkspaceId, isAlertiSameOrigin } from "./alerti-auth.js";
 import { verifyShopifyStorefront } from "./alerti-store-verification.js";
+import { discoverAndSaveProducts } from "./alerti-catalogue.js";
 
 function getPool() {
   globalThis.__alertiStoresPool ||= new pg.Pool({
@@ -210,6 +211,33 @@ export async function handler(req, res) {
         email_message: emailResult.message,
         message: verifiedCount === 1 ? "Competitor verified and setup email sent." : "Competitor checked. Review the verification result below.",
       });
+    }
+
+    if (req.method === "POST" && req.body?.action === "discover-products") {
+      const storeId = req.body?.store_id;
+      if (typeof storeId !== "string" || !/^[0-9a-f-]{36}$/i.test(storeId)) {
+        return send(res, 400, { error: "A valid competitor store ID is required." });
+      }
+      const result = await client.query(
+        `SELECT id, store_url, store_domain, platform, status
+           FROM public.alerti_competitors
+          WHERE id = $1 AND workspace_id = $2 LIMIT 1`,
+        [storeId, workspaceId],
+      );
+      const competitor = result.rows[0];
+      if (!competitor) return send(res, 404, { error: "Competitor not found in this workspace." });
+      if (competitor.platform !== "shopify" || competitor.status !== "active") {
+        return send(res, 409, { error: "Verify this competitor as an accessible Shopify store before discovering products." });
+      }
+
+      const discovery = await discoverAndSaveProducts(client, { workspaceId, competitor });
+      if (!discovery.ok) {
+        return send(res, 422, {
+          error: "Alerti could not access this public product catalogue.",
+          code: discovery.error,
+        });
+      }
+      return send(res, 200, { ok: true, store_id: competitor.id, ...discovery });
     }
 
     if (req.method === "POST" && req.body?.action === "save-recipient") {
