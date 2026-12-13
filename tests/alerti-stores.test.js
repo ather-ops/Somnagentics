@@ -126,6 +126,34 @@ test("verifies a Shopify storefront before adding it to the authenticated worksp
   }
 });
 
+test("re-verifies an existing competitor in the same workspace", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  const oldVerifier = globalThis.__alertiShopifyVerifier;
+  process.env.DATABASE_URL = "postgresql://test";
+  globalThis.__alertiShopifyVerifier = async () => ({ ok: true });
+  const pool = installPool((sql, params) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    if (sql.includes("SELECT id FROM public.alerti_competitors")) return { rows: [{ id: "store-1" }], rowCount: 1 };
+    if (sql.includes("UPDATE public.alerti_competitors")) {
+      assert.equal(params[0], workspaceId);
+      assert.equal(params[1], "example.com");
+      return { rows: [{ id: "store-1", store_domain: "example.com", verified_at: "2026-12-13T00:00:00.000Z" }], rowCount: 1 };
+    }
+    throw new Error("Unexpected query");
+  });
+  try {
+    const res = response();
+    await handler(request("POST", { store_url: "https://example.com" }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.store.id, "store-1");
+    assert.equal(res.body.verified, true);
+  } finally {
+    pool.restore();
+    if (oldVerifier === undefined) delete globalThis.__alertiShopifyVerifier; else globalThis.__alertiShopifyVerifier = oldVerifier;
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
+
 test("does not save a domain that fails Shopify storefront verification", async () => {
   const oldDb = process.env.DATABASE_URL;
   const oldVerifier = globalThis.__alertiShopifyVerifier;
