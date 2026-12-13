@@ -154,9 +154,10 @@ export default function ProductIntelligencePage() {
 
   const selected = products.find(product => product.id === selectedId) || null;
   const latest = history.length ? history[history.length - 1] : null;
-  const firstPriced = history.find(item => item.price !== null);
-  const lastPriced = [...history].reverse().find(item => item.price !== null);
-  const delta = firstPriced && lastPriced && Number(firstPriced.price) !== 0
+  const pricedObservations = history.filter(item => item.price !== null && Number.isFinite(Number(item.price)));
+  const firstPriced = pricedObservations[0];
+  const lastPriced = pricedObservations[pricedObservations.length - 1];
+  const delta = pricedObservations.length >= 2 && firstPriced && lastPriced && Number(firstPriced.price) !== 0
     ? Number(lastPriced.price) - Number(firstPriced.price) : null;
   const deltaPercent = delta !== null && firstPriced
     ? (delta / Number(firstPriced.price)) * 100 : null;
