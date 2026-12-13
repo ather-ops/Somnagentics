@@ -106,7 +106,6 @@ export default function FeaturePage() {
                   <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h13M12 5l7 7-7 7" /></svg>
                 </span>
               </Link>
-              <Link to="/alerti/app/crew" className="alerti-topic-quiet">Ask crew ↗</Link>
             </div>
             <p className="alerti-topic-disclaimer">In development · no live monitoring or actions are connected.</p>
           </div>
@@ -223,7 +222,7 @@ export default function FeaturePage() {
       <footer className="alerti-topic-footer">
         <Link to="/alerti">alerti <span>by Atherva</span></Link>
         <div>
-          <Link to="/alerti/app/crew">Meet crew</Link>
+          <Link to="/alerti/app/stores">Competitors</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/">Atherva ↗</Link>
         </div>
