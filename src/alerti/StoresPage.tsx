@@ -5,6 +5,7 @@ import { Icon } from "../components/Icon";
 type Store = {
   id: string; store_url: string; store_domain: string; platform: string;
   status: string; created_at: string; verified_at?: string | null;
+  verification_error?: string | null;
 };
 
 export default function StoresPage() {
@@ -82,6 +83,20 @@ export default function StoresPage() {
     } finally { setRemoving(null); }
   }
 
+  function verificationLabel(store: Store) {
+    if (store.platform === "shopify" && store.status === "active") return "Shopify verified";
+    if (store.platform === "shopify" && store.verification_error === "catalogue_blocked") return "Shopify detected · Catalogue blocked";
+    if (store.status === "error") return "Verification failed";
+    return "Platform unknown";
+  }
+
+  function statusLabel(store: Store) {
+    if (store.status === "active" && store.platform === "shopify") return "Verified";
+    if (store.platform === "shopify" && store.verification_error === "catalogue_blocked") return "Catalogue blocked";
+    if (store.status === "error") return "Verification failed";
+    return "Not verified";
+  }
+
   return <section className="alerti-stores-page">
     <div className="alerti-stores-heading">
       <div><span className="alerti-overline">COMPETITOR MONITORING</span><h1>Stores<span>.</span></h1><p>Add public Shopify storefronts you want Alerti to watch.</p></div>
@@ -99,7 +114,7 @@ export default function StoresPage() {
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>Only stores saved in this browser workspace appear here.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first Shopify competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{store.platform === "shopify" ? "Shopify verified" : "Platform unknown"} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{store.status === "active" && store.platform === "shopify" ? "Verified" : store.status === "error" ? "Verification failed" : "Not verified"}</span><button type="button" className="alerti-store-verify" onClick={() => void verifyStore(store.id)} disabled={verifying === store.id || (store.status === "active" && store.platform === "shopify")}>{verifying === store.id ? "Checking..." : store.status === "active" ? "Verified" : "Verify"}</button><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
-    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Verification checks the public Shopify products endpoint. It does not start monitoring or guarantee full catalogue access.</p>
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{statusLabel(store)}</span><button type="button" className="alerti-store-verify" onClick={() => void verifyStore(store.id)} disabled={verifying === store.id || (store.status === "active" && store.platform === "shopify")}>{verifying === store.id ? "Checking..." : store.status === "active" ? "Verified" : "Verify"}</button><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Alerti checks the public catalogue first, then uses storefront HTML signals when the catalogue endpoint is blocked. Detection does not guarantee product data is accessible.</p>
   </section>;
 }
