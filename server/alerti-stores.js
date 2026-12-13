@@ -23,7 +23,7 @@ export function isValidReportEmail(email) {
 }
 
 export function isValidDailyReportTime(value) {
-  return typeof value === "string" && /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(value);
+  return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
 async function sendSetupEmail({ to, stores, verifiedCount }) {
