@@ -89,8 +89,7 @@ test("classifies a Shopify storefront with blocked catalogue endpoint separately
   });
   assert.equal(result.verified, false);
   assert.equal(result.platform, "shopify");
-  assert.equal(result.error, "catalogue_blocked");
-  assert.equal(result.diagnostic_code, "catalogue_http_403");
+  assert.equal(result.error, "catalogue_blocked_catalogue_http_403");
   assert.equal(result.detection_method, "storefront_html");
 });
 
@@ -120,8 +119,7 @@ test("falls back to homepage detection when products endpoint is unreachable", a
     },
   });
   assert.equal(result.platform, "shopify");
-  assert.equal(result.error, "catalogue_blocked");
-  assert.equal(result.diagnostic_code, "catalogue_request_failed");
+  assert.equal(result.error, "catalogue_blocked_catalogue_request_failed");
 });
 
 test("rejects unsafe redirect targets before making another request", async () => {
