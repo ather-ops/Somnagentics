@@ -1,0 +1,27 @@
+.alerti-reports-page{max-width:1050px;margin:0 auto;padding:clamp(28px,5vw,64px);color:var(--ink,#17201d)}
+.alerti-reports-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.alerti-reports-heading h1{font-size:clamp(38px,5vw,58px);letter-spacing:-.055em;margin:10px 0}
+.alerti-reports-heading h1 span{color:#83a995}
+.alerti-reports-heading p{margin:0;color:#75817b}
+.alerti-reports-heading button{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce4df;border-radius:10px;background:#fff;color:#42554a;padding:10px 13px;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.alerti-reports-heading button:disabled{opacity:.55;cursor:not-allowed}
+.alerti-reports-error{padding:12px 14px;border-radius:10px;background:#fff0ee;color:#a13c32;font-size:13px;margin:14px 0}
+.alerti-reports-empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:52px 20px;border:1px dashed #d7e0da;border-radius:16px;color:#75817b}
+.alerti-reports-empty h2{margin:0;color:#34443b;font-size:17px}
+.alerti-reports-empty p{max-width:420px;margin:0;font-size:13px;line-height:1.6}
+.alerti-reports-list{display:grid;gap:14px}
+.alerti-report-card{border:1px solid #e0e7e2;border-radius:15px;background:#fff;padding:20px;box-shadow:0 12px 40px #1a302408}
+.alerti-report-card__top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.alerti-report-date{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:#87928b;font-weight:700}
+.alerti-report-card h2{font-size:16px;margin:7px 0 5px;color:#26382e}
+.alerti-report-card p{font-size:12px;color:#87928b;margin:0}
+.alerti-report-status{display:inline-flex;align-items:center;gap:7px;border:1px solid #e0e7e2;border-radius:999px;padding:7px 10px;font-size:10px;white-space:nowrap;color:#64736b}
+.alerti-report-status i{width:6px;height:6px;border-radius:50%;background:#9aa59e}
+.alerti-report-status.is-sent i{background:#43845b}
+.alerti-report-status.is-failed i{background:#bd645b}
+.alerti-report-details{margin-top:18px;border-top:1px solid #edf1ee;padding-top:14px}
+.alerti-report-details summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;color:#476b54;font-size:12px;font-weight:700}
+.alerti-report-details summary::-webkit-details-marker{display:none}
+.alerti-report-copy{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:14px;color:#45534a;font-size:13px;line-height:1.75}
+.alerti-report-note{margin-top:14px!important;padding-top:12px;border-top:1px solid #edf1ee}
+@media(max-width:640px){.alerti-reports-page{padding:26px 18px}.alerti-reports-heading{align-items:flex-start;flex-direction:column}.alerti-report-card__top{flex-direction:column}}
