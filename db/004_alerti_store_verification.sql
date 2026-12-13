@@ -22,12 +22,14 @@ UPDATE public.alerti_competitors
        verified_at = NULL,
        verification_error = NULL;
 
+CREATE UNIQUE INDEX IF NOT EXISTS alerti_competitors_workspace_id_id_idx
+  ON public.alerti_competitors (workspace_id, id);
+
 CREATE TABLE IF NOT EXISTS public.alerti_catalog_products (
   id uuid PRIMARY KEY,
   workspace_id uuid NOT NULL
     REFERENCES public.alerti_anonymous_workspaces(id) ON DELETE CASCADE,
-  competitor_id uuid NOT NULL
-    REFERENCES public.alerti_competitors(id) ON DELETE CASCADE,
+  competitor_id uuid NOT NULL,
   source_product_id text NOT NULL,
   title text NOT NULL,
   handle text,
@@ -39,7 +41,9 @@ CREATE TABLE IF NOT EXISTS public.alerti_catalog_products (
   first_seen_at timestamptz NOT NULL DEFAULT now(),
   last_seen_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (competitor_id, source_product_id),
-  UNIQUE (workspace_id, id)
+  UNIQUE (workspace_id, id),
+  FOREIGN KEY (workspace_id, competitor_id)
+    REFERENCES public.alerti_competitors(workspace_id, id) ON DELETE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS alerti_catalog_products_workspace_competitor_idx
