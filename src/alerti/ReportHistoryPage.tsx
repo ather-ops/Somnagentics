@@ -55,7 +55,7 @@ export default function ReportHistoryPage() {
         <p>Your delivered competitor intelligence, saved in one place.</p>
       </div>
       <button type="button" onClick={() => void loadReports()} disabled={loading}>
-        <Icon name="refresh" size={15} /> Refresh
+        <Icon name="search" size={15} /> Refresh
       </button>
     </header>
 
@@ -63,7 +63,7 @@ export default function ReportHistoryPage() {
 
     {loading ? <div className="alerti-reports-empty">Loading your report history...</div> :
       reports.length === 0 ? <div className="alerti-reports-empty">
-        <Icon name="fileText" size={28} />
+        <Icon name="document" size={28} />
         <h2>No daily reports yet</h2>
         <p>Once daily intelligence delivery is activated, your reports will appear here.</p>
       </div> :
@@ -81,7 +81,7 @@ export default function ReportHistoryPage() {
           </div>
           {report.status === "sent" && report.report_text ?
             <details className="alerti-report-details">
-              <summary>Read full report <Icon name="arrowDown" size={14} /></summary>
+              <summary>Read full report <Icon name="chevron" size={14} /></summary>
               <div className="alerti-report-copy">{report.report_text}</div>
             </details> :
             report.status === "failed" ?
