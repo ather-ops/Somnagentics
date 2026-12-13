@@ -72,6 +72,7 @@ export async function handler(req, res) {
 
     const competitors = await client.query(
       `SELECT c.id, c.store_domain, c.platform, c.status, c.verification_error,
+              c.catalogue_status, c.catalogue_error, c.catalogue_checked_at,
               count(p.id)::int AS product_count
          FROM public.alerti_competitors c
          LEFT JOIN public.alerti_catalog_products p
