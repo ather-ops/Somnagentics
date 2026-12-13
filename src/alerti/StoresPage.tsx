@@ -8,6 +8,7 @@ type Store = {
   store_domain: string;
   platform: string;
   status: string;
+  verified_at: string | null;
   created_at: string;
 };
 
@@ -17,6 +18,7 @@ export default function StoresPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -51,13 +53,35 @@ export default function StoresPage() {
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload?.error || "Unable to add this competitor.");
-      setStores(current => [payload.store, ...current]);
+      setStores(current => [payload.store, ...current.filter(store => store.id !== payload.store.id)]);
       setUrl("");
-      setNotice("Competitor saved to this private workspace. Storefront verification and monitoring are not active yet.");
+      setNotice("Shopify storefront verified and saved. Monitoring is not active yet.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to add this competitor.");
     } finally {
       setSaving(false);
+    }
+  }
+
+  async function verifyStore(store: Store) {
+    setVerifying(store.id);
+    setError("");
+    setNotice("");
+    try {
+      const response = await fetch("/api/alerti/stores", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ store_url: store.store_url }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to verify this storefront.");
+      setStores(current => current.map(item => item.id === store.id ? payload.store : item));
+      setNotice("Shopify storefront verified. Monitoring is not active yet.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to verify this storefront.");
+    } finally {
+      setVerifying(null);
     }
   }
 
@@ -100,7 +124,7 @@ export default function StoresPage() {
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>Only stores saved in this browser workspace appear here.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first Shopify competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>Platform pending verification · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">Pending verification</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id} aria-label={`Remove ${store.store_domain}`}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
-    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Saving a URL does not start monitoring. Storefront compatibility and monitoring will be connected in the next milestone.</p>
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{store.verified_at ? "Shopify storefront verified · Monitoring not active" : `Verification required · Added ${new Date(store.created_at).toLocaleDateString()}`}</small></div><span className="alerti-store-status">{store.verified_at ? "Shopify verified" : "Unverified"}</span>{!store.verified_at && <button type="button" className="alerti-store-verify" onClick={() => void verifyStore(store)} disabled={verifying === store.id}>{verifying === store.id ? "Checking..." : "Verify"}</button>}<button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id} aria-label={`Remove ${store.store_domain}`}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Only verified public Shopify storefronts can be added. Verification does not start monitoring.</p>
   </section>;
 }
