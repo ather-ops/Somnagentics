@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
-import { handler } from "../server/alerti-stores.js";
+import { handler, isValidReportEmail } from "../server/alerti-stores.js";
 
 function response() {
   return {
@@ -50,6 +50,15 @@ function installPool(query) {
   };
 }
 
+test("accepts ordinary valid email addresses and rejects malformed values", () => {
+  for (const email of ["customer@example.com", "first.last+alerti@sub.example.co.uk"]) {
+    assert.equal(isValidReportEmail(email), true);
+  }
+  for (const email of ["not-an-email", "x@", "x y@example.com", "", "a\\\\b@example.com"]) {
+    assert.equal(isValidReportEmail(email), false);
+  }
+});
+
 test("lists stores on a same-origin GET without an Origin header", async () => {
   const oldDb = process.env.DATABASE_URL;
   process.env.DATABASE_URL = "postgresql://test";
@@ -70,10 +79,7 @@ test("lists stores on a same-origin GET without an Origin header", async () => {
   });
   try {
     const res = response();
-    await handler(request("GET", {}, {
-      origin: undefined,
-      "sec-fetch-site": "same-origin",
-    }), res);
+    await handler(request("GET", {}, { origin: undefined, "sec-fetch-site": "same-origin" }), res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.stores[0].store_domain, "example.com");
     assert.equal(res.body.report_email, "customer@example.com");
@@ -92,8 +98,7 @@ test("rejects origin-less GET requests without same-origin Fetch Metadata", asyn
 test("rejects origin-less state-changing requests", async () => {
   const res = response();
   await handler(request("POST", { store_url: "https://example.com" }, {
-    origin: undefined,
-    "sec-fetch-site": "same-origin",
+    origin: undefined, "sec-fetch-site": "same-origin",
   }), res);
   assert.equal(res.statusCode, 403);
 });
@@ -147,7 +152,6 @@ test("rejects cross-origin requests before opening the database", async () => {
   await handler(request("GET", {}, { origin: "https://attacker.example" }), res);
   assert.equal(res.statusCode, 403);
 });
-
 
 test("saves a normalized report recipient to the current workspace", async () => {
   const oldDb = process.env.DATABASE_URL;
