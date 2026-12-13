@@ -66,8 +66,8 @@ async function claimDueReport(client) {
                AND active.claimed_at >= now() - ($1::text || ' minutes')::interval
           )
         ORDER BY w.daily_report_time ASC, w.created_at ASC
-        FOR UPDATE OF w SKIP LOCKED
-        LIMIT 1`,
+        LIMIT 1
+        FOR UPDATE OF w SKIP LOCKED`,
       [CLAIM_STALE_MINUTES],
     );
 
