@@ -5,7 +5,6 @@ import AlertiLanding from "./alerti/AlertiLanding";
 import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
 import StoresPage from "./alerti/StoresPage";
-import CrewChat from "./alerti/CrewChat";
 import AlertiIsland from "./alerti/AlertiIsland";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
@@ -26,7 +25,6 @@ import "./marketify.css";
 import "./edge-lighting.css";
 import "./handhold-direction.css";
 import "./alerti/topic-pages.css";
-import "./alerti/crew-chat.css";
 import "./alerti/landing.css";
 
 function MotionRoot() {
@@ -46,7 +44,6 @@ export default function App() {
         <Route path="/alerti/app" element={<Workspace />}>
           <Route index element={<WorkspacePlaceholder />} />
           <Route path="stores" element={<StoresPage />} />
-          <Route path="crew" element={<CrewChat />} />
           {["products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
         </Route>
         <Route element={<Layout />}>
