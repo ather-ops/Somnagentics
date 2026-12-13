@@ -30,7 +30,7 @@ function authorized(req, secret) {
 
 function requestedBatchSize(body) {
   const value = Number(body?.limit ?? 1);
-  if (!Number.isInteger(value)) return 5;
+  if (!Number.isInteger(value)) return 1;
   return Math.min(MAX_BATCH_SIZE, Math.max(1, value));
 }
 
