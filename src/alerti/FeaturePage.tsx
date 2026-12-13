@@ -80,7 +80,6 @@ export default function FeaturePage() {
         <Link className="alerti-topic-brand" to="/alerti"><Wordmark round={false} /> <small>BY ATHERVA</small></Link>
         <nav aria-label="Alerti navigation">
           <Link to="/alerti#alerti-features">Features</Link>
-          <Link to="/alerti/app/crew">crew</Link>
           <Link to="/alerti/app">Workspace</Link>
         </nav>
         <Link className="alerti-topic-back" to="/">Atherva ↗</Link>
