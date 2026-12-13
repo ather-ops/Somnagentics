@@ -280,9 +280,9 @@ async function deliverReport(client, req, fetchFn) {
     await client.query(
       `UPDATE public.alerti_daily_report_runs
           SET status = 'sent', sent_at = now(), provider_message_id = $2,
-              error_code = NULL
+              subject = $3, report_text = $4, error_code = NULL
         WHERE id = $1`,
-      [runId, providerMessageId],
+      [runId, providerMessageId, subject, text],
     );
     await client.query("COMMIT");
     return { status: 200, body: { ok: true, sent: true, report_run_id: runId } };
