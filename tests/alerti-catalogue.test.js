@@ -30,7 +30,7 @@ test("rejects malformed products without stable Shopify identifiers", () => {
   assert.equal(normalizeShopifyProduct({ id: 1, title: "", handle: "empty" }, "https://shop.example.com"), null);
 });
 
-test("fetches and normalizes a public Shopify catalogue through the pinned request path", async () => {
+test("fetches a bounded Shopify batch through the pinned request path", async () => {
   let requestedUrl = "";
   const result = await fetchShopifyCatalogue("https://shop.example.com", {
     lookup: async () => [{ address: "93.184.216.34", family: 4 }],
@@ -43,10 +43,45 @@ test("fetches and normalizes a public Shopify catalogue through the pinned reque
       };
     },
   });
-  assert.equal(requestedUrl, "https://shop.example.com/products.json?limit=250");
+  assert.equal(requestedUrl, "https://shop.example.com/products.json?limit=50");
   assert.equal(result.ok, true);
   assert.equal(result.products.length, 1);
   assert.equal(result.products[0].source_product_id, "7");
+  assert.equal(result.requested_limit, 50);
+});
+
+test("retries oversized catalogue responses with smaller bounded batches", async () => {
+  const requestedLimits = [];
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      const limit = Number(new URL(url).searchParams.get("limit"));
+      requestedLimits.push(limit);
+      if (limit > 10) throw new Error("response_too_large");
+      return {
+        statusCode: 200,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ products: [{ id: 9, title: "Shoe", handle: "shoe", variants: [] }] }),
+      };
+    },
+  });
+  assert.deepEqual(requestedLimits, [50, 25, 10]);
+  assert.equal(result.ok, true);
+  assert.equal(result.requested_limit, 10);
+  assert.equal(result.products.length, 1);
+});
+
+test("returns a stable size error when every bounded batch is oversized", async () => {
+  const requestedLimits = [];
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      requestedLimits.push(Number(new URL(url).searchParams.get("limit")));
+      throw new Error("response_too_large");
+    },
+  });
+  assert.deepEqual(requestedLimits, [50, 25, 10, 5]);
+  assert.deepEqual(result, { ok: false, error: "catalogue_response_too_large" });
 });
 
 test("reports blocked public catalogues without attempting to bypass access controls", async () => {
