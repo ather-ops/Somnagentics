@@ -162,7 +162,7 @@ export default function ProductIntelligencePage() {
   const deltaPercent = delta !== null && firstPriced
     ? (delta / Number(firstPriced.price)) * 100 : null;
   const inaccessible = competitors.filter(store =>
-    store.platform === "shopify" && store.verification_error?.startsWith("catalogue_blocked"));
+    store.catalogue_status === "blocked" || (store.platform === "shopify" && store.verification_error?.startsWith("catalogue_blocked")));
 
   return <section className="alerti-products-page">
     <header className="alerti-products-heading">
