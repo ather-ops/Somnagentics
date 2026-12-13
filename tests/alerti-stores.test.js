@@ -62,6 +62,10 @@ test("lists stores on a same-origin GET without an Origin header", async () => {
       assert.equal(params[0], workspaceId);
       return { rows: [{ id: "store-1", store_domain: "example.com" }], rowCount: 1 };
     }
+    if (sql.includes("SELECT report_email")) {
+      assert.equal(params[0], workspaceId);
+      return { rows: [{ report_email: "customer@example.com" }], rowCount: 1 };
+    }
     throw new Error("Unexpected query");
   });
   try {
@@ -72,6 +76,7 @@ test("lists stores on a same-origin GET without an Origin header", async () => {
     }), res);
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.stores[0].store_domain, "example.com");
+    assert.equal(res.body.report_email, "customer@example.com");
   } finally {
     pool.restore();
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
@@ -141,4 +146,47 @@ test("rejects cross-origin requests before opening the database", async () => {
   const res = response();
   await handler(request("GET", {}, { origin: "https://attacker.example" }), res);
   assert.equal(res.statusCode, 403);
+});
+
+
+test("saves a normalized report recipient to the current workspace", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const pool = installPool((sql, params) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    if (sql.includes("UPDATE public.alerti_anonymous_workspaces")) {
+      assert.equal(params[0], "customer@example.com");
+      assert.equal(params[1], workspaceId);
+      return { rows: [], rowCount: 1 };
+    }
+    throw new Error("Unexpected query");
+  });
+  try {
+    const res = response();
+    await handler(request("POST", { action: "save-recipient", email: " Customer@Example.com " }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.report_email, "customer@example.com");
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
+
+test("rejects malformed report recipient email addresses", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const pool = installPool((sql) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    throw new Error("Invalid email should stop before update");
+  });
+  try {
+    for (const email of ["not-an-email", "x@", "x y@example.com", ""]) {
+      const res = response();
+      await handler(request("POST", { action: "save-recipient", email }), res);
+      assert.equal(res.statusCode, 400);
+    }
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
 });
