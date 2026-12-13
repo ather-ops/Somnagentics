@@ -22,6 +22,9 @@ type Competitor = {
   platform: string;
   status: string;
   verification_error: string | null;
+  catalogue_status: string;
+  catalogue_error: string | null;
+  catalogue_checked_at: string | null;
   product_count: number;
 };
 
