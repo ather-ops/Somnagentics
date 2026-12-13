@@ -16,7 +16,7 @@ export default function StoresPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
-  const [verifying, setVerifying] = useState<string | null>(null);
+  const [verifyingAll, setVerifyingAll] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -63,27 +63,30 @@ export default function StoresPage() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload?.error || "Unable to add this competitor.");
       setStores(current => [payload.store, ...current]); setUrl("");
-      setNotice("Competitor saved. Verify its public storefront before product discovery.");
+      setNotice("Competitor saved. Verify your stores when you're ready.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to add this competitor.");
     } finally { setSaving(false); }
   }
 
-  async function verifyStore(id: string) {
-    setVerifying(id); setError(""); setNotice("");
+  async function verifyAllStores() {
+    setVerifyingAll(true); setError(""); setNotice("");
     try {
       const response = await fetch("/api/alerti/stores", {
         method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "verify", id }),
+        body: JSON.stringify({ action: "verify-all" }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload?.error || "Unable to verify this storefront.");
-      setStores(current => current.map(store => store.id === id ? payload.store : store));
-      setNotice(payload.message || "Verification completed.");
+      if (!response.ok) throw new Error(payload?.error || "Unable to verify competitor stores.");
+      if (Array.isArray(payload.stores)) setStores(payload.stores);
+      const emailMessage = payload.email_sent
+        ? ` Confirmation email sent to ${reportEmail}.`
+        : ` Verification finished, but the email could not be sent: ${payload.email_message || "email delivery is not configured"}.`;
+      setNotice(`${payload.verified_count} of ${payload.total_count} stores verified.${emailMessage}`);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to verify this storefront.");
-    } finally { setVerifying(null); }
+      setError(err instanceof Error ? err.message : "Unable to verify competitor stores.");
+    } finally { setVerifyingAll(false); }
   }
 
   async function removeStore(id: string) {
@@ -117,6 +120,8 @@ export default function StoresPage() {
     return "Not verified";
   }
 
+  const verifiedCount = stores.filter(store => store.status === "active" && store.platform === "shopify").length;
+
   return <section className="alerti-stores-page">
     <div className="alerti-stores-heading">
       <div><span className="alerti-overline">COMPETITOR MONITORING</span><h1>Stores<span>.</span></h1><p>Add public Shopify storefronts you want Alerti to watch.</p></div>
@@ -130,7 +135,7 @@ export default function StoresPage() {
           <input id="alerti-report-email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" value={reportEmail} onChange={event => setReportEmail(event.target.value)} required maxLength={254} />
           <button type="submit" disabled={savingRecipient || !reportEmail.trim()}>{savingRecipient ? "Saving..." : "Save email"} <Icon name="arrow" size={15} /></button>
         </div>
-        <small>Use your own email address. Alerti will send monitoring reports here, not to the competitor's owner.</small>
+        <small>Use your own email address. Alerti sends setup confirmations and monitoring reports here.</small>
       </form>
       <form className="alerti-store-form" onSubmit={addStore}>
         <label htmlFor="alerti-store-url">Competitor storefront URL</label>
@@ -140,9 +145,10 @@ export default function StoresPage() {
     </div>
     {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
-    <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>Only stores saved in this browser workspace appear here.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
+    <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{verifiedCount} of {stores.length} stores verified.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
+    {!loading && stores.length > 0 && <div className="alerti-store-bulk-action"><button type="button" onClick={() => void verifyAllStores()} disabled={verifyingAll || !reportEmail.trim()}>{verifyingAll ? "Verifying all stores..." : "Verify all stores and email me"} <Icon name="arrow" size={15} /></button><small>Alerti checks every competitor in this workspace, then emails the verification summary to your saved address.</small></div>}
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first Shopify competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{statusLabel(store)}</span><button type="button" className="alerti-store-verify" onClick={() => void verifyStore(store.id)} disabled={verifying === store.id || (store.status === "active" && store.platform === "shopify")}>{verifying === store.id ? "Checking..." : store.status === "active" ? "Verified" : "Verify"}</button><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{statusLabel(store)}</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
     <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Alerti checks the public catalogue first, then uses storefront HTML signals when the catalogue endpoint is blocked. Detection does not guarantee product data is accessible.</p>
   </section>;
 }
