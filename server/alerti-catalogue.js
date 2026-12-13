@@ -103,7 +103,7 @@ async function fetchProductDetails(origin, product, options) {
 
 function sitemapLocations(xml) {
   if (typeof xml !== "string" || xml.length > 1024 * 1024) return [];
-  return [...xml.matchAll(/<loc>\\s*([\\s\\S]*?)\\s*<\\/loc>/gi)]
+  return [...xml.matchAll(/<loc>\s*([\s\S]*?)\s*<\/loc>/gi)]
     .map(match => match[1].trim().replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">"))
     .filter(Boolean);
 }
@@ -112,7 +112,7 @@ function sameOriginSitemapUrl(value, origin) {
   try {
     const url = new URL(value, origin);
     if (url.origin !== origin || url.protocol !== "https:" || url.username || url.password) return null;
-    if (!/^\\/sitemap_products(?:_[0-9]+)?\\.xml$/i.test(url.pathname)) return null;
+    if (!/^\/sitemap_products(?:_[0-9]+)?\.xml$/i.test(url.pathname)) return null;
     return url;
   } catch { return null; }
 }
@@ -121,7 +121,7 @@ function productHandleFromSitemapUrl(value, origin) {
   try {
     const url = new URL(value, origin);
     if (url.origin !== origin || url.protocol !== "https:") return null;
-    const match = url.pathname.match(/^\\/products\\/([^/]+)\\/?$/i);
+    const match = url.pathname.match(/^\/products\/([^/]+)\/?$/i);
     return match ? decodeURIComponent(match[1]).slice(0, 500) : null;
   } catch { return null; }
 }
