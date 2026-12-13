@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash, randomBytes } from "node:crypto";
-import { handler, isValidReportEmail } from "../server/alerti-stores.js";
+import { handler, isValidReportEmail, isValidDailyReportTime } from "../server/alerti-stores.js";
 
 function response() {
   return {
@@ -50,6 +50,11 @@ function installPool(query) {
   };
 }
 
+test("accepts valid 24-hour report times and rejects malformed values", () => {
+  for (const time of ["00:00", "08:30", "12:00", "23:59"]) assert.equal(isValidDailyReportTime(time), true);
+  for (const time of ["24:00", "12:60", "8:30", "noon", "", null]) assert.equal(isValidDailyReportTime(time), false);
+});
+
 test("accepts ordinary valid email addresses and rejects malformed values", () => {
   for (const email of ["customer@example.com", "first.last+alerti@sub.example.co.uk"]) {
     assert.equal(isValidReportEmail(email), true);
@@ -73,7 +78,7 @@ test("lists stores on a same-origin GET without an Origin header", async () => {
     }
     if (sql.includes("SELECT report_email")) {
       assert.equal(params[0], workspaceId);
-      return { rows: [{ report_email: "customer@example.com" }], rowCount: 1 };
+      return { rows: [{ report_email: "customer@example.com", daily_report_time: "09:15", report_timezone: "Asia/Kolkata" }], rowCount: 1 };
     }
     throw new Error("Unexpected query");
   });
@@ -83,6 +88,8 @@ test("lists stores on a same-origin GET without an Origin header", async () => {
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.stores[0].store_domain, "example.com");
     assert.equal(res.body.report_email, "customer@example.com");
+    assert.equal(res.body.daily_report_time, "09:15");
+    assert.equal(res.body.report_timezone, "Asia/Kolkata");
   } finally {
     pool.restore();
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
