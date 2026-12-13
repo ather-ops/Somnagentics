@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { requestPublicUrl } from "./alerti-store-verification.js";
 
 const MAX_PRODUCTS = 250;
+const CATALOGUE_LIMITS = [50, 25, 10, 5];
 
 export function normalizeShopifyProduct(product, storeUrl) {
   if (!product || (typeof product.id !== "string" && typeof product.id !== "number")) return null;
@@ -36,41 +37,58 @@ export function normalizeShopifyProduct(product, storeUrl) {
 
 export async function fetchShopifyCatalogue(storeUrl, options = {}) {
   const origin = new URL(storeUrl).origin;
-  let response;
-  try {
-    response = await requestPublicUrl(
-      new URL("/products.json?limit=250", origin),
-      "application/json",
-      options,
-    );
-  } catch (error) {
-    const code = error?.message === "request_timeout" ? "catalogue_timeout"
-      : error?.message === "response_too_large" ? "catalogue_response_too_large"
-      : error?.message === "unsafe_address" || error?.message === "unsafe_redirect" ? "catalogue_unsafe_destination"
-      : "catalogue_request_failed";
-    return { ok: false, error: code };
+  let lastOversizeError = false;
+
+  // Large Shopify catalogues can exceed the bounded 1 MB response limit even
+  // when requesting the API's maximum page size. Retry with progressively
+  // smaller public batches; never raise the global response-size ceiling.
+  for (const limit of CATALOGUE_LIMITS) {
+    let response;
+    try {
+      response = await requestPublicUrl(
+        new URL(`/products.json?limit=${limit}`, origin),
+        "application/json",
+        options,
+      );
+    } catch (error) {
+      if (error?.message === "response_too_large") {
+        lastOversizeError = true;
+        continue;
+      }
+      const code = error?.message === "request_timeout" ? "catalogue_timeout"
+        : error?.message === "unsafe_address" || error?.message === "unsafe_redirect" ? "catalogue_unsafe_destination"
+        : "catalogue_request_failed";
+      return { ok: false, error: code };
+    }
+
+    if (response.statusCode !== 200) {
+      return { ok: false, error: response.statusCode === 403 ? "catalogue_access_denied"
+        : response.statusCode === 404 ? "catalogue_not_available"
+        : `catalogue_http_${response.statusCode}` };
+    }
+    if (!String(response.headers["content-type"] || "").toLowerCase().includes("json")) {
+      return { ok: false, error: "catalogue_invalid_content_type" };
+    }
+
+    let payload;
+    try { payload = JSON.parse(response.body); }
+    catch { return { ok: false, error: "catalogue_invalid_json" }; }
+    if (!payload || !Array.isArray(payload.products)) {
+      return { ok: false, error: "catalogue_invalid_shape" };
+    }
+
+    const products = payload.products.slice(0, MAX_PRODUCTS)
+      .map(product => normalizeShopifyProduct(product, origin))
+      .filter(Boolean);
+    return {
+      ok: true,
+      products,
+      truncated: payload.products.length > limit || limit < MAX_PRODUCTS,
+      requested_limit: limit,
+    };
   }
 
-  if (response.statusCode !== 200) {
-    return { ok: false, error: response.statusCode === 403 ? "catalogue_access_denied"
-      : response.statusCode === 404 ? "catalogue_not_available"
-      : `catalogue_http_${response.statusCode}` };
-  }
-  if (!String(response.headers["content-type"] || "").toLowerCase().includes("json")) {
-    return { ok: false, error: "catalogue_invalid_content_type" };
-  }
-
-  let payload;
-  try { payload = JSON.parse(response.body); }
-  catch { return { ok: false, error: "catalogue_invalid_json" }; }
-  if (!payload || !Array.isArray(payload.products)) {
-    return { ok: false, error: "catalogue_invalid_shape" };
-  }
-
-  const products = payload.products.slice(0, MAX_PRODUCTS)
-    .map(product => normalizeShopifyProduct(product, origin))
-    .filter(Boolean);
-  return { ok: true, products, truncated: payload.products.length > MAX_PRODUCTS };
+  return { ok: false, error: lastOversizeError ? "catalogue_response_too_large" : "catalogue_request_failed" };
 }
 
 export async function discoverAndSaveProducts(client, { workspaceId, competitor }) {
@@ -149,5 +167,6 @@ export async function discoverAndSaveProducts(client, { workspaceId, competitor 
     price_changes: priceChanges,
     stock_changes: stockChanges,
     truncated: catalogue.truncated,
+    requested_limit: catalogue.requested_limit,
   };
 }
