@@ -123,8 +123,8 @@ async function loadReportContext(client, workspaceId) {
   const events = await client.query(
     `WITH new_arrivals AS (
        SELECT p.id AS product_id, p.competitor_id, c.store_domain,
-              p.title, p.product_url, NULL::numeric AS previous_price,
-              p.price AS current_price, NULL::boolean AS previous_stock,
+              p.title, p.product_url, p.currency,
+              NULL::numeric AS previous_price, p.price AS current_price, NULL::boolean AS previous_stock,
               p.in_stock AS current_stock, 'NEW_ARRIVAL'::text AS event_type,
               p.first_seen_at AS observed_at
          FROM public.alerti_catalog_products p
@@ -155,7 +155,7 @@ async function loadReportContext(client, workspaceId) {
           AND h.observed_at >= now() - interval '24 hours'
      ),
      price_events AS (
-       SELECT product_id, competitor_id, store_domain, title, product_url,
+       SELECT product_id, competitor_id, store_domain, title, product_url, currency,
               previous_price, price AS current_price, previous_stock,
               in_stock AS current_stock,
               CASE WHEN price < previous_price THEN 'PRICE_DROP'
@@ -167,7 +167,7 @@ async function loadReportContext(client, workspaceId) {
           AND price IS DISTINCT FROM previous_price
      ),
      stock_events AS (
-       SELECT product_id, competitor_id, store_domain, title, product_url,
+       SELECT product_id, competitor_id, store_domain, title, product_url, currency,
               previous_price, price AS current_price, previous_stock,
               in_stock AS current_stock, 'STOCK_CHANGE'::text AS event_type,
               observed_at
