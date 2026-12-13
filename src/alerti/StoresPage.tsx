@@ -80,7 +80,7 @@ export default function StoresPage() {
         throw new Error(payload?.error || "Unable to discover this product catalogue.");
       }
       setStores(current => current.map(item => item.id === store.id ? { ...item, catalogue_status: "accessible", catalogue_error: null } : item));
-      const suffix = payload.truncated ? " The catalogue was capped at 250 products for beta." : "";
+      const suffix = payload.truncated ? ` Discovery used a bounded batch of ${payload.requested_limit || 50} products for beta.` : "";
       setNotice(`Discovered ${payload.discovered_count} products for ${store.store_domain}: ${payload.new_count} new, ${payload.updated_count} existing, ${payload.price_changes} price changes, ${payload.stock_changes} stock changes.${suffix}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to discover this product catalogue.");
