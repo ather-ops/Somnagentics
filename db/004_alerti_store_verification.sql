@@ -61,8 +61,8 @@ CREATE TABLE IF NOT EXISTS public.alerti_catalog_product_history (
   observed_at timestamptz NOT NULL DEFAULT now(),
   FOREIGN KEY (workspace_id, product_id)
     REFERENCES public.alerti_catalog_products(workspace_id, id) ON DELETE CASCADE,
-  FOREIGN KEY (competitor_id)
-    REFERENCES public.alerti_competitors(id) ON DELETE CASCADE
+  FOREIGN KEY (workspace_id, competitor_id)
+    REFERENCES public.alerti_competitors(workspace_id, id) ON DELETE CASCADE
 );
 
 CREATE INDEX IF NOT EXISTS alerti_catalog_product_history_product_time_idx
