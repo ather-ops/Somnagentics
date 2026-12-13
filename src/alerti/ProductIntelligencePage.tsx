@@ -205,7 +205,7 @@ export default function ProductIntelligencePage() {
 
             <div className="alerti-product-metrics">
               <article><span>Latest observed price</span><strong>{formatPrice(selected.price, selected.currency)}</strong><small>Last seen {formatDate(selected.last_seen_at, { dateStyle: "medium", timeStyle: "short" })}</small></article>
-              <article><span>Price movement</span><strong className={delta === null ? "" : delta < 0 ? "is-down" : delta > 0 ? "is-up" : ""}>{deltaPercent === null ? "Not enough data" : `${delta > 0 ? "+" : ""}${deltaPercent.toFixed(2)}%`}</strong><small>{delta === null ? "Need at least two priced observations" : `${delta > 0 ? "+" : ""}${formatPrice(delta, selected.currency)} over ${range}`}</small></article>
+              <article><span>Price movement</span><strong className={delta === null ? "" : delta < 0 ? "is-down" : delta > 0 ? "is-up" : ""}>{deltaPercent === null ? "Not enough data" : `${delta !== null && delta > 0 ? "+" : ""}${deltaPercent.toFixed(2)}%`}</strong><small>{delta === null ? "Need at least two priced observations" : `${delta !== null && delta > 0 ? "+" : ""}${formatPrice(delta, selected.currency)} over ${range}`}</small></article>
             </div>
 
             <section className="alerti-price-panel">
