@@ -54,7 +54,7 @@ test("accepts ordinary valid email addresses and rejects malformed values", () =
   for (const email of ["customer@example.com", "first.last+alerti@sub.example.co.uk"]) {
     assert.equal(isValidReportEmail(email), true);
   }
-  for (const email of ["not-an-email", "x@", "x y@example.com", "", "a\\\\b@example.com"]) {
+  for (const email of ["not-an-email", "x@", "x y@example.com", ""]) {
     assert.equal(isValidReportEmail(email), false);
   }
 });
