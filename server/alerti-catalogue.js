@@ -108,10 +108,17 @@ function sitemapLocations(xml) {
     .filter(Boolean);
 }
 
+function sameStoreHost(left, right) {
+  const normalize = hostname => hostname.toLowerCase().replace(/^www\\./, "");
+  return normalize(left) === normalize(right);
+}
+
 function sameOriginSitemapUrl(value, origin) {
   try {
     const url = new URL(value, origin);
-    if (url.origin !== origin || url.protocol !== "https:" || url.username || url.password) return null;
+    const base = new URL(origin);
+    if (!sameStoreHost(url.hostname, base.hostname) || url.protocol !== "https:" ||
+        url.port || url.username || url.password) return null;
     if (!/^\/sitemap_products(?:_[0-9]+)?\.xml$/i.test(url.pathname)) return null;
     return url;
   } catch { return null; }
@@ -120,7 +127,9 @@ function sameOriginSitemapUrl(value, origin) {
 function productHandleFromSitemapUrl(value, origin) {
   try {
     const url = new URL(value, origin);
-    if (url.origin !== origin || url.protocol !== "https:") return null;
+    const base = new URL(origin);
+    if (!sameStoreHost(url.hostname, base.hostname) || url.protocol !== "https:" ||
+        url.port || url.username || url.password) return null;
     const match = url.pathname.match(/^\/products\/([^/]+)\/?$/i);
     return match ? decodeURIComponent(match[1]).slice(0, 500) : null;
   } catch { return null; }
@@ -131,10 +140,10 @@ async function fetchSitemapProductHandles(origin, options) {
   try {
     root = await requestPublicUrl(new URL("/sitemap.xml", origin), "application/xml,text/xml", options);
   } catch (error) {
-    return { ok: false, error: error?.message === "response_too_large" ? "sitemap_response_too_large" : "sitemap_unavailable" };
+    return { ok: false, error: error?.message === "response_too_large" ? "catalogue_sitemap_response_too_large" : "catalogue_sitemap_unavailable" };
   }
   if (root.statusCode !== 200) {
-    return { ok: false, error: root.statusCode === 403 ? "sitemap_access_denied" : "sitemap_unavailable" };
+    return { ok: false, error: root.statusCode === 403 ? "catalogue_sitemap_access_denied" : `catalogue_sitemap_http_${root.statusCode}` };
   }
   const locations = sitemapLocations(root.body);
   const productSitemaps = [];
@@ -144,18 +153,28 @@ async function fetchSitemapProductHandles(origin, options) {
       if (sitemapUrl) productSitemaps.push(sitemapUrl);
       if (productSitemaps.length >= 2) break;
     }
+    if (!productSitemaps.length) return { ok: false, error: "catalogue_sitemap_has_no_product_maps" };
   } else {
     productSitemaps.push(new URL("/sitemap.xml", origin));
   }
   const handles = [];
+  let sitemapFailure = null;
   for (const sitemapUrl of productSitemaps) {
     let response;
     try {
-      response = sitemapUrl.pathname === "/sitemap.xml"
+      response = sitemapUrl.href === new URL("/sitemap.xml", origin).href
         ? root
         : await requestPublicUrl(sitemapUrl, "application/xml,text/xml", options);
-    } catch { continue; }
-    if (response.statusCode !== 200) continue;
+    } catch (error) {
+      sitemapFailure ||= error?.message === "response_too_large"
+        ? "catalogue_product_sitemap_response_too_large" : "catalogue_product_sitemap_unavailable";
+      continue;
+    }
+    if (response.statusCode !== 200) {
+      sitemapFailure ||= response.statusCode === 403
+        ? "catalogue_product_sitemap_access_denied" : `catalogue_product_sitemap_http_${response.statusCode}`;
+      continue;
+    }
     for (const location of sitemapLocations(response.body)) {
       const handle = productHandleFromSitemapUrl(location, origin);
       if (handle && !handles.includes(handle)) handles.push(handle);
@@ -163,7 +182,9 @@ async function fetchSitemapProductHandles(origin, options) {
     }
     if (handles.length >= MAX_PRODUCTS_PER_SCAN) break;
   }
-  return { ok: handles.length > 0, handles, error: handles.length ? null : "sitemap_no_products" };
+  return handles.length
+    ? { ok: true, handles, error: null }
+    : { ok: false, error: sitemapFailure || "catalogue_sitemap_no_products" };
 }
 
 async function fetchSitemapProductDetails(origin, handle, options) {
@@ -215,13 +236,13 @@ export async function fetchShopifyCatalogue(storeUrl, options = {}) {
   // an access denial; this fallback is not a way around storefront restrictions.
   if (listing.error !== "catalogue_response_too_large") return listing;
   const sitemap = await fetchSitemapProductHandles(origin, options);
-  if (!sitemap.ok) return { ok: false, error: listing.error };
+  if (!sitemap.ok) return sitemap;
   const products = (await mapWithConcurrency(
     sitemap.handles,
     DETAIL_CONCURRENCY,
     handle => fetchSitemapProductDetails(origin, handle, options),
   )).filter(Boolean);
-  if (!products.length) return { ok: false, error: "catalogue_response_too_large" };
+  if (!products.length) return { ok: false, error: "catalogue_product_details_unavailable" };
   return {
     ok: true,
     products,
