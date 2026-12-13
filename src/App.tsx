@@ -5,11 +5,13 @@ import AlertiLanding from "./alerti/AlertiLanding";
 import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
 import StoresPage from "./alerti/StoresPage";
+import ProductIntelligencePage from "./alerti/ProductIntelligencePage";
 import AlertiIsland from "./alerti/AlertiIsland";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
 import "./alerti/stores.css";
+import "./alerti/products.css";
 import Home, { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
@@ -44,7 +46,8 @@ export default function App() {
         <Route path="/alerti/app" element={<Workspace />}>
           <Route index element={<WorkspacePlaceholder />} />
           <Route path="stores" element={<StoresPage />} />
-          {["products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
+          <Route path="products" element={<ProductIntelligencePage />} />
+          {["alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

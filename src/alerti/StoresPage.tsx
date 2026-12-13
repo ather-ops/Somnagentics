@@ -5,7 +5,7 @@ import { Icon } from "../components/Icon";
 type Store = {
   id: string; store_url: string; store_domain: string; platform: string;
   status: string; created_at: string; verified_at?: string | null;
-  verification_error?: string | null;
+  verification_error?: string | null; catalogue_status?: string; catalogue_error?: string | null;
 };
 
 export default function StoresPage() {
@@ -75,7 +75,11 @@ export default function StoresPage() {
         body: JSON.stringify({ action: "discover-products", store_id: store.id }),
       });
       const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload?.error || "Unable to discover this product catalogue.");
+      if (!response.ok) {
+        if (payload.catalogue_status) setStores(current => current.map(item => item.id === store.id ? { ...item, catalogue_status: payload.catalogue_status, catalogue_error: payload.code || null } : item));
+        throw new Error(payload?.error || "Unable to discover this product catalogue.");
+      }
+      setStores(current => current.map(item => item.id === store.id ? { ...item, catalogue_status: "accessible", catalogue_error: null } : item));
       const suffix = payload.truncated ? " The catalogue was capped at 250 products for beta." : "";
       setNotice(`Discovered ${payload.discovered_count} products for ${store.store_domain}: ${payload.new_count} new, ${payload.updated_count} existing, ${payload.price_changes} price changes, ${payload.stock_changes} stock changes.${suffix}`);
     } catch (err) {
@@ -101,15 +105,15 @@ export default function StoresPage() {
   }
 
   function verificationLabel(store: Store) {
+    if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Shopify verified · Catalogue blocked";
     if (store.platform === "shopify" && store.status === "active") return "Shopify verified";
-    if (store.platform === "shopify" && store.verification_error?.startsWith("catalogue_blocked")) return "Shopify detected · Catalogue blocked";
     if (store.status === "error") return "Verification failed";
     return "Platform unknown";
   }
 
   function statusLabel(store: Store) {
+    if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue blocked";
     if (store.status === "active" && store.platform === "shopify") return "Verified";
-    if (store.platform === "shopify" && store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue blocked";
     if (store.status === "error") return "Verification failed";
     return "Not verified";
   }

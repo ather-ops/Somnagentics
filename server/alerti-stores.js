@@ -126,7 +126,8 @@ export async function handler(req, res) {
       const [result, workspace] = await Promise.all([
         client.query(
           `SELECT id, store_url, store_domain, platform, status, created_at,
-                  verified_at, last_verification_at, verification_error
+                  verified_at, last_verification_at, verification_error,
+                  catalogue_status, catalogue_error, catalogue_checked_at
              FROM public.alerti_competitors
             WHERE workspace_id = $1
             ORDER BY created_at DESC`,
@@ -232,12 +233,30 @@ export async function handler(req, res) {
 
       const discovery = await discoverAndSaveProducts(client, { workspaceId, competitor });
       if (!discovery.ok) {
+        const catalogueStatus = discovery.error === "catalogue_access_denied" ||
+          discovery.error === "catalogue_unsafe_destination" ? "blocked"
+          : discovery.error === "catalogue_not_available" ? "unavailable" : "error";
+        await client.query(
+          `UPDATE public.alerti_competitors
+              SET catalogue_status = $1, catalogue_error = $2,
+                  catalogue_checked_at = now(), updated_at = now()
+            WHERE id = $3 AND workspace_id = $4`,
+          [catalogueStatus, discovery.error, competitor.id, workspaceId],
+        );
         return send(res, 422, {
           error: "Alerti could not access this public product catalogue.",
           code: discovery.error,
+          catalogue_status: catalogueStatus,
         });
       }
-      return send(res, 200, { ok: true, store_id: competitor.id, ...discovery });
+      await client.query(
+        `UPDATE public.alerti_competitors
+            SET catalogue_status = 'accessible', catalogue_error = NULL,
+                catalogue_checked_at = now(), updated_at = now()
+          WHERE id = $1 AND workspace_id = $2`,
+        [competitor.id, workspaceId],
+      );
+      return send(res, 200, { ok: true, store_id: competitor.id, catalogue_status: "accessible", ...discovery });
     }
 
     if (req.method === "POST" && req.body?.action === "save-recipient") {
