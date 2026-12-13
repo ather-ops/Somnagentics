@@ -171,3 +171,8 @@ Use one Schedule Trigger every 5 minutes, then:
 4. HTTP Request: POST `/api/internal/alerti/reports` with action `deliver`, the returned `report_run_id`, and the generated subject/text. Use the same Header Auth credential.
 
 Do not put the recipient address or Resend API key in the LLM prompt or browser. The delivery endpoint reads the recipient from the workspace and sends through the server-side `RESEND_API_KEY` and `ALERTI_FROM_EMAIL` environment variables. On a generation failure, call the `release` action so the workspace can be retried. Inspect a test execution before activating the workflow for beta customers.
+
+
+## Alerti customer report history
+
+Apply `db/010_alerti_report_history.sql` after `db/009_alerti_daily_report_runs.sql`. The daily report delivery endpoint stores the subject and plain-text body only after Resend accepts the message. The customer-facing `GET /api/alerti/reports` endpoint authenticates the existing Alerti workspace cookie and returns up to 60 report runs scoped to that workspace. The Reports page is available at `/alerti/app/reports`; report copy is rendered as plain text and never interpreted as HTML.
