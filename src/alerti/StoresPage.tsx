@@ -113,11 +113,11 @@ export default function StoresPage() {
         <label htmlFor="alerti-store-url">Competitor website URL</label>
         <div className="alerti-store-form__row">
           <input id="alerti-store-url" type="url" inputMode="url" placeholder="https://competitor.com" value={url} onChange={event => setUrl(event.target.value)} required maxLength={2048} />
-          <button type="submit" disabled={settingUp || stores.length >= 10}>{settingUp ? "Saving & verifying..." : "Verify & send email"} <Icon name="arrow" size={15} /></button>
         </div>
         <label htmlFor="alerti-daily-report-time">Daily intelligence email time (IST)</label>
         <div className="alerti-store-form__row alerti-store-form__schedule">
           <input id="alerti-daily-report-time" type="time" value={dailyReportTime} onChange={event => setDailyReportTime(event.target.value)} required />
+          <button type="submit" disabled={settingUp || stores.length >= 10}>{settingUp ? "Saving & verifying..." : "Verify & send email"} <Icon name="arrow" size={15} /></button>
         </div>
         <small>Your selected time is saved with this workspace. Daily report delivery will activate when monitoring automation is connected. Timezone: Asia/Kolkata (IST). Maximum 10 competitors per beta workspace.</small>
       </form>
