@@ -1,6 +1,24 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { hasShopifyHtmlSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
+import { classifyVerificationFailure, hasShopifyHtmlSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
+
+test("classifies network errors into safe diagnostic categories", () => {
+  const cases = [
+    [{ code: "ENOTFOUND" }, "dns_lookup_failed"],
+    [{ code: "EAI_AGAIN" }, "dns_lookup_failed"],
+    [{ code: "ECONNRESET" }, "connection_reset"],
+    [{ code: "ECONNREFUSED" }, "connection_refused"],
+    [{ code: "ENETUNREACH" }, "network_unreachable"],
+    [{ code: "ETIMEDOUT" }, "timeout"],
+    [{ code: "EPROTO" }, "tls_handshake_failed"],
+    [{ code: "ERR_TLS_CERT_ALTNAME_INVALID" }, "tls_handshake_failed"],
+    [{ message: "response_too_large" }, "response_too_large"],
+    [{ message: "unsafe_address" }, "unsafe_address"],
+  ];
+  for (const [error, expected] of cases) {
+    assert.equal(classifyVerificationFailure(error), expected);
+  }
+});
 
 test("accepts public IPv4 and globally routable IPv6 addresses", () => {
   assert.equal(isPublicAddress("8.8.8.8"), true);
@@ -72,7 +90,23 @@ test("classifies a Shopify storefront with blocked catalogue endpoint separately
   assert.equal(result.verified, false);
   assert.equal(result.platform, "shopify");
   assert.equal(result.error, "catalogue_blocked");
+  assert.equal(result.diagnostic_code, "catalogue_http_403");
   assert.equal(result.detection_method, "storefront_html");
+});
+
+test("reports catalogue and homepage failures separately without raw error text", async () => {
+  let requestCount = 0;
+  const result = await verifyShopifyStorefront("https://shop.example", {
+    lookup: async () => [{ address: "8.8.8.8", family: 4 }],
+    requestPinned: async () => {
+      requestCount += 1;
+      const error = new Error("private host detail should not escape");
+      error.code = requestCount === 1 ? "ENOTFOUND" : "ECONNRESET";
+      throw error;
+    },
+  });
+  assert.equal(result.error, "catalogue_dns_lookup_failed_homepage_connection_reset");
+  assert.equal(JSON.stringify(result).includes("private host detail"), false);
 });
 
 test("falls back to homepage detection when products endpoint is unreachable", async () => {
@@ -87,6 +121,7 @@ test("falls back to homepage detection when products endpoint is unreachable", a
   });
   assert.equal(result.platform, "shopify");
   assert.equal(result.error, "catalogue_blocked");
+  assert.equal(result.diagnostic_code, "catalogue_request_failed");
 });
 
 test("rejects unsafe redirect targets before making another request", async () => {
@@ -99,6 +134,6 @@ test("rejects unsafe redirect targets before making another request", async () =
     },
   });
   assert.equal(result.verified, false);
-  assert.equal(result.error, "unsafe_redirect");
-  assert.equal(requests, 1);
+  assert.equal(result.error, "catalogue_unsafe_redirect_homepage_unsafe_redirect");
+  assert.equal(requests, 2);
 });
