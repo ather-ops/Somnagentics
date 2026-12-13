@@ -142,7 +142,7 @@ test("backs off blocked catalogues for 24 hours without bypassing access restric
   }
 });
 
-test("limits each scheduler invocation to ten competitors", async () => {
+test("caps each scheduler invocation at one competitor for serverless safety", async () => {
   const pool = installPool({ claimed: [] });
   const handler = createMonitorHandler({
     getPoolFn: () => globalThis.__alertiMonitorPool,
