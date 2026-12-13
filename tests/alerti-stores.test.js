@@ -194,3 +194,48 @@ test("rejects malformed report recipient email addresses", async () => {
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
   }
 });
+
+test("single-step setup refuses to continue when the workspace email cannot be persisted", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const pool = installPool((sql, params) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    if (sql.includes("UPDATE public.alerti_anonymous_workspaces")) {
+      assert.equal(params[0], "customer@example.com");
+      assert.equal(params[1], workspaceId);
+      return { rows: [], rowCount: 0 };
+    }
+    throw new Error("Competitor must not be saved or verified without a persisted email");
+  });
+  try {
+    const res = response();
+    await handler(request("POST", {
+      action: "setup-and-verify",
+      email: " Customer@Example.com ",
+      store_url: "https://example.com",
+    }), res);
+    assert.equal(res.statusCode, 409);
+    assert.match(res.body.error, /workspace could not be found/i);
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
+
+test("recipient save reports failure when the workspace row was not updated", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const pool = installPool((sql) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    if (sql.includes("UPDATE public.alerti_anonymous_workspaces")) return { rows: [], rowCount: 0 };
+    throw new Error("Unexpected query");
+  });
+  try {
+    const res = response();
+    await handler(request("POST", { action: "save-recipient", email: "customer@example.com" }), res);
+    assert.equal(res.statusCode, 409);
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
