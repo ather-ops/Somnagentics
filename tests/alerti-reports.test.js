@@ -121,3 +121,93 @@ test("rejects unsupported internal report actions", async () => {
     pool.restore();
   }
 });
+
+
+test("sends only to the recipient stored on the workspace and marks the run sent", async () => {
+  const previousKey = process.env.RESEND_API_KEY;
+  const previousFrom = process.env.ALERTI_FROM_EMAIL;
+  process.env.RESEND_API_KEY = "test-resend-key";
+  process.env.ALERTI_FROM_EMAIL = "Alerti <reports@example.com>";
+  const runId = "3d5b99e7-cbd0-4d4e-8a2b-9a0c77f54e90";
+  const pool = installPool(async (sql) => {
+    if (sql === "BEGIN" || sql === "COMMIT") return { rows: [], rowCount: 0 };
+    if (sql.includes("SELECT r.id, r.status")) {
+      return { rows: [{ id: runId, status: "processing", report_email: "customer@example.com" }], rowCount: 1 };
+    }
+    if (sql.includes("UPDATE public.alerti_daily_report_runs")) return { rows: [], rowCount: 1 };
+    throw new Error("Unexpected query");
+  });
+  let sentPayload;
+  let sentHeaders;
+  const handler = createReportsHandler({
+    getPoolFn: () => globalThis.__alertiReportsPool,
+    getSecret: () => secret,
+    getDatabaseUrl: () => "postgresql://test",
+    fetchFn: async (_url, options) => {
+      sentPayload = JSON.parse(options.body);
+      sentHeaders = options.headers;
+      return { ok: true, json: async () => ({ id: "resend-message-123" }) };
+    },
+  });
+  try {
+    const res = response();
+    await handler(request("POST", {
+      action: "deliver",
+      report_run_id: runId,
+      subject: "Alerti daily intelligence",
+      text: "No material competitor changes were observed.",
+      email: "attacker@example.com",
+    }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.sent, true);
+    assert.deepEqual(sentPayload.to, ["customer@example.com"]);
+    assert.equal(sentPayload.from, "Alerti <reports@example.com>");
+    assert.equal(sentHeaders["Idempotency-Key"], `alerti-daily-report-${runId}`);
+    assert.ok(pool.calls.some(call => call.sql.includes("SET status = 'sent'")));
+  } finally {
+    pool.restore();
+    if (previousKey === undefined) delete process.env.RESEND_API_KEY;
+    else process.env.RESEND_API_KEY = previousKey;
+    if (previousFrom === undefined) delete process.env.ALERTI_FROM_EMAIL;
+    else process.env.ALERTI_FROM_EMAIL = previousFrom;
+  }
+});
+
+test("does not send a report run that is already marked sent", async () => {
+  const previousKey = process.env.RESEND_API_KEY;
+  const previousFrom = process.env.ALERTI_FROM_EMAIL;
+  process.env.RESEND_API_KEY = "test-resend-key";
+  process.env.ALERTI_FROM_EMAIL = "Alerti <reports@example.com>";
+  const runId = "3d5b99e7-cbd0-4d4e-8a2b-9a0c77f54e90";
+  const pool = installPool(async (sql) => {
+    if (sql === "BEGIN" || sql === "COMMIT") return { rows: [], rowCount: 0 };
+    if (sql.includes("SELECT r.id, r.status")) {
+      return { rows: [{ id: runId, status: "sent", report_email: "customer@example.com" }], rowCount: 1 };
+    }
+    throw new Error("Unexpected query");
+  });
+  let fetchCalls = 0;
+  const handler = createReportsHandler({
+    getPoolFn: () => globalThis.__alertiReportsPool,
+    getSecret: () => secret,
+    getDatabaseUrl: () => "postgresql://test",
+    fetchFn: async () => { fetchCalls += 1; return { ok: true, json: async () => ({ id: "duplicate" }) }; },
+  });
+  try {
+    const res = response();
+    await handler(request("POST", {
+      action: "deliver",
+      report_run_id: runId,
+      subject: "Alerti daily intelligence",
+      text: "Report",
+    }), res);
+    assert.equal(res.statusCode, 409);
+    assert.equal(fetchCalls, 0);
+  } finally {
+    pool.restore();
+    if (previousKey === undefined) delete process.env.RESEND_API_KEY;
+    else process.env.RESEND_API_KEY = previousKey;
+    if (previousFrom === undefined) delete process.env.ALERTI_FROM_EMAIL;
+    else process.env.ALERTI_FROM_EMAIL = previousFrom;
+  }
+});
