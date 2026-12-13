@@ -1,10 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { requestPublicUrl } from "./alerti-store-verification.js";
 
-const MAX_PRODUCTS = 250;
-const CATALOGUE_LIMITS = [50, 25, 10, 5];
+const LIST_LIMITS = [250, 100, 50, 25, 10];
+const MAX_PRODUCTS_PER_SCAN = 20;
+const DETAIL_CONCURRENCY = 4;
 
-export function normalizeShopifyProduct(product, storeUrl) {
+export function normalizeShopifyProduct(product, storeUrl, { priceInCents = false } = {}) {
   if (!product || (typeof product.id !== "string" && typeof product.id !== "number")) return null;
   const title = typeof product.title === "string" ? product.title.trim().slice(0, 500) : "";
   const handle = typeof product.handle === "string" ? product.handle.trim().slice(0, 500) : "";
@@ -13,15 +14,18 @@ export function normalizeShopifyProduct(product, storeUrl) {
   const variants = Array.isArray(product.variants) ? product.variants : [];
   const prices = variants
     .map(variant => Number(variant?.price))
-    .filter(price => Number.isFinite(price) && price >= 0);
+    .filter(price => Number.isFinite(price) && price >= 0)
+    .map(price => priceInCents ? price / 100 : price);
   const price = prices.length ? Math.min(...prices) : null;
   const availability = variants
     .map(variant => variant?.available)
     .filter(value => typeof value === "boolean");
   const inStock = availability.length ? availability.some(Boolean) : null;
-  const imageUrl = typeof product.image?.src === "string"
-    ? product.image.src
-    : typeof product.images?.[0]?.src === "string" ? product.images[0].src : null;
+  const imageUrl = typeof product.image === "string"
+    ? product.image
+    : typeof product.image?.src === "string"
+      ? product.image.src
+      : typeof product.images?.[0]?.src === "string" ? product.images[0].src : null;
 
   return {
     source_product_id: String(product.id),
@@ -35,21 +39,17 @@ export function normalizeShopifyProduct(product, storeUrl) {
   };
 }
 
-export async function fetchShopifyCatalogue(storeUrl, options = {}) {
-  const origin = new URL(storeUrl).origin;
+async function fetchProductList(origin, options) {
   let lastOversizeError = false;
-
-  // Large Shopify catalogues can exceed the bounded 1 MB response limit even
-  // when requesting the API's maximum page size. Retry with progressively
-  // smaller public batches; never raise the global response-size ceiling.
-  for (const limit of CATALOGUE_LIMITS) {
+  for (const limit of LIST_LIMITS) {
     let response;
     try {
-      response = await requestPublicUrl(
-        new URL(`/products.json?limit=${limit}`, origin),
-        "application/json",
-        options,
-      );
+      const url = new URL("/products.json", origin);
+      url.searchParams.set("limit", String(limit));
+      // Only request identifiers and display labels here. Variant and image
+      // payloads are fetched separately, one product at a time.
+      url.searchParams.set("fields", "id,title,handle");
+      response = await requestPublicUrl(url, "application/json", options);
     } catch (error) {
       if (error?.message === "response_too_large") {
         lastOversizeError = true;
@@ -76,19 +76,61 @@ export async function fetchShopifyCatalogue(storeUrl, options = {}) {
     if (!payload || !Array.isArray(payload.products)) {
       return { ok: false, error: "catalogue_invalid_shape" };
     }
-
-    const products = payload.products.slice(0, MAX_PRODUCTS)
-      .map(product => normalizeShopifyProduct(product, origin))
-      .filter(Boolean);
-    return {
-      ok: true,
-      products,
-      truncated: payload.products.length > limit || limit < MAX_PRODUCTS,
-      requested_limit: limit,
-    };
+    return { ok: true, products: payload.products, requested_limit: limit };
   }
-
   return { ok: false, error: lastOversizeError ? "catalogue_response_too_large" : "catalogue_request_failed" };
+}
+
+async function fetchProductDetails(origin, product, options) {
+  const fallback = normalizeShopifyProduct(product, origin);
+  if (!fallback) return null;
+  try {
+    const url = new URL(`/products/${encodeURIComponent(fallback.handle)}.js`, origin);
+    const response = await requestPublicUrl(url, "application/json", options);
+    if (response.statusCode !== 200 ||
+        !String(response.headers["content-type"] || "").toLowerCase().includes("json")) return fallback;
+    const detail = JSON.parse(response.body);
+    return normalizeShopifyProduct(detail, origin, { priceInCents: true }) || fallback;
+  } catch {
+    // A public product page can omit its Ajax JSON endpoint or exceed our
+    // response budget. Keep the public list record, but don't bypass controls.
+    return fallback;
+  }
+}
+
+async function mapWithConcurrency(items, concurrency, mapper) {
+  const results = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (true) {
+      const index = next++;
+      if (index >= items.length) return;
+      results[index] = await mapper(items[index]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, worker));
+  return results;
+}
+
+export async function fetchShopifyCatalogue(storeUrl, options = {}) {
+  const origin = new URL(storeUrl).origin;
+  const listing = await fetchProductList(origin, options);
+  if (!listing.ok) return listing;
+
+  const listed = listing.products.slice(0, MAX_PRODUCTS_PER_SCAN);
+  const products = (await mapWithConcurrency(
+    listed,
+    DETAIL_CONCURRENCY,
+    product => fetchProductDetails(origin, product, options),
+  )).filter(Boolean);
+
+  return {
+    ok: true,
+    products,
+    truncated: listing.products.length > MAX_PRODUCTS_PER_SCAN || listing.requested_limit < 250,
+    requested_limit: listing.requested_limit,
+    detail_count: products.length,
+  };
 }
 
 export async function discoverAndSaveProducts(client, { workspaceId, competitor }) {
