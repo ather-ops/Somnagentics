@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { getAlertiWorkspaceId, isAlertiSameOrigin } from "./alerti-auth.js";
+import { verifyShopifyStore } from "./shopify-verification.js";
 
 function getPool() {
   globalThis.__alertiStoresPool ||= new pg.Pool({
@@ -53,7 +54,7 @@ export async function handler(req, res) {
 
     if (req.method === "GET") {
       const result = await client.query(
-        `SELECT id, store_url, store_domain, platform, status, created_at
+        `SELECT id, store_url, store_domain, platform, status, verified_at, created_at
            FROM public.alerti_competitors
           WHERE workspace_id = $1
           ORDER BY created_at DESC`,
@@ -65,20 +66,52 @@ export async function handler(req, res) {
     if (req.method === "POST") {
       const normalized = normalizeStoreUrl(req.body?.store_url);
       if (!normalized) return send(res, 400, { error: "Enter a valid public HTTPS Shopify storefront domain." });
-      const count = await client.query(
-        "SELECT count(*)::int AS total FROM public.alerti_competitors WHERE workspace_id = $1",
-        [workspaceId],
+      const existing = await client.query(
+        `SELECT id FROM public.alerti_competitors
+          WHERE workspace_id = $1 AND store_domain = $2
+          LIMIT 1`,
+        [workspaceId, normalized.domain],
       );
-      if (count.rows[0].total >= 10) return send(res, 409, { error: "The beta workspace can monitor up to 10 competitor stores." });
+
+      if (!existing.rowCount) {
+        const count = await client.query(
+          "SELECT count(*)::int AS total FROM public.alerti_competitors WHERE workspace_id = $1",
+          [workspaceId],
+        );
+        if (count.rows[0].total >= 10) return send(res, 409, { error: "The beta workspace can monitor up to 10 competitor stores." });
+      }
+
+      const verification = globalThis.__alertiShopifyVerifier
+        ? await globalThis.__alertiShopifyVerifier(normalized.domain)
+        : await verifyShopifyStore(normalized.domain);
+      if (!verification?.ok) {
+        return send(res, 422, {
+          error: "We couldn't verify this as a public Shopify storefront. Check the domain and try again.",
+          code: "SHOPIFY_VERIFICATION_FAILED",
+        });
+      }
+
+      if (existing.rowCount) {
+        const updated = await client.query(
+          `UPDATE public.alerti_competitors
+              SET platform = 'shopify', verified_at = now(), status = 'pending', updated_at = now()
+            WHERE workspace_id = $1 AND store_domain = $2
+            RETURNING id, store_url, store_domain, platform, status, verified_at, created_at`,
+          [workspaceId, normalized.domain],
+        );
+        return send(res, 200, { ok: true, store: updated.rows[0], verified: true });
+      }
+
       const result = await client.query(
-        `INSERT INTO public.alerti_competitors (id, workspace_id, store_url, store_domain)
-         VALUES ($1, $2, $3, $4)
+        `INSERT INTO public.alerti_competitors
+           (id, workspace_id, store_url, store_domain, platform, status, verified_at, updated_at)
+         VALUES ($1, $2, $3, $4, 'shopify', 'pending', now(), now())
          ON CONFLICT (workspace_id, store_domain) DO NOTHING
-         RETURNING id, store_url, store_domain, platform, status, created_at`,
+         RETURNING id, store_url, store_domain, platform, status, verified_at, created_at`,
         [randomUUID(), workspaceId, normalized.storeUrl, normalized.domain],
       );
-      if (!result.rowCount) return send(res, 409, { error: "This competitor store is already in your workspace." });
-      return send(res, 201, { ok: true, store: result.rows[0] });
+      if (!result.rowCount) return send(res, 409, { error: "This competitor store was added in another request. Refresh your list." });
+      return send(res, 201, { ok: true, store: result.rows[0], verified: true });
     }
 
     const id = req.body?.id;
