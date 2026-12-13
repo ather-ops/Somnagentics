@@ -124,6 +124,45 @@ test("falls back to public Shopify product sitemaps when products.json is oversi
   assert.ok(requested.includes("/sitemap_products_1.xml"));
 });
 
+
+test("accepts www and non-www canonical URLs in a same-store product sitemap", async () => {
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      if (url.pathname === "/products.json") throw new Error("response_too_large");
+      if (url.pathname === "/sitemap.xml") return {
+        statusCode: 200, headers: { "content-type": "application/xml" },
+        body: '<sitemapindex><sitemap><loc>https://www.shop.example.com/sitemap_products_1.xml</loc></sitemap></sitemapindex>',
+      };
+      if (url.pathname === "/sitemap_products_1.xml") return {
+        statusCode: 200, headers: { "content-type": "application/xml" },
+        body: '<urlset><url><loc>https://www.shop.example.com/products/cap</loc></url></urlset>',
+      };
+      if (url.pathname === "/products/cap.js") return json({
+        id: 51, title: "Cap", handle: "cap", variants: [{ price: 2500, available: true }],
+      });
+      throw new Error("unexpected_request");
+    },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(result.discovery_method, "sitemap");
+  assert.equal(result.products[0].handle, "cap");
+});
+
+test("preserves the sitemap failure instead of masking it as an oversized catalogue", async () => {
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      if (url.pathname === "/products.json") throw new Error("response_too_large");
+      if (url.pathname === "/sitemap.xml") return {
+        statusCode: 503, headers: { "content-type": "text/html" }, body: "Unavailable",
+      };
+      throw new Error("unexpected_request");
+    },
+  });
+  assert.deepEqual(result, { ok: false, error: "catalogue_sitemap_http_503" });
+});
+
 test("does not use sitemap fallback when Shopify explicitly denies catalogue access", async () => {
   const requested = [];
   const result = await fetchShopifyCatalogue("https://shop.example.com", {
