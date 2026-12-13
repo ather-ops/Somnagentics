@@ -32,7 +32,7 @@ function installPool(queryImpl) {
   };
 }
 
-test("requires a same-origin GET request", async () => {
+test("rejects non-GET requests", async () => {
   const previous = process.env.DATABASE_URL;
   process.env.DATABASE_URL = "postgresql://test";
   const res = response();
