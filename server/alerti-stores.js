@@ -198,13 +198,17 @@ export async function handler(req, res) {
       if (!isValidReportEmail(email)) {
         return send(res, 400, { error: "Enter a valid email address for monitoring reports." });
       }
-      await client.query(
+      const saved = await client.query(
         `UPDATE public.alerti_anonymous_workspaces
             SET report_email = $1, report_email_updated_at = now(), updated_at = now()
-          WHERE id = $2`,
+          WHERE id = $2
+          RETURNING id, report_email`,
         [email, workspaceId],
       );
-      return send(res, 200, { ok: true, report_email: email, message: "Report recipient saved to this private workspace." });
+      if (!saved.rowCount) {
+        return send(res, 409, { error: "Your Alerti workspace could not be found. Refresh the page to reopen it." });
+      }
+      return send(res, 200, { ok: true, report_email: saved.rows[0].report_email, message: "Report recipient saved to this private workspace." });
     }
 
     if (req.method === "POST" && req.body?.action === "verify-all") {
