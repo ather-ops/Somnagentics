@@ -322,7 +322,6 @@ export function createReportsHandler({
           claimed: true,
           report_run_id: claimed.report_run_id,
           report_date: String(claimed.report_date),
-          report_email: claimed.report_email,
           daily_report_time: claimed.daily_report_time,
           report_timezone: claimed.report_timezone,
           report_context: context,
