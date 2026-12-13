@@ -38,6 +38,19 @@ export async function resolvePublicHost(hostname, lookup = dns.lookup) {
   return records[0].address;
 }
 
+export function createPinnedLookup(pinnedAddress) {
+  const family = net.isIP(pinnedAddress);
+  return (_hostname, lookupOptions, callback) => {
+    // Node.js 18.18+/20+ may request all DNS records when autoSelectFamily
+    // is enabled. A custom lookup must return an array in that mode.
+    if (lookupOptions?.all) {
+      callback(null, [{ address: pinnedAddress, family }]);
+      return;
+    }
+    callback(null, pinnedAddress, family);
+  };
+}
+
 function requestPinned(url, pinnedAddress, accept = "application/json") {
   return new Promise((resolve, reject) => {
     const request = https.request(url, {
@@ -47,7 +60,7 @@ function requestPinned(url, pinnedAddress, accept = "application/json") {
         "user-agent": "AlertiStoreVerifier/1.0 (+https://atherva-automations.vercel.app)",
       },
       servername: url.hostname,
-      lookup: (_hostname, _options, callback) => callback(null, pinnedAddress, net.isIP(pinnedAddress)),
+      lookup: createPinnedLookup(pinnedAddress),
     }, response => {
       const chunks = [];
       let size = 0;
