@@ -147,3 +147,27 @@ The endpoint claims at most one due competitor per call and uses a short lease t
 Only competitors with `monitoring_enabled = true`, `status = 'active'`, and `platform = 'shopify'` are eligible. Catalogue-blocked stores remain blocked and are retried after a 24-hour backoff; Alerti never attempts to evade a 403 response. Each successful scan updates the product records and appends timestamped observations to `alerti_catalog_product_history`, including unchanged prices so the chart can show a timeline.
 
 This phase does not yet generate or email daily AI reports. Daily report delivery at the customer's saved Asia/Kolkata time is a separate follow-up phase.
+
+
+## Alerti daily intelligence report delivery
+
+Daily report delivery uses a separate n8n workflow and the same server-only `ALERTI_N8N_SECRET` credential as catalogue monitoring. Apply `db/009_alerti_daily_report_runs.sql` before deploying this phase.
+
+The internal endpoint is `POST https://atherva-automations.vercel.app/api/internal/alerti/reports`:
+
+- `{"action":"claim"}`: atomically claims one workspace whose saved report time has passed in its configured timezone. It returns the saved recipient, local report date, competitor catalogue status, and structured events from the last 24 hours. It returns `{"ok":true,"claimed":false}` when nothing is due.
+- `{"action":"deliver","report_run_id":"...","subject":"...","text":"..."}`: sends the n8n-generated report through Resend using the workspace's saved recipient. The server never accepts a destination email from n8n. A report run can be sent only once; Resend receives a stable idempotency key.
+- `{"action":"release","report_run_id":"..."}`: marks a claimed run failed so a later scheduler execution can retry it.
+
+The report ledger enforces one report per workspace-local calendar date. A processing claim older than 30 minutes can be reclaimed after an interrupted n8n execution. A sent run cannot be claimed again. The report context includes new arrivals, price drops, price increases, and stock changes, plus competitor catalogue status. If no events occurred, the workflow should generate a short no-change summary rather than invent activity.
+
+### n8n workflow outline
+
+Use one Schedule Trigger every 5 minutes, then:
+
+1. HTTP Request: POST `/api/internal/alerti/reports` with `{"action":"claim"}` and the existing Header Auth credential.
+2. IF: continue only when `claimed` is true.
+3. Basic LLM Chain (or your configured text-generation chain): summarize the returned `report_context`. Require factual output grounded only in those events; clearly state when there are no changes. Do not invent prices, products, or competitor actions.
+4. HTTP Request: POST `/api/internal/alerti/reports` with action `deliver`, the returned `report_run_id`, and the generated subject/text. Use the same Header Auth credential.
+
+Do not put the recipient address or Resend API key in the LLM prompt or browser. The delivery endpoint reads the recipient from the workspace and sends through the server-side `RESEND_API_KEY` and `ALERTI_FROM_EMAIL` environment variables. On a generation failure, call the `release` action so the workspace can be retried. Inspect a test execution before activating the workflow for beta customers.
