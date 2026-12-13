@@ -50,15 +50,39 @@ export async function handler(req, res) {
     if (!workspaceId) return send(res, 401, { error: "Your workspace session has expired. Refresh the page to reopen it." });
 
     if (req.method === "GET") {
-      const result = await client.query(
-        `SELECT id, store_url, store_domain, platform, status, created_at,
-                verified_at, last_verification_at, verification_error
-           FROM public.alerti_competitors
-          WHERE workspace_id = $1
-          ORDER BY created_at DESC`,
-        [workspaceId],
+      const [result, workspace] = await Promise.all([
+        client.query(
+          `SELECT id, store_url, store_domain, platform, status, created_at,
+                  verified_at, last_verification_at, verification_error
+             FROM public.alerti_competitors
+            WHERE workspace_id = $1
+            ORDER BY created_at DESC`,
+          [workspaceId],
+        ),
+        client.query(
+          `SELECT report_email FROM public.alerti_anonymous_workspaces WHERE id = $1 LIMIT 1`,
+          [workspaceId],
+        ),
+      ]);
+      return send(res, 200, {
+        ok: true,
+        stores: result.rows,
+        report_email: workspace.rows[0]?.report_email || "",
+      });
+    }
+
+    if (req.method === "POST" && req.body?.action === "save-recipient") {
+      const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+      if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        return send(res, 400, { error: "Enter a valid email address for monitoring reports." });
+      }
+      await client.query(
+        `UPDATE public.alerti_anonymous_workspaces
+            SET report_email = $1, report_email_updated_at = now(), updated_at = now()
+          WHERE id = $2`,
+        [email, workspaceId],
       );
-      return send(res, 200, { ok: true, stores: result.rows });
+      return send(res, 200, { ok: true, report_email: email, message: "Report recipient saved to this private workspace." });
     }
 
     if (req.method === "POST" && req.body?.action === "verify") {
