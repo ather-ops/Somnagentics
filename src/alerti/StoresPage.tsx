@@ -105,15 +105,15 @@ export default function StoresPage() {
   }
 
   function verificationLabel(store: Store) {
-    if (store.platform === "shopify" && store.status === "active") return "Shopify verified";
     if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Shopify verified · Catalogue blocked";
+    if (store.platform === "shopify" && store.status === "active") return "Shopify verified";
     if (store.status === "error") return "Verification failed";
     return "Platform unknown";
   }
 
   function statusLabel(store: Store) {
-    if (store.status === "active" && store.platform === "shopify") return "Verified";
     if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue blocked";
+    if (store.status === "active" && store.platform === "shopify") return "Verified";
     if (store.status === "error") return "Verification failed";
     return "Not verified";
   }
