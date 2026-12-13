@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import pg from "pg";
 import { getAlertiWorkspaceId, isAlertiSameOrigin } from "./alerti-auth.js";
+import { verifyShopifyStorefront } from "./alerti-store-verification.js";
 
 function getPool() {
   globalThis.__alertiStoresPool ||= new pg.Pool({
@@ -19,11 +20,8 @@ function send(res, status, body) {
 function normalizeStoreUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return null;
   let parsed;
-  try {
-    parsed = new URL(value.includes("://") ? value : `https://${value}`);
-  } catch {
-    return null;
-  }
+  try { parsed = new URL(value.includes("://") ? value : `https://${value}`); }
+  catch { return null; }
   if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.port) return null;
   const hostname = parsed.hostname.toLowerCase().replace(/^www\./, "");
   if (!hostname || hostname === "localhost" || hostname.endsWith(".localhost") ||
@@ -53,7 +51,8 @@ export async function handler(req, res) {
 
     if (req.method === "GET") {
       const result = await client.query(
-        `SELECT id, store_url, store_domain, platform, status, created_at
+        `SELECT id, store_url, store_domain, platform, status, created_at,
+                verified_at, last_verification_at, verification_error
            FROM public.alerti_competitors
           WHERE workspace_id = $1
           ORDER BY created_at DESC`,
@@ -62,19 +61,56 @@ export async function handler(req, res) {
       return send(res, 200, { ok: true, stores: result.rows });
     }
 
+    if (req.method === "POST" && req.body?.action === "verify") {
+      const id = req.body?.id;
+      if (typeof id !== "string" || !/^[0-9a-f-]{36}$/i.test(id)) {
+        return send(res, 400, { error: "A valid store ID is required." });
+      }
+      const selected = await client.query(
+        `SELECT id, store_url FROM public.alerti_competitors
+          WHERE id = $1 AND workspace_id = $2 LIMIT 1`,
+        [id, workspaceId],
+      );
+      if (!selected.rowCount) return send(res, 404, { error: "Store not found in this workspace." });
+
+      const verification = await verifyShopifyStorefront(selected.rows[0].store_url);
+      const updated = await client.query(
+        `UPDATE public.alerti_competitors
+            SET platform = $1,
+                status = $2,
+                verified_at = CASE WHEN $3 THEN now() ELSE NULL END,
+                last_verification_at = now(),
+                verification_error = $4,
+                updated_at = now()
+          WHERE id = $5 AND workspace_id = $6
+          RETURNING id, store_url, store_domain, platform, status, created_at,
+                    verified_at, last_verification_at, verification_error`,
+        [verification.platform, verification.verified ? "active" : "error", verification.verified, verification.error, id, workspaceId],
+      );
+      return send(res, 200, {
+        ok: true,
+        verified: verification.verified,
+        store: updated.rows[0],
+        message: verification.verified
+          ? "Shopify storefront verified. Product discovery can now be enabled."
+          : "This storefront could not be verified as a public Shopify catalogue.",
+      });
+    }
+
     if (req.method === "POST") {
       const normalized = normalizeStoreUrl(req.body?.store_url);
-      if (!normalized) return send(res, 400, { error: "Enter a valid public HTTPS Shopify storefront domain." });
+      if (!normalized) return send(res, 400, { error: "Enter a valid public HTTPS storefront domain." });
       const count = await client.query(
         "SELECT count(*)::int AS total FROM public.alerti_competitors WHERE workspace_id = $1",
         [workspaceId],
       );
       if (count.rows[0].total >= 10) return send(res, 409, { error: "The beta workspace can monitor up to 10 competitor stores." });
       const result = await client.query(
-        `INSERT INTO public.alerti_competitors (id, workspace_id, store_url, store_domain)
-         VALUES ($1, $2, $3, $4)
+        `INSERT INTO public.alerti_competitors (id, workspace_id, store_url, store_domain, platform)
+         VALUES ($1, $2, $3, $4, 'unknown')
          ON CONFLICT (workspace_id, store_domain) DO NOTHING
-         RETURNING id, store_url, store_domain, platform, status, created_at`,
+         RETURNING id, store_url, store_domain, platform, status, created_at,
+                   verified_at, last_verification_at, verification_error`,
         [randomUUID(), workspaceId, normalized.storeUrl, normalized.domain],
       );
       if (!result.rowCount) return send(res, 409, { error: "This competitor store is already in your workspace." });

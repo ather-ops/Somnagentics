@@ -3,12 +3,8 @@ import type { FormEvent } from "react";
 import { Icon } from "../components/Icon";
 
 type Store = {
-  id: string;
-  store_url: string;
-  store_domain: string;
-  platform: string;
-  status: string;
-  created_at: string;
+  id: string; store_url: string; store_domain: string; platform: string;
+  status: string; created_at: string; verified_at?: string | null;
 };
 
 export default function StoresPage() {
@@ -17,12 +13,12 @@ export default function StoresPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
+  const [verifying, setVerifying] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
   const loadStores = useCallback(async () => {
-    setLoading(true);
-    setError("");
+    setLoading(true); setError("");
     try {
       const response = await fetch("/api/alerti/stores", { credentials: "same-origin" });
       const payload = await response.json().catch(() => ({}));
@@ -30,45 +26,50 @@ export default function StoresPage() {
       setStores(Array.isArray(payload.stores) ? payload.stores : []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load competitor stores.");
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   }, []);
 
   useEffect(() => { void loadStores(); }, [loadStores]);
 
   async function addStore(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSaving(true);
-    setError("");
-    setNotice("");
+    event.preventDefault(); setSaving(true); setError(""); setNotice("");
     try {
       const response = await fetch("/api/alerti/stores", {
-        method: "POST",
-        credentials: "same-origin",
+        method: "POST", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ store_url: url.trim() }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload?.error || "Unable to add this competitor.");
-      setStores(current => [payload.store, ...current]);
-      setUrl("");
-      setNotice("Competitor saved to this private workspace. Storefront verification and monitoring are not active yet.");
+      setStores(current => [payload.store, ...current]); setUrl("");
+      setNotice("Competitor saved. Verify its public storefront before product discovery.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to add this competitor.");
-    } finally {
-      setSaving(false);
-    }
+    } finally { setSaving(false); }
+  }
+
+  async function verifyStore(id: string) {
+    setVerifying(id); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/alerti/stores", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", id }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to verify this storefront.");
+      setStores(current => current.map(store => store.id === id ? payload.store : store));
+      setNotice(payload.message || "Verification completed.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to verify this storefront.");
+    } finally { setVerifying(null); }
   }
 
   async function removeStore(id: string) {
-    setRemoving(id);
-    setError("");
-    setNotice("");
+    setRemoving(id); setError(""); setNotice("");
     try {
       const response = await fetch("/api/alerti/stores", {
-        method: "DELETE",
-        credentials: "same-origin",
+        method: "DELETE", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
       });
@@ -78,9 +79,7 @@ export default function StoresPage() {
       setNotice("Competitor removed from this workspace.");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to remove this competitor.");
-    } finally {
-      setRemoving(null);
-    }
+    } finally { setRemoving(null); }
   }
 
   return <section className="alerti-stores-page">
@@ -100,7 +99,7 @@ export default function StoresPage() {
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>Only stores saved in this browser workspace appear here.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first Shopify competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>Platform pending verification · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">Pending verification</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id} aria-label={`Remove ${store.store_domain}`}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
-    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Saving a URL does not start monitoring. Storefront compatibility and monitoring will be connected in the next milestone.</p>
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{store.platform === "shopify" ? "Shopify verified" : "Platform unknown"} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{store.status === "active" && store.platform === "shopify" ? "Verified" : store.status === "error" ? "Verification failed" : "Not verified"}</span><button type="button" className="alerti-store-verify" onClick={() => void verifyStore(store.id)} disabled={verifying === store.id || (store.status === "active" && store.platform === "shopify")}>{verifying === store.id ? "Checking..." : store.status === "active" ? "Verified" : "Verify"}</button><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+    <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Verification checks the public Shopify products endpoint. It does not start monitoring or guarantee full catalogue access.</p>
   </section>;
 }
