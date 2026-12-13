@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import pg from "pg";
 import { discoverAndSaveProducts } from "./alerti-catalogue.js";
 
-const MAX_BATCH_SIZE = 10;
+const MAX_BATCH_SIZE = 1;
 const CLAIM_LEASE_MINUTES = 20;
 
 function getPool() {
@@ -29,7 +29,7 @@ function authorized(req, secret) {
 }
 
 function requestedBatchSize(body) {
-  const value = Number(body?.limit ?? 5);
+  const value = Number(body?.limit ?? 1);
   if (!Number.isInteger(value)) return 5;
   return Math.min(MAX_BATCH_SIZE, Math.max(1, value));
 }
