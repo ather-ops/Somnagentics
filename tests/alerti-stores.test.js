@@ -220,6 +220,7 @@ test("single-step setup refuses to continue when the workspace email cannot be p
       action: "setup-and-verify",
       email: " Customer@Example.com ",
       store_url: "https://example.com",
+      daily_report_time: "08:00",
     }), res);
     assert.equal(res.statusCode, 409);
     assert.match(res.body.error, /workspace could not be found/i);
