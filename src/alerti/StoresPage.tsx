@@ -11,6 +11,8 @@ type Store = {
 export default function StoresPage() {
   const [stores, setStores] = useState<Store[]>([]);
   const [url, setUrl] = useState("");
+  const [reportEmail, setReportEmail] = useState("");
+  const [savingRecipient, setSavingRecipient] = useState(false);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
@@ -25,12 +27,30 @@ export default function StoresPage() {
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(payload?.error || "Unable to load competitor stores.");
       setStores(Array.isArray(payload.stores) ? payload.stores : []);
+      setReportEmail(typeof payload.report_email === "string" ? payload.report_email : "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load competitor stores.");
     } finally { setLoading(false); }
   }, []);
 
   useEffect(() => { void loadStores(); }, [loadStores]);
+
+  async function saveRecipient(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setSavingRecipient(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/alerti/stores", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "save-recipient", email: reportEmail.trim() }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to save the report recipient.");
+      setReportEmail(payload.report_email || reportEmail.trim());
+      setNotice(payload.message || "Report recipient saved.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to save the report recipient.");
+    } finally { setSavingRecipient(false); }
+  }
 
   async function addStore(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setSaving(true); setError(""); setNotice("");
@@ -104,6 +124,14 @@ export default function StoresPage() {
     </div>
     <div className="alerti-stores-panel">
       <div className="alerti-stores-panel__intro"><span className="alerti-stores-icon"><Icon name="plus" size={19} /></span><div><h2>Add a competitor</h2><p>Enter the public website of a Shopify competitor. Do not add your own store unless it is also a competitor you want to track.</p></div></div>
+      <form className="alerti-store-form alerti-recipient-form" onSubmit={saveRecipient}>
+        <label htmlFor="alerti-report-email">Your email for Alerti reports</label>
+        <div className="alerti-store-form__row">
+          <input id="alerti-report-email" type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" value={reportEmail} onChange={event => setReportEmail(event.target.value)} required maxLength={254} />
+          <button type="submit" disabled={savingRecipient || !reportEmail.trim()}>{savingRecipient ? "Saving..." : "Save email"} <Icon name="arrow" size={15} /></button>
+        </div>
+        <small>Use your own email address. Alerti will send monitoring reports here, not to the competitor's owner.</small>
+      </form>
       <form className="alerti-store-form" onSubmit={addStore}>
         <label htmlFor="alerti-store-url">Competitor storefront URL</label>
         <div className="alerti-store-form__row"><input id="alerti-store-url" type="url" inputMode="url" placeholder="https://competitor.com" value={url} onChange={event => setUrl(event.target.value)} required maxLength={2048} /><button type="submit" disabled={saving || stores.length >= 10}>{saving ? "Saving..." : "Add competitor"} <Icon name="arrow" size={15} /></button></div>
