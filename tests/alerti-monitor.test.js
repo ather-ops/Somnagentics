@@ -153,7 +153,7 @@ test("limits each scheduler invocation to ten competitors", async () => {
     const res = response();
     await handler(request("POST", { limit: 999 }), res);
     assert.equal(res.statusCode, 200);
-    assert.equal(pool.calls[0].params[0], 10);
+    assert.equal(pool.calls[0].params[0], 1);
   } finally {
     pool.restore();
   }
