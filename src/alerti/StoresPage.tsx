@@ -85,7 +85,7 @@ export default function StoresPage() {
 
   return <section className="alerti-stores-page">
     <div className="alerti-stores-heading">
-      <div><span className="crew-overline">COMPETITOR MONITORING</span><h1>Stores<span>.</span></h1><p>Add public Shopify storefronts you want Alerti to watch.</p></div>
+      <div><span className="alerti-overline">COMPETITOR MONITORING</span><h1>Stores<span>.</span></h1><p>Add public Shopify storefronts you want Alerti to watch.</p></div>
       <span className="alerti-stores-count">{stores.length} / 10 stores</span>
     </div>
     <div className="alerti-stores-panel">
@@ -100,7 +100,7 @@ export default function StoresPage() {
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>Only stores saved in this browser workspace appear here.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first Shopify competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>Shopify · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">Pending verification</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id} aria-label={`Remove ${store.store_domain}`}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>Platform pending verification · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">Pending verification</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id} aria-label={`Remove ${store.store_domain}`}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
     <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Saving a URL does not start monitoring. Storefront compatibility and monitoring will be connected in the next milestone.</p>
   </section>;
 }
