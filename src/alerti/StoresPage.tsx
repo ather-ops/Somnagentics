@@ -16,6 +16,7 @@ export default function StoresPage() {
   const [loading, setLoading] = useState(true);
   const [settingUp, setSettingUp] = useState(false);
   const [removing, setRemoving] = useState<string | null>(null);
+  const [discovering, setDiscovering] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
 
@@ -63,6 +64,23 @@ export default function StoresPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to set up this competitor.");
     } finally { setSettingUp(false); }
+  }
+
+  async function discoverProducts(store: Store) {
+    setDiscovering(store.id); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/alerti/stores", {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "discover-products", store_id: store.id }),
+      });
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload?.error || "Unable to discover this product catalogue.");
+      const suffix = payload.truncated ? " The catalogue was capped at 250 products for beta." : "";
+      setNotice(`Discovered ${payload.discovered_count} products for ${store.store_domain}: ${payload.new_count} new, ${payload.updated_count} existing, ${payload.price_changes} price changes, ${payload.stock_changes} stock changes.${suffix}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to discover this product catalogue.");
+    } finally { setDiscovering(null); }
   }
 
   async function removeStore(id: string) {
@@ -126,7 +144,7 @@ export default function StoresPage() {
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{verifiedCount} of {stores.length} stores verified.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{statusLabel(store)}</span><button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{statusLabel(store)}</span>{store.status === "active" && store.platform === "shopify" && <button type="button" className="alerti-store-remove" onClick={() => void discoverProducts(store)} disabled={discovering === store.id}>{discovering === store.id ? "Discovering..." : "Discover products"}</button>}<button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id || discovering === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
     <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Alerti checks publicly accessible storefront signals. Verification does not guarantee product catalogue access.</p>
   </section>;
 }
