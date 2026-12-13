@@ -4,6 +4,7 @@ import { handler as alertiSessionHandler } from "./alerti-session.js";
 import { handler as alertiStoresHandler } from "./alerti-stores.js";
 import { handler as alertiProductsHandler } from "./alerti-products.js";
 import { handler as alertiMonitorHandler } from "./alerti-monitor.js";
+import { handler as alertiReportsHandler } from "./alerti-reports.js";
 
 const routes = new Map([
   ["/api/feature-requests", featureRequestsHandler],
@@ -11,6 +12,7 @@ const routes = new Map([
   ["/api/alerti/stores", alertiStoresHandler],
   ["/api/alerti/products", alertiProductsHandler],
   ["/api/internal/alerti/monitor", alertiMonitorHandler],
+  ["/api/internal/alerti/reports", alertiReportsHandler],
 ]);
 
 const server = http.createServer(async (req, res) => {
