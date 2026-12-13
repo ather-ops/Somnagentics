@@ -139,18 +139,76 @@ export async function handler(req, res) {
       });
     }
 
+    if (req.method === "POST" && req.body?.action === "setup-and-verify") {
+      const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+      if (!isValidReportEmail(email)) {
+        return send(res, 400, { error: "Enter a valid email address for monitoring reports." });
+      }
+      const normalized = normalizeStoreUrl(req.body?.store_url);
+      if (!normalized) return send(res, 400, { error: "Enter a valid public HTTPS competitor storefront URL." });
+
+      const savedWorkspace = await client.query(
+        `UPDATE public.alerti_anonymous_workspaces
+            SET report_email = $1, report_email_updated_at = now(), updated_at = now()
+          WHERE id = $2
+          RETURNING id, report_email`,
+        [email, workspaceId],
+      );
+      if (!savedWorkspace.rowCount) {
+        return send(res, 409, { error: "Your Alerti workspace could not be found. Refresh the page to create a new workspace." });
+      }
+
+      const inserted = await client.query(
+        `INSERT INTO public.alerti_competitors (id, workspace_id, store_url, store_domain, platform)
+         VALUES ($1, $2, $3, $4, 'unknown')
+         ON CONFLICT (workspace_id, store_domain) DO NOTHING
+         RETURNING id, store_url, store_domain, platform, status, created_at,
+                   verified_at, last_verification_at, verification_error`,
+        [randomUUID(), workspaceId, normalized.storeUrl, normalized.domain],
+      );
+      let store = inserted.rows[0];
+      if (!store) {
+        const existing = await client.query(
+          `SELECT id, store_url, store_domain, platform, status, created_at
+             FROM public.alerti_competitors
+            WHERE workspace_id = $1 AND store_domain = $2 LIMIT 1`,
+          [workspaceId, normalized.domain],
+        );
+        store = existing.rows[0];
+      }
+      if (!store) return send(res, 500, { error: "The competitor could not be saved. Please retry." });
+
+      const verifiedStore = await verifyAndSaveStore(client, workspaceId, store);
+      const verifiedCount = verifiedStore.status === "active" && verifiedStore.platform === "shopify" ? 1 : 0;
+      const emailResult = await sendSetupEmail({ to: email, stores: [verifiedStore], verifiedCount });
+      return send(res, 200, {
+        ok: true,
+        report_email: savedWorkspace.rows[0].report_email,
+        store: verifiedStore,
+        verified_count: verifiedCount,
+        total_count: 1,
+        email_sent: emailResult.sent,
+        email_message: emailResult.message,
+        message: verifiedCount === 1 ? "Competitor verified and setup email sent." : "Competitor checked. Review the verification result below.",
+      });
+    }
+
     if (req.method === "POST" && req.body?.action === "save-recipient") {
       const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
       if (!isValidReportEmail(email)) {
         return send(res, 400, { error: "Enter a valid email address for monitoring reports." });
       }
-      await client.query(
+      const saved = await client.query(
         `UPDATE public.alerti_anonymous_workspaces
             SET report_email = $1, report_email_updated_at = now(), updated_at = now()
-          WHERE id = $2`,
+          WHERE id = $2
+          RETURNING id, report_email`,
         [email, workspaceId],
       );
-      return send(res, 200, { ok: true, report_email: email, message: "Report recipient saved to this private workspace." });
+      if (!saved.rowCount) {
+        return send(res, 409, { error: "Your Alerti workspace could not be found. Refresh the page to reopen it." });
+      }
+      return send(res, 200, { ok: true, report_email: saved.rows[0].report_email, message: "Report recipient saved to this private workspace." });
     }
 
     if (req.method === "POST" && req.body?.action === "verify-all") {
