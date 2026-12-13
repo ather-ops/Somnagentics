@@ -82,7 +82,7 @@ Run `npm run api:dev` and `npm run dev` in separate terminals. The local API ser
 
 ### Public beta safety gate
 
-This session endpoint is only the identity/isolation foundation. It does not yet make competitor monitoring, product history, alerts, reports, or CREW production-ready. Do not expose those operations until every database query is scoped to the server-derived workspace, authorization and rate limits are tested, retention/cleanup is configured, and concurrent-user tests pass. Add Vercel platform-level rate limiting/WAF protection before inviting public traffic. Anonymous sessions are not suitable for storing personal or sensitive information.
+This session endpoint is only the identity/isolation foundation. It does not yet make competitor monitoring, product history, alerts, reports, or beta-ready. Do not expose those operations until every database query is scoped to the server-derived workspace, authorization and rate limits are tested, retention/cleanup is configured, and concurrent-user tests pass. Add Vercel platform-level rate limiting/WAF protection before inviting public traffic. Anonymous sessions are not suitable for storing personal or sensitive information.
 
 ## Python database connection scaffold
 

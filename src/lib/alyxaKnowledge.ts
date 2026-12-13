@@ -78,10 +78,6 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   const q = question.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, " ").trim();
   if (!q) return { text: "Ask me about our services, project presentations, delivery times or service terms." };
 
-  if (/\bcrew\b/.test(q)) {
-    return { text: "crew is Alerti's preview assistant. It offers predefined guidance on planned Shopify catalog monitoring, price and stock changes, schedules and alerts. Its AI backend is not connected and it cannot access accounts or perform actions.", link: { label: "Meet crew", to: "/alerti/app/crew" } };
-  }
-
   if (/alerti|alertia|first product|competitor monitor|shopify.*(monitor|track)|telegram.*(alert|notification)/.test(q)) {
     let text = "Alerti Intelligence is Atherva's first product, in development. It aims to monitor changes in publicly accessible Shopify product catalogs, including price changes, new products and stock availability, with scheduled checks, summaries and planned notifications including email and Telegram. It is not yet launched.";
     if (/price|cost|launch|when|available|ready|access/.test(q)) text = "Alerti Intelligence is in development. A launch date, pricing and feature availability have not been announced. Contact the team to ask about the project.";
