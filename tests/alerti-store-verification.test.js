@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyVerificationFailure, hasShopifyHtmlSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
+import { classifyVerificationFailure, createPinnedLookup, hasShopifyHtmlSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
 
 test("classifies network errors into safe diagnostic categories", () => {
   const cases = [
@@ -18,6 +18,24 @@ test("classifies network errors into safe diagnostic categories", () => {
   for (const [error, expected] of cases) {
     assert.equal(classifyVerificationFailure(error), expected);
   }
+});
+
+
+test("pinned DNS lookup supports Node's all-records callback mode", () => {
+  const lookup = createPinnedLookup("8.8.8.8");
+  let allResult;
+  lookup("shop.example", { all: true }, (error, records) => {
+    assert.equal(error, null);
+    allResult = records;
+  });
+  assert.deepEqual(allResult, [{ address: "8.8.8.8", family: 4 }]);
+
+  let singleResult;
+  lookup("shop.example", { all: false }, (error, address, family) => {
+    assert.equal(error, null);
+    singleResult = { address, family };
+  });
+  assert.deepEqual(singleResult, { address: "8.8.8.8", family: 4 });
 });
 
 test("accepts public IPv4 and globally routable IPv6 addresses", () => {
