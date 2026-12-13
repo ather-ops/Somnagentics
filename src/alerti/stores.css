@@ -49,5 +49,6 @@
 .alerti-store-verify{border:1px solid #dce4df;border-radius:8px;background:#edf4ef;color:#365b45;padding:8px 10px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
 .alerti-store-verify:disabled{opacity:.55;cursor:not-allowed}
 
-.alerti-store-form__schedule{max-width:260px;margin-bottom:14px}
-.alerti-store-form__schedule input{flex:none;width:100%}
+.alerti-store-form__schedule{align-items:stretch;margin-bottom:14px}
+.alerti-store-form__schedule input{flex:0 1 190px;width:190px}
+.alerti-store-form__schedule button{min-height:44px}
