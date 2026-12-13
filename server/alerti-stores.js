@@ -236,12 +236,15 @@ export async function handler(req, res) {
         const catalogueStatus = discovery.error === "catalogue_access_denied" ||
           discovery.error === "catalogue_unsafe_destination" ? "blocked"
           : discovery.error === "catalogue_not_available" ? "unavailable" : "error";
+        const retryMinutes = catalogueStatus === "blocked" || catalogueStatus === "unavailable" ? 1440 : 360;
         await client.query(
           `UPDATE public.alerti_competitors
               SET catalogue_status = $1, catalogue_error = $2,
-                  catalogue_checked_at = now(), updated_at = now()
-            WHERE id = $3 AND workspace_id = $4`,
-          [catalogueStatus, discovery.error, competitor.id, workspaceId],
+                  catalogue_checked_at = now(), last_catalogue_scan_at = now(),
+                  next_catalogue_scan_at = now() + ($3::text || ' minutes')::interval,
+                  updated_at = now()
+            WHERE id = $4 AND workspace_id = $5`,
+          [catalogueStatus, discovery.error, retryMinutes, competitor.id, workspaceId],
         );
         return send(res, 422, {
           error: "Alerti could not access this public product catalogue.",
@@ -252,7 +255,9 @@ export async function handler(req, res) {
       await client.query(
         `UPDATE public.alerti_competitors
             SET catalogue_status = 'accessible', catalogue_error = NULL,
-                catalogue_checked_at = now(), updated_at = now()
+                catalogue_checked_at = now(), last_catalogue_scan_at = now(),
+                next_catalogue_scan_at = now() + interval '60 minutes',
+                updated_at = now()
           WHERE id = $1 AND workspace_id = $2`,
         [competitor.id, workspaceId],
       );
