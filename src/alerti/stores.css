@@ -35,3 +35,13 @@
 .alerti-store-remove{border:1px solid #e5e9e6;border-radius:8px;background:#fff;color:#8a514c;padding:8px 10px;font:inherit;font-size:11px;cursor:pointer}
 .alerti-stores-footnote{display:flex;align-items:flex-start;gap:8px;color:#89938e;font-size:11px;line-height:1.5;margin-top:18px}
 @media(max-width:640px){.alerti-stores-page{padding:26px 18px}.alerti-stores-heading{align-items:flex-start;flex-direction:column}.alerti-store-form__row{flex-direction:column}.alerti-store-form button{min-height:44px}.alerti-store-row{flex-wrap:wrap}.alerti-store-row__details{min-width:calc(100% - 58px)}.alerti-store-status{margin-left:54px}.alerti-store-remove{margin-left:auto}}
+
+
+.alerti-overline {
+  display: inline-block;
+  color: var(--faint, #969696);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
