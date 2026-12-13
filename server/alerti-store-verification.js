@@ -130,10 +130,6 @@ function httpDiagnostic(response) {
   return `http_${response.statusCode || 0}`;
 }
 
-function failureResult(error, phase) {
-  return { verified: false, platform: "unknown", error: withPhase(phase, classifyVerificationFailure(error)) };
-}
-
 export async function verifyShopifyStorefront(storeUrl, options = {}) {
   let current;
   try { current = new URL(storeUrl); }
@@ -160,8 +156,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         return {
           verified: false,
           platform: "shopify",
-          error: "catalogue_blocked",
-          diagnostic_code: withPhase("catalogue", catalogueFailure),
+          error: "catalogue_blocked_" + withPhase("catalogue", catalogueFailure),
           detection_method: "storefront_html",
         };
       }
@@ -201,10 +196,9 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
       return {
         verified: false,
         platform: "shopify",
-        error: "catalogue_blocked",
-        diagnostic_code: catalogueResponse.statusCode === 200
+        error: "catalogue_blocked_" + (catalogueResponse.statusCode === 200
           ? "catalogue_invalid_json_or_content_type"
-          : withPhase("catalogue", httpDiagnostic(catalogueResponse)),
+          : withPhase("catalogue", httpDiagnostic(catalogueResponse))),
         detection_method: "storefront_html",
       };
     }
