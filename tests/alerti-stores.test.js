@@ -209,7 +209,8 @@ test("single-step setup refuses to continue when the workspace email cannot be p
     if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
     if (sql.includes("UPDATE public.alerti_anonymous_workspaces")) {
       assert.equal(params[0], "customer@example.com");
-      assert.equal(params[1], workspaceId);
+      assert.equal(params[1], "08:00");
+      assert.equal(params[2], workspaceId);
       return { rows: [], rowCount: 0 };
     }
     throw new Error("Competitor must not be saved or verified without a persisted email");
