@@ -43,7 +43,7 @@ function retryDelayMinutes(error) {
 export function createMonitorHandler({
   getPoolFn = getPool,
   discover = discoverAndSaveProducts,
-  getSecret = () => process.env.ALERTI_N8N_SECRET,
+  getSecret = () => process.env.ALERTI_SCHEDULER_SECRET || process.env.ALERTI_N8N_SECRET,
   getDatabaseUrl = () => process.env.DATABASE_URL,
 } = {}) {
   return async function handler(req, res) {

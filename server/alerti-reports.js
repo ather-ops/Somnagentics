@@ -294,7 +294,7 @@ async function deliverReport(client, req, fetchFn) {
 
 export function createReportsHandler({
   getPoolFn = getPool,
-  getSecret = () => process.env.ALERTI_N8N_SECRET,
+  getSecret = () => process.env.ALERTI_SCHEDULER_SECRET || process.env.ALERTI_N8N_SECRET,
   getDatabaseUrl = () => process.env.DATABASE_URL,
   fetchFn = (...args) => fetch(...args),
 } = {}) {
