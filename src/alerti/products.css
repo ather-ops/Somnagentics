@@ -70,3 +70,13 @@
 .alerti-price-panel__footer{display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid #f0f3f1;color:#98a19c;font-size:10px}
 @media(max-width:900px){.alerti-products-layout{grid-template-columns:1fr}.alerti-product-list{max-height:360px;overflow:auto}.alerti-product-list__heading{position:sticky;top:0;background:#fff;z-index:1}.alerti-product-item{width:100%}}
 @media(max-width:620px){.alerti-products-page{padding:25px 17px}.alerti-products-heading{align-items:flex-start;flex-direction:column}.alerti-products-stats{gap:7px}.alerti-products-stats article{padding:12px}.alerti-products-stats span{font-size:9px}.alerti-products-stats strong{font-size:21px}.alerti-product-detail{padding:14px}.alerti-product-detail__top{flex-direction:column}.alerti-product-metrics{gap:7px}.alerti-product-metrics article{padding:12px}.alerti-product-metrics article strong{font-size:19px}.alerti-price-panel{padding:12px 9px}.alerti-price-panel__heading{flex-direction:column}.alerti-range-tabs{width:100%}.alerti-range-tabs button{flex:1}.alerti-price-panel__footer{font-size:9px}}
+
+/* Shopify-style directional price history: each movement gets its own line and soft area tint. */
+.alerti-price-chart--directional svg{min-height:205px}
+.alerti-price-chart--directional .alerti-chart-grid{stroke:#edf1ee;stroke-dasharray:3 5}
+.alerti-price-chart__legend{display:flex;justify-content:flex-end;gap:16px;padding:2px 8px 8px;color:#87928b;font-size:10px}
+.alerti-price-chart__legend span{display:inline-flex;align-items:center;gap:6px}
+.alerti-price-chart__legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.alerti-price-chart__legend i.is-down{background:#dc5555}
+.alerti-price-chart__legend i.is-up{background:#239968}
+@media(max-width:620px){.alerti-price-chart__legend{justify-content:center}.alerti-price-panel__heading{flex-direction:column}.alerti-range-tabs{max-width:100%;overflow-x:auto}}
