@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Icon } from "../components/Icon";
+import DirectionalPriceChart from "./DirectionalPriceChart";
 
 type Product = {
   id: string;
@@ -214,7 +215,7 @@ export default function ProductIntelligencePage() {
 
             <section className="alerti-price-panel">
               <div className="alerti-price-panel__heading"><div><h3>Price history</h3><p>Recorded observations, not estimated prices.</p></div><div className="alerti-range-tabs" aria-label="Price history range">{ranges.map(option => <button type="button" key={option.value} className={range === option.value ? "is-active" : ""} onClick={() => setRange(option.value)}>{option.label}</button>)}</div></div>
-              {historyLoading ? <div className="alerti-price-loading">Loading observations...</div> : <PriceChart observations={history} currency={latest?.currency || selected.currency} />}
+              {historyLoading ? <div className="alerti-price-loading">Loading observations...</div> : <DirectionalPriceChart observations={history} currency={latest?.currency || selected.currency} />}
               <div className="alerti-price-panel__footer"><span>{history.length} observations in selected period</span><span>First seen {formatDate(selected.first_seen_at, { dateStyle: "medium" })}</span></div>
             </section>
           </>}
