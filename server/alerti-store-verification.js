@@ -194,7 +194,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
     const catalogueFailure = classifyVerificationFailure(catalogueError);
     try {
       const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
-      if (homepage.statusCode === 200 &&
+      if ([200, 206].includes(homepage.statusCode) &&
           String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
           hasShopifyHtmlSignals(homepage.body)) {
         return {
@@ -208,7 +208,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         verified: false,
         platform: "unknown",
         error: withPhase("catalogue", catalogueFailure) + "_homepage_" +
-          (homepage.statusCode === 200 ? "not_shopify" : httpDiagnostic(homepage)),
+          ([200, 206].includes(homepage.statusCode) ? "not_shopify" : httpDiagnostic(homepage)),
       };
     } catch (homepageError) {
       return {
@@ -234,7 +234,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
 
   try {
     const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
-    if (homepage.statusCode === 200 &&
+    if ([200, 206].includes(homepage.statusCode) &&
         String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
         hasShopifyHtmlSignals(homepage.body)) {
       return {
@@ -246,7 +246,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         detection_method: "storefront_html",
       };
     }
-    if (homepage.statusCode === 200 && !hasShopifyHtmlSignals(homepage.body)) {
+    if ([200, 206].includes(homepage.statusCode) && !hasShopifyHtmlSignals(homepage.body)) {
       return { verified: false, platform: "unknown", error: "not_shopify_catalogue" };
     }
     return {
