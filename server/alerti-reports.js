@@ -292,11 +292,67 @@ async function deliverReport(client, req, fetchFn) {
   }
 }
 
+
+export async function generateReportWithGroq(reportContext, fetchFn) {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) throw new Error("groq_not_configured");
+
+  const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
+  const response = await fetchFn("https://api.groq.com/openai/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.2,
+      max_tokens: 1800,
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content: [
+            "You are Alerti, a factual competitive-intelligence analyst.",
+            "Use only the supplied report_context. Never invent competitor actions, products, prices, stock states, dates, or causes.",
+            "If events is empty, clearly say no tracked changes were detected in the 24-hour window; do not imply that no changes occurred outside monitored public data.",
+            "Explain only changes explicitly represented by event_type, previous/current values, and observed_at.",
+            "Keep the report concise, useful, neutral, and suitable for a business customer.",
+            'Return valid JSON only with exactly two string fields: "subject" and "text".',
+          ].join(" "),
+        },
+        {
+          role: "user",
+          content: `Create the customer's daily competitive intelligence report from this data:\n${JSON.stringify(reportContext)}`,
+        },
+      ],
+    }),
+    signal: AbortSignal.timeout(25000),
+  });
+
+  if (!response.ok) throw new Error("groq_request_failed");
+  const payload = await response.json();
+  const content = payload?.choices?.[0]?.message?.content;
+  if (typeof content !== "string" || !content.trim()) throw new Error("groq_empty_response");
+
+  let parsed;
+  try {
+    parsed = JSON.parse(content);
+  } catch {
+    throw new Error("groq_invalid_json");
+  }
+  const subject = safeSubject(parsed?.subject);
+  const text = safeReportText(parsed?.text);
+  if (!subject || !text) throw new Error("groq_invalid_report");
+  return { subject, text };
+}
+
 export function createReportsHandler({
   getPoolFn = getPool,
   getSecret = () => process.env.ALERTI_SCHEDULER_SECRET || process.env.ALERTI_N8N_SECRET,
   getDatabaseUrl = () => process.env.DATABASE_URL,
   fetchFn = (...args) => fetch(...args),
+  generateReportFn = generateReportWithGroq,
 } = {}) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
@@ -313,6 +369,32 @@ export function createReportsHandler({
     try {
       client = await getPoolFn().connect();
       const action = req.body?.action || "claim";
+      if (action === "run") {
+        const claimed = await claimDueReport(client);
+        if (!claimed) return send(res, 200, { ok: true, claimed: false });
+        let generated;
+        try {
+          const context = await loadReportContext(client, claimed.workspace_id);
+          generated = await generateReportFn(context, fetchFn);
+        } catch (error) {
+          console.error(`Alerti Groq report generation failed: code=${error?.message || "unknown"}`);
+          await client.query(
+            `UPDATE public.alerti_daily_report_runs
+                SET status = 'failed', error_code = 'report_generation_failed'
+              WHERE id = $1 AND status = 'processing'`,
+            [claimed.report_run_id],
+          );
+          return send(res, 502, { ok: false, error: "AI report generation failed. The report can be retried." });
+        }
+        const delivery = await deliverReport(client, {
+          body: {
+            report_run_id: claimed.report_run_id,
+            subject: generated.subject,
+            text: generated.text,
+          },
+        }, fetchFn);
+        return send(res, delivery.status, delivery.body);
+      }
       if (action === "claim") {
         const claimed = await claimDueReport(client);
         if (!claimed) return send(res, 200, { ok: true, claimed: false });
