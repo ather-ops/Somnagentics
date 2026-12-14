@@ -118,7 +118,8 @@ export async function handler(req, res) {
         client.query(
           `SELECT id, store_url, store_domain, platform, status, created_at,
                   verified_at, last_verification_at, verification_error,
-                  catalogue_status, catalogue_error, catalogue_checked_at
+                  catalogue_status, catalogue_error, catalogue_checked_at,
+                  monitoring_enabled, last_catalogue_scan_at, next_catalogue_scan_at
              FROM public.alerti_competitors
             WHERE workspace_id = $1
             ORDER BY created_at DESC`,
@@ -137,6 +138,66 @@ export async function handler(req, res) {
         report_email: workspace.rows[0]?.report_email || "",
         daily_report_time: workspace.rows[0]?.daily_report_time || "08:00",
         report_timezone: workspace.rows[0]?.report_timezone || "Asia/Kolkata",
+      });
+    }
+
+    if (req.method === "POST" && req.body?.action === "update-monitoring") {
+      const dailyReportTime = req.body?.daily_report_time;
+      const storeId = req.body?.store_id;
+      const enabled = req.body?.enabled;
+
+      if (dailyReportTime !== undefined && !isValidDailyReportTime(dailyReportTime)) {
+        return send(res, 400, { error: "Choose a valid daily report time." });
+      }
+      if (storeId !== undefined &&
+          (typeof storeId !== "string" || !/^[0-9a-f-]{36}$/i.test(storeId) ||
+           typeof enabled !== "boolean")) {
+        return send(res, 400, { error: "A valid store and monitoring state are required." });
+      }
+      if (dailyReportTime === undefined && storeId === undefined) {
+        return send(res, 400, { error: "Choose a schedule setting to update." });
+      }
+
+      let savedTime = null;
+      if (dailyReportTime !== undefined) {
+        const saved = await client.query(
+          `UPDATE public.alerti_anonymous_workspaces
+              SET daily_report_time = $1::time, updated_at = now()
+            WHERE id = $2
+            RETURNING to_char(daily_report_time, 'HH24:MI') AS daily_report_time`,
+          [dailyReportTime, workspaceId],
+        );
+        if (!saved.rowCount) return send(res, 409, { error: "Your Alerti workspace could not be found." });
+        savedTime = saved.rows[0].daily_report_time;
+      }
+
+      let store = null;
+      if (storeId !== undefined) {
+        const updated = await client.query(
+          `UPDATE public.alerti_competitors
+              SET monitoring_enabled = $1,
+                  next_catalogue_scan_at = CASE
+                    WHEN $1 THEN LEAST(next_catalogue_scan_at, now())
+                    ELSE next_catalogue_scan_at
+                  END,
+                  updated_at = now()
+            WHERE id = $2 AND workspace_id = $3
+              AND platform = 'shopify' AND status = 'active'
+            RETURNING id, store_domain, monitoring_enabled,
+                      last_catalogue_scan_at, next_catalogue_scan_at`,
+          [enabled, storeId, workspaceId],
+        );
+        if (!updated.rowCount) {
+          return send(res, 404, { error: "Verified competitor store not found in this workspace." });
+        }
+        store = updated.rows[0];
+      }
+
+      return send(res, 200, {
+        ok: true,
+        daily_report_time: savedTime,
+        store,
+        message: "Monitoring schedule updated.",
       });
     }
 
