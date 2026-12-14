@@ -352,6 +352,7 @@ export function createReportsHandler({
   getSecret = () => process.env.ALERTI_SCHEDULER_SECRET || process.env.ALERTI_N8N_SECRET,
   getDatabaseUrl = () => process.env.DATABASE_URL,
   fetchFn = (...args) => fetch(...args),
+  generateReportFn = generateReportWithGroq,
 } = {}) {
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
