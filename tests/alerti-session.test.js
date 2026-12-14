@@ -158,3 +158,45 @@ test("returns a safe unavailable response when database configuration is missing
     if (oldPool === undefined) delete globalThis.__alertiSessionPool; else globalThis.__alertiSessionPool = oldPool;
   }
 });
+
+
+test("uses Vercel's forwarded client IP header fallbacks", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  const oldSecret = process.env.RATE_LIMIT_SECRET;
+  const oldVercel = process.env.VERCEL;
+  process.env.DATABASE_URL = "postgresql://test";
+  process.env.RATE_LIMIT_SECRET = "test-secret-that-is-at-least-32-characters";
+  process.env.VERCEL = "1";
+  const pool = installPool();
+  try {
+    const res = response();
+    await handler(request({ "x-forwarded-for": "203.0.113.10, 10.0.0.1" }), res);
+    assert.equal(res.statusCode, 201);
+    assert.equal(res.body.ok, true);
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+    if (oldSecret === undefined) delete process.env.RATE_LIMIT_SECRET; else process.env.RATE_LIMIT_SECRET = oldSecret;
+    if (oldVercel === undefined) delete process.env.VERCEL; else process.env.VERCEL = oldVercel;
+  }
+});
+
+test("reports missing rate limit configuration before opening a database connection", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  const oldSecret = process.env.RATE_LIMIT_SECRET;
+  const oldPool = globalThis.__alertiSessionPool;
+  process.env.DATABASE_URL = "postgresql://test";
+  delete process.env.RATE_LIMIT_SECRET;
+  delete globalThis.__alertiSessionPool;
+  try {
+    const res = response();
+    await handler(request(), res);
+    assert.equal(res.statusCode, 503);
+    assert.equal(res.body.error, "Alerti workspace is not configured yet.");
+    assert.equal(globalThis.__alertiSessionPool, undefined);
+  } finally {
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+    if (oldSecret === undefined) delete process.env.RATE_LIMIT_SECRET; else process.env.RATE_LIMIT_SECRET = oldSecret;
+    if (oldPool === undefined) delete globalThis.__alertiSessionPool; else globalThis.__alertiSessionPool = oldPool;
+  }
+});

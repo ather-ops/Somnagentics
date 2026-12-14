@@ -127,3 +127,49 @@
 :where(.alerti-exp__features article,.alerti-photo-story__images figure,.alerti-exp__mock,.alerti-strip__card,.alerti-visual-showcase,.alerti-topic-note,.alerti-topic-next > a,.awork-cards article,.awork-empty):is(.edge-touched,:active,:focus-visible) { box-shadow:0 0 0 1px #a7d5f4,0 8px 25px #75a8d533,0 0 14px #b2c8f633; }
 @media (hover:hover) { :where(.alerti-exp__features article,.alerti-photo-story__images figure,.alerti-exp__mock,.alerti-strip__card,.alerti-visual-showcase,.alerti-topic-note,.alerti-topic-next > a,.awork-cards article,.awork-empty):hover::after { opacity:1;animation:crew-edge-spin 2.4s linear infinite; } :where(.alerti-exp__features article,.alerti-photo-story__images figure,.alerti-exp__mock,.alerti-strip__card,.alerti-visual-showcase,.alerti-topic-note,.alerti-topic-next > a,.awork-cards article,.awork-empty):hover { box-shadow:0 0 0 1px #a7d5f4,0 8px 25px #75a8d533,0 0 14px #b2c8f633; } }
 @media (prefers-reduced-motion:reduce) { :where(.alerti-exp__features article,.alerti-photo-story__images figure,.alerti-exp__mock,.alerti-strip__card,.alerti-visual-showcase,.alerti-topic-note,.alerti-topic-next > a,.awork-cards article,.awork-empty):is(.edge-touched,:active,:focus-visible)::after { animation:none; } }
+
+/* Alerti workspace: preserve the light UI; use green only as the accent. */
+.awork { --aw-ink:#263b2d; background:#f8fbf8; color:#263b2d; }
+.awork-sidebar { background:#fff; border-right:1px solid #e4ece6; box-shadow:0 1px 8px #183d2410; }
+.awork-brand { color:#203c2a; }
+.awork-brand small { color:#819488; }
+.awork-sidebar__label { color:#829287; }
+.awork-sidebar__label span { color:#27864e; background:#edf8f0; border-radius:999px; padding:3px 7px; }
+.awork-nav a { color:#607267; }
+.awork-nav a:hover,.awork-nav a.is-active { background:#edf8f0; color:#216c3d; }
+.awork-nav a.is-active { box-shadow:inset 3px 0 #2e9957; }
+.awork-sidebar__bottom { border-top-color:#e5ede7; color:#718176; }
+.awork-sidebar__bottom>span { color:#347d4c; }
+.awork-sidebar__bottom i,.crew-status i { background:#36a263; box-shadow:none; }
+.awork-sidebar__bottom a { color:#347d4c; }
+.awork :is(a,button):focus-visible { outline-color:#65b982; }
+.awork-main { background:#f8fbf8; }
+.awork-placeholder h1,.crew-top h1 { color:#24392b; }
+.awork-placeholder h1 span,.crew-top h1 span,.awork-empty a { color:#2f9657; }
+.awork-placeholder__top p { color:#708176; }
+.awork-preview-pill { border-color:#cfe5d5; color:#34764b; background:#f1faf3; }
+.awork-notice { border-color:#d9eadf; background:#f3faf5; color:#526b59; }
+.awork-notice strong { color:#294a33; }
+.awork-cards article,.awork-empty { background:#fff; border-color:#e1ebe4; color:#348a52; box-shadow:0 8px 24px #173d2410; }
+.awork-cards h2,.awork-empty h2 { color:#294333; }
+.awork-cards p,.awork-empty p { color:#718176; }
+.awork-cta { background:#2e9655; color:#fff; }
+.awork-cta:hover { background:#247a43; color:#fff; }
+.awork .crew-overline { color:#43845a; }
+.awork .crew-status { border-color:#d4e9da; background:#f2faf4; color:#39764d; }
+.awork .crew-message__name { color:#748579; }
+.awork .crew-message p { background:#f0f5f1; color:#304638; border-color:#e4ece6; }
+.awork .crew-message--user p { background:#2e9655; color:#fff; }
+.awork .crew-message__avatar { background:#eaf5ed; color:#34794b; }
+.awork .crew-input { border:1px solid #d6e5da; background:#fff; box-shadow:0 5px 20px #173d240c; }
+.awork .crew-input textarea { color:#263b2d; }
+.awork .crew-input textarea::placeholder { color:#94a198; }
+.awork .crew-input:focus-within { outline-color:#78bd8d; }
+.awork .crew-input__bottom button { background:#2e9655; color:#fff; }
+.awork .crew-prompts button { background:#f0f7f1; color:#41684d; border:1px solid #e0ece3; }
+.awork .crew-prompts button:hover { background:#e4f3e8; color:#285b38; }
+.awork.is-compact .alerti-dashboard-page { padding-top:24px; padding-bottom:24px; }
+.awork.is-compact .alerti-dashboard-panel { padding:16px; margin-top:12px; }
+.awork.is-compact .alerti-alert-event { padding:10px 0; }
+.awork.is-reduced-motion *, .awork.is-reduced-motion *::before, .awork.is-reduced-motion *::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; }
+@media(max-width:800px) { .awork-nav a.is-active { box-shadow:inset 0 -2px #2e9957; } }

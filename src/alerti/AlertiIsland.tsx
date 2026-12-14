@@ -117,10 +117,6 @@ export default function AlertiIsland() {
         <span className="al-island__divider" aria-hidden="true" />
 
         <div className="al-island__actions">
-          <Link to="/alerti/app/crew" className="al-island__crew">
-            <Icon name="spark" size={12} />
-            <span>Ask crew</span>
-          </Link>
           <Link to="/alerti/app" className="al-island__cta">
             Preview
             <Icon name="arrow" size={11} />

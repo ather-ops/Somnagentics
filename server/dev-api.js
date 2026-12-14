@@ -1,10 +1,20 @@
 import http from "node:http";
 import { handler as featureRequestsHandler } from "./feature-requests.js";
 import { handler as alertiSessionHandler } from "./alerti-session.js";
+import { handler as alertiStoresHandler } from "./alerti-stores.js";
+import { handler as alertiProductsHandler } from "./alerti-products.js";
+import { handler as alertiMonitorHandler } from "./alerti-monitor.js";
+import { handler as alertiReportsHandler } from "./alerti-reports.js";
+import { handler as alertiReportHistoryHandler } from "./alerti-report-history.js";
 
 const routes = new Map([
   ["/api/feature-requests", featureRequestsHandler],
   ["/api/alerti/session", alertiSessionHandler],
+  ["/api/alerti/stores", alertiStoresHandler],
+  ["/api/alerti/products", alertiProductsHandler],
+  ["/api/internal/alerti/monitor", alertiMonitorHandler],
+  ["/api/internal/alerti/reports", alertiReportsHandler],
+  ["/api/alerti/reports", alertiReportHistoryHandler],
 ]);
 
 const server = http.createServer(async (req, res) => {

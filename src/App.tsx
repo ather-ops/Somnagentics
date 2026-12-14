@@ -4,7 +4,13 @@ import EdgeTouch from "./components/EdgeTouch";
 import AlertiLanding from "./alerti/AlertiLanding";
 import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
-import CrewChat from "./alerti/CrewChat";
+import StoresPage from "./alerti/StoresPage";
+import ProductIntelligencePage from "./alerti/ProductIntelligencePage";
+import ReportHistoryPage from "./alerti/ReportHistoryPage";
+import RecipientsPage from "./alerti/RecipientsPage";
+import AlertsPage from "./alerti/AlertsPage";
+import MonitoringSchedulePage from "./alerti/MonitoringSchedulePage";
+import SettingsPage from "./alerti/SettingsPage";
 import AlertiIsland from "./alerti/AlertiIsland";
 import AtlasLanding from "./atlas/AtlasLanding";
 import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
@@ -12,6 +18,11 @@ import "./atlas/atlas.css";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
+import "./alerti/stores.css";
+import "./alerti/products.css";
+import "./alerti/reports.css";
+import "./alerti/recipients.css";
+import "./alerti/dashboard.css";
 import Home, { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
@@ -27,14 +38,8 @@ import "./marketify.css";
 import "./edge-lighting.css";
 import "./handhold-direction.css";
 import "./alerti/topic-pages.css";
-import "./alerti/crew-chat.css";
 import "./alerti/landing.css";
 
-/**
- * The main site already uses <Reveal> in places; this adds the same
- * data-motion vocabulary to everything else, and re-runs on every route
- * change so a new page's blocks are observed too.
- */
 function MotionRoot() {
   const { pathname } = useLocation();
   useScrollMotion([pathname]);
@@ -53,8 +58,13 @@ function SiteRoutes() {
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
         <Route path="/alerti/app" element={<Workspace />}>
           <Route index element={<WorkspacePlaceholder />} />
-          <Route path="crew" element={<CrewChat />} />
-          {["stores", "products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
+          <Route path="stores" element={<StoresPage />} />
+          <Route path="products" element={<ProductIntelligencePage />} />
+          <Route path="reports" element={<ReportHistoryPage />} />
+          <Route path="recipients" element={<RecipientsPage />} />
+          <Route path="alerts" element={<AlertsPage />} />
+          <Route path="schedule" element={<MonitoringSchedulePage />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
         <Route path="/atlas" element={<AtlasLanding />} />
         <Route path="/atlas/app" element={<AtlasWorkspace />}>

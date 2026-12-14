@@ -37,7 +37,6 @@ function isSameOrigin(req) {
 }
 
 function getPool() {
-  if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
   globalThis.__alertiSessionPool ||= new pg.Pool({
     connectionString: process.env.DATABASE_URL,
     max: 3,
@@ -45,6 +44,26 @@ function getPool() {
     connectionTimeoutMillis: 10000,
   });
   return globalThis.__alertiSessionPool;
+}
+
+function storageFailureCategory(error) {
+  const categories = {
+    "42P01": "missing_table", "42703": "schema_mismatch", "42P10": "schema_mismatch",
+    "42501": "permission_denied", "28P01": "authentication_failed", "28000": "authentication_failed",
+    "3D000": "database_not_found", ECONNREFUSED: "connection_refused",
+    ENOTFOUND: "dns_failure", EAI_AGAIN: "dns_failure", ETIMEDOUT: "connection_timeout",
+    ECONNRESET: "connection_reset", CERT_HAS_EXPIRED: "tls_failure",
+    SELF_SIGNED_CERT_IN_CHAIN: "tls_failure", UNABLE_TO_VERIFY_LEAF_SIGNATURE: "tls_failure",
+  };
+  return categories[error?.code] || "other";
+}
+
+function getClientIp(req) {
+  if (!process.env.VERCEL) return req.socket?.remoteAddress || null;
+  const value = req.headers["x-vercel-forwarded-for"]
+    || req.headers["x-forwarded-for"]
+    || req.headers["x-real-ip"];
+  return String(value || "").split(",")[0].trim() || null;
 }
 
 function send(res, status, body) {
@@ -74,12 +93,29 @@ export async function handler(req, res) {
     return send(res, 413, { error: "Request is too large." });
   }
 
+  if (!process.env.DATABASE_URL) {
+    console.error("Alerti session unavailable: stage=config category=missing_database_url");
+    return send(res, 503, { error: "Alerti workspace is not configured yet." });
+  }
+  const rateLimitSecret = process.env.RATE_LIMIT_SECRET;
+  if (!rateLimitSecret || rateLimitSecret.length < 32) {
+    console.error("Alerti session unavailable: stage=config category=missing_or_invalid_rate_limit_secret");
+    return send(res, 503, { error: "Alerti workspace is not configured yet." });
+  }
+
   const existingToken = readCookie(req.headers.cookie, SESSION_COOKIE);
+  const clientIp = getClientIp(req);
+  if (!existingToken && !clientIp) {
+    console.error("Alerti session unavailable: stage=client_identity category=missing_client_ip_header");
+    return send(res, 503, { error: "Unable to create a workspace right now." });
+  }
   let client;
+  let stage = "connect";
   try {
     const pool = getPool();
     client = await pool.connect();
     if (existingToken) {
+      stage = "resume_lookup";
       const tokenHash = createHash("sha256").update(existingToken).digest("hex");
       const found = await client.query(
         `SELECT s.workspace_id, s.expires_at
@@ -109,16 +145,9 @@ export async function handler(req, res) {
       }
     }
 
-    const rateLimitSecret = process.env.RATE_LIMIT_SECRET;
-    if (!rateLimitSecret || rateLimitSecret.length < 32) {
-      return send(res, 503, { error: "Alerti workspace is not configured yet." });
-    }
-    const clientIp = process.env.VERCEL
-      ? String(req.headers["x-vercel-forwarded-for"] || "").split(",")[0].trim()
-      : req.socket?.remoteAddress;
-    if (!clientIp) return send(res, 503, { error: "Unable to create a workspace right now." });
     const clientHash = createHmac("sha256", rateLimitSecret).update(clientIp).digest("hex");
 
+    stage = "rate_limit";
     await client.query("BEGIN");
     const rate = await client.query(
       `INSERT INTO public.alerti_session_rate_limits AS limits
@@ -141,6 +170,7 @@ export async function handler(req, res) {
       return send(res, 429, { error: "Too many new workspaces from this network. Please try again later." });
     }
 
+    stage = "create_workspace";
     const token = randomBytes(32).toString("base64url");
     const tokenHash = createHash("sha256").update(token).digest("hex");
     const workspaceId = randomUUID();
@@ -157,6 +187,7 @@ export async function handler(req, res) {
        VALUES ($1, $2, $3, $4)`,
       [sessionId, workspaceId, tokenHash, expiresAt],
     );
+    stage = "commit";
     await client.query("COMMIT");
 
     res.setHeader("Set-Cookie", cookie(token, SESSION_TTL_SECONDS, secure));
@@ -168,9 +199,7 @@ export async function handler(req, res) {
     });
   } catch (error) {
     if (client) await client.query("ROLLBACK").catch(() => {});
-    console.error("Alerti anonymous session request failed", {
-      code: error?.code || "unknown",
-    });
+    console.error(`Alerti anonymous session failed: stage=${stage} category=${storageFailureCategory(error)} code=${error?.code || "unknown"}`);
     return send(res, 503, { error: "Alerti workspace is temporarily unavailable." });
   } finally {
     client?.release();
