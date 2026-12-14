@@ -248,3 +248,73 @@ test("recipient save reports failure when the workspace row was not updated", as
     if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
   }
 });
+
+
+test("updates the daily report time without changing scheduler infrastructure", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const pool = installPool((sql, params) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    if (sql.includes("UPDATE public.alerti_anonymous_workspaces")) {
+      assert.equal(params[0], "10:30");
+      assert.equal(params[1], workspaceId);
+      return { rows: [{ daily_report_time: "10:30" }], rowCount: 1 };
+    }
+    throw new Error("Unexpected query");
+  });
+  try {
+    const res = response();
+    await handler(request("POST", { action: "update-monitoring", daily_report_time: "10:30" }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.daily_report_time, "10:30");
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
+
+test("enables or pauses only a verified store owned by the workspace", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const storeId = "8d5b99e7-cbd0-4d4e-8a2b-9a0c77f54e90";
+  const pool = installPool((sql, params) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    if (sql.includes("UPDATE public.alerti_competitors")) {
+      assert.equal(params[0], false);
+      assert.equal(params[1], storeId);
+      assert.equal(params[2], workspaceId);
+      return { rows: [{ id: storeId, store_domain: "example.com", monitoring_enabled: false }], rowCount: 1 };
+    }
+    throw new Error("Unexpected query");
+  });
+  try {
+    const res = response();
+    await handler(request("POST", { action: "update-monitoring", store_id: storeId, enabled: false }), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.store.monitoring_enabled, false);
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
+
+test("rejects invalid monitoring schedule settings", async () => {
+  const oldDb = process.env.DATABASE_URL;
+  process.env.DATABASE_URL = "postgresql://test";
+  const pool = installPool((sql) => {
+    if (sql.includes("SELECT s.workspace_id")) return { rows: [{ workspace_id: workspaceId }], rowCount: 1 };
+    throw new Error("Invalid settings must stop before update");
+  });
+  try {
+    const invalidTime = response();
+    await handler(request("POST", { action: "update-monitoring", daily_report_time: "25:00" }), invalidTime);
+    assert.equal(invalidTime.statusCode, 400);
+
+    const invalidStore = response();
+    await handler(request("POST", { action: "update-monitoring", store_id: "not-a-uuid", enabled: true }), invalidStore);
+    assert.equal(invalidStore.statusCode, 400);
+  } finally {
+    pool.restore();
+    if (oldDb === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = oldDb;
+  }
+});
