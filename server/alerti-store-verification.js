@@ -52,29 +52,59 @@ export function createPinnedLookup(pinnedAddress) {
   };
 }
 
-function requestPinned(url, pinnedAddress, accept = "application/json") {
+function requestPinned(url, pinnedAddress, accept = "application/json", requestOptions = {}) {
   return new Promise((resolve, reject) => {
+    const maxBytes = Math.min(
+      Number.isInteger(requestOptions.maxBytes) ? requestOptions.maxBytes : 1024 * 1024,
+      1024 * 1024,
+    );
+    const headers = {
+      accept,
+      "user-agent": "AlertiStoreVerifier/1.0 (+https://atherva-automations.vercel.app)",
+    };
+    // Ask for only the document prefix when inspecting storefront HTML. Some
+    // storefronts ignore Range, so the streaming byte cap remains authoritative.
+    if (requestOptions.range) headers.range = `bytes=0-${maxBytes - 1}`;
+
     const request = https.request(url, {
       method: "GET",
-      headers: {
-        accept,
-        "user-agent": "AlertiStoreVerifier/1.0 (+https://atherva-automations.vercel.app)",
-      },
+      headers,
       servername: url.hostname,
       lookup: createPinnedLookup(pinnedAddress),
     }, response => {
       const chunks = [];
       let size = 0;
+      let settled = false;
+      const finish = truncated => {
+        if (settled) return;
+        settled = true;
+        resolve({
+          statusCode: response.statusCode || 0,
+          headers: response.headers,
+          body: Buffer.concat(chunks).toString("utf8"),
+          truncated,
+        });
+      };
       response.on("data", chunk => {
+        const remaining = maxBytes - size;
+        if (chunk.length > remaining) {
+          if (remaining > 0) chunks.push(chunk.subarray(0, remaining));
+          size = maxBytes;
+          finish(true);
+          response.destroy();
+          return;
+        }
+        chunks.push(chunk);
         size += chunk.length;
-        if (size > 1024 * 1024) request.destroy(new Error("response_too_large"));
-        else chunks.push(chunk);
+        if (size >= maxBytes) {
+          finish(true);
+          response.destroy();
+        }
       });
-      response.on("end", () => resolve({
-        statusCode: response.statusCode || 0,
-        headers: response.headers,
-        body: Buffer.concat(chunks).toString("utf8"),
-      }));
+      response.on("end", () => finish(false));
+      response.on("error", error => {
+        if (!settled) reject(error);
+      });
     });
     request.setTimeout(10000, () => request.destroy(new Error("request_timeout")));
     request.on("error", reject);
@@ -82,14 +112,14 @@ function requestPinned(url, pinnedAddress, accept = "application/json") {
   });
 }
 
-export async function requestPublicUrl(startUrl, accept, options = {}) {
+export async function requestPublicUrl(startUrl, accept, options = {}, requestOptions = {}) {
   let current = new URL(startUrl);
   for (let redirects = 0; redirects <= 3; redirects += 1) {
     if (current.protocol !== "https:" || current.port || current.username || current.password) {
       throw new Error("unsafe_redirect");
     }
     const address = await resolvePublicHost(current.hostname, options.lookup || dns.lookup);
-    const response = await (options.requestPinned || requestPinned)(current, address, accept);
+    const response = await (options.requestPinned || requestPinned)(current, address, accept, requestOptions);
     if (![301, 302, 303, 307, 308].includes(response.statusCode)) return response;
     if (redirects === 3 || !response.headers.location) throw new Error("redirect_limit");
     current = new URL(response.headers.location, current);
@@ -163,8 +193,8 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
   } catch (catalogueError) {
     const catalogueFailure = classifyVerificationFailure(catalogueError);
     try {
-      const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options);
-      if (homepage.statusCode === 200 &&
+      const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
+      if ([200, 206].includes(homepage.statusCode) &&
           String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
           hasShopifyHtmlSignals(homepage.body)) {
         return {
@@ -178,7 +208,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         verified: false,
         platform: "unknown",
         error: withPhase("catalogue", catalogueFailure) + "_homepage_" +
-          (homepage.statusCode === 200 ? "not_shopify" : httpDiagnostic(homepage)),
+          ([200, 206].includes(homepage.statusCode) ? "not_shopify" : httpDiagnostic(homepage)),
       };
     } catch (homepageError) {
       return {
@@ -203,8 +233,8 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
   }
 
   try {
-    const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options);
-    if (homepage.statusCode === 200 &&
+    const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
+    if ([200, 206].includes(homepage.statusCode) &&
         String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
         hasShopifyHtmlSignals(homepage.body)) {
       return {
@@ -216,7 +246,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         detection_method: "storefront_html",
       };
     }
-    if (homepage.statusCode === 200 && !hasShopifyHtmlSignals(homepage.body)) {
+    if ([200, 206].includes(homepage.statusCode) && !hasShopifyHtmlSignals(homepage.body)) {
       return { verified: false, platform: "unknown", error: "not_shopify_catalogue" };
     }
     return {
