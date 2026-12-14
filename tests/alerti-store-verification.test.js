@@ -153,3 +153,28 @@ test("rejects unsafe redirect targets before making another request", async () =
   assert.equal(result.error, "catalogue_unsafe_redirect_homepage_unsafe_redirect");
   assert.equal(requests, 2);
 });
+
+
+test("uses a bounded range read to detect Shopify when the homepage exceeds the normal response budget", async () => {
+  let requestCount = 0;
+  let homepageOptions;
+  const result = await verifyShopifyStorefront("https://shop.example", {
+    lookup: async () => [{ address: "8.8.8.8", family: 4 }],
+    requestPinned: async (_url, _address, _accept, requestOptions = {}) => {
+      requestCount += 1;
+      if (requestCount === 1) throw new Error("response_too_large");
+      homepageOptions = requestOptions;
+      return {
+        statusCode: 200,
+        headers: { "content-type": "text/html; charset=utf-8" },
+        body: '<html><head><script src="https://cdn.shopify.com/theme.js"></script></head><body><div class="shopify-section-header"></div>',
+        truncated: true,
+      };
+    },
+  });
+  assert.deepEqual(homepageOptions, { maxBytes: 512 * 1024, range: true });
+  assert.equal(result.verified, false);
+  assert.equal(result.platform, "shopify");
+  assert.equal(result.error, "catalogue_blocked_catalogue_response_too_large");
+  assert.equal(result.detection_method, "storefront_html");
+});
