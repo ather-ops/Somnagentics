@@ -36,18 +36,17 @@ function safeSubject(value) {
 function safeReportText(value) {
   if (typeof value !== "string" || value.length > 20000) return null;
   const cleaned = value
-    .replace(/\\\\?\\r?\\n/g, "\\n")
-    .replace(/\\\\([\\\\*_\x60#>\\-])/g, "$1")
-    .replace(/\\*\\*(.*?)\\*\\*/gs, "$1")
-    .replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, "$1 ($2)")
-    .replace(/^\\s*[-*]\\s+/gm, "• ")
-    .replace(/^\\s*#{1,6}\\s+/gm, "")
-    .replace(/[ \\t]+\\n/g, "\\n")
-    .replace(/\\n{3,}/g, "\\n\\n")
+    .replace(/\\\r?\n/g, "\n")
+    .replace(/\\([\\*_\x60#>\-])/g, "$1")
+    .replace(/\*\*(.*?)\*\*/gs, "$1")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1 ($2)")
+    .replace(/^\s*[-*]\s+/gm, "• ")
+    .replace(/^\s*#{1,6}\s+/gm, "")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
     .trim();
   return cleaned.length > 0 ? cleaned : null;
 }
-
 async function claimDueReport(client) {
   await client.query("BEGIN");
   try {
