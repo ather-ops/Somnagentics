@@ -1,4 +1,5 @@
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 import { Icon, type IconName } from "../components/Icon";
 import Wordmark from "./Wordmark";
 import { useAlertiSession } from "./useAlertiSession";
@@ -15,6 +16,19 @@ const nav: { label: string; to: string; icon: IconName; end?: boolean }[] = [
 ];
 export function Workspace() {
   const session = useAlertiSession();
+  useEffect(() => {
+    const apply = () => {
+      try {
+        const prefs = JSON.parse(localStorage.getItem("alerti_dashboard_preferences") || "{}");
+        document.querySelector(".awork")?.classList.toggle("is-compact", Boolean(prefs.compactDashboard));
+        document.querySelector(".awork")?.classList.toggle("is-reduced-motion", Boolean(prefs.reducedMotion));
+      } catch { /* Keep default dashboard presentation if preferences are unavailable. */ }
+    };
+    apply();
+    window.addEventListener("alerti:preferences-updated", apply);
+    window.addEventListener("storage", apply);
+    return () => { window.removeEventListener("alerti:preferences-updated", apply); window.removeEventListener("storage", apply); };
+  }, []);
   return <div className="awork"><aside className="awork-sidebar"><Link className="awork-brand" to="/alerti"><span><Wordmark as="strong" round={false} /><small>BY ATHERVA</small></span></Link><div className="awork-sidebar__label">WORKSPACE <span>BETA</span></div><nav className="awork-nav" aria-label="Alerti workspace"><span className="awork-nav__heading">MONITORING</span>{nav.slice(0, 7).map(item => <NavLink key={item.to} to={item.to} end={item.end} className={({isActive}) => isActive ? "is-active" : ""}><span className="awork-nav__icon"><Icon name={item.icon} size={17} /></span><span>{item.label}</span></NavLink>)}<span className="awork-nav__heading awork-nav__heading--tools">WORKSPACE</span>{nav.slice(7).map(item => <NavLink key={item.to} to={item.to} end={item.end} className={({isActive}) => isActive ? "is-active" : ""}><span className="awork-nav__icon"><Icon name={item.icon} size={17} /></span><span>{item.label}</span></NavLink>)}</nav><div className="awork-sidebar__bottom"><span><i /> {session.status === "ready" ? "PRIVATE BETA WORKSPACE" : session.status === "loading" ? "OPENING WORKSPACE..." : "WORKSPACE OFFLINE"}</span><p>{session.status === "ready" ? "Private workspace connected. Eligible stores are scanned hourly." : session.status === "error" ? session.error : "Creating your private workspace..."}</p>{session.status === "error" && <button type="button" onClick={session.retry}>Retry connection</button>}<Link to="/alerti">← Back to Alerti</Link></div></aside><main className="awork-main"><Outlet /></main></div>;
 }
 export function WorkspacePlaceholder() {

@@ -18,6 +18,12 @@ type AlertEvent = {
   observed_at: string;
 };
 type Range = "24h" | "7d" | "30d";
+type AlertPreferences = { showPriceDrops: boolean; showPriceIncreases: boolean; showStockChanges: boolean; showFirstDetected: boolean };
+const defaultAlertPreferences: AlertPreferences = { showPriceDrops: true, showPriceIncreases: true, showStockChanges: true, showFirstDetected: true };
+function readAlertPreferences(): AlertPreferences {
+  try { return { ...defaultAlertPreferences, ...JSON.parse(localStorage.getItem("alerti_dashboard_preferences") || "{}") }; }
+  catch { return defaultAlertPreferences; }
+}
 
 const labels: Record<EventType, string> = {
   FIRST_DETECTED: "First detected",
@@ -50,6 +56,14 @@ export default function AlertsPage() {
   const [type, setType] = useState("ALL");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [preferences, setPreferences] = useState<AlertPreferences>(defaultAlertPreferences);
+  useEffect(() => {
+    const update = () => setPreferences(readAlertPreferences());
+    update();
+    window.addEventListener("alerti:preferences-updated", update);
+    window.addEventListener("storage", update);
+    return () => { window.removeEventListener("alerti:preferences-updated", update); window.removeEventListener("storage", update); };
+  }, []);
 
   const loadAlerts = useCallback(async () => {
     setLoading(true); setError("");
@@ -68,7 +82,13 @@ export default function AlertsPage() {
 
   useEffect(() => { void loadAlerts(); }, [loadAlerts]);
 
-  const counts = events.reduce((result, event) => {
+  const visibleEvents = events.filter(event => {
+    if (event.event_type === "PRICE_DROP") return preferences.showPriceDrops;
+    if (event.event_type === "PRICE_INCREASE") return preferences.showPriceIncreases;
+    if (event.event_type === "STOCK_CHANGE") return preferences.showStockChanges;
+    return preferences.showFirstDetected;
+  });
+  const counts = visibleEvents.reduce((result, event) => {
     result[event.event_type] = (result[event.event_type] || 0) + 1;
     return result;
   }, {} as Record<string, number>);
@@ -96,7 +116,7 @@ export default function AlertsPage() {
     </div>
 
     <div className="alerti-dashboard-stats alerti-alert-stats">
-      <article><span>Changes found</span><strong>{events.length}</strong></article>
+      <article><span>Changes found</span><strong>{visibleEvents.length}</strong></article>
       <article><span>Price drops</span><strong className="is-down">{counts.PRICE_DROP || 0}</strong></article>
       <article><span>Price increases</span><strong className="is-up">{counts.PRICE_INCREASE || 0}</strong></article>
       <article><span>Stock changes</span><strong>{counts.STOCK_CHANGE || 0}</strong></article>
@@ -104,9 +124,9 @@ export default function AlertsPage() {
 
     {error && <div className="alerti-dashboard-message is-error" role="alert">{error}</div>}
     <section className="alerti-dashboard-panel alerti-alert-feed">
-      <div className="alerti-dashboard-panel__heading"><div><span className="alerti-overline">OBSERVED ACTIVITY</span><h2>Recent competitor changes</h2><p>Events are calculated by comparing consecutive stored product observations.</p></div><span className="alerti-alert-feed__count">{events.length} events</span></div>
-      {loading ? <div className="alerti-dashboard-empty">Loading observed changes…</div> : events.length === 0 ? <div className="alerti-dashboard-empty"><Icon name="bell" size={27} /><strong>No changes found in this range</strong><span>When a successful scan records a price, stock or first-detection change, it will appear here.</span></div> : <div className="alerti-alert-list">
-        {events.map((event, index) => <article className={`alerti-alert-event alerti-alert-event--${event.event_type.toLowerCase()}`} key={`${event.product_id}-${event.event_type}-${event.observed_at}-${index}`}>
+      <div className="alerti-dashboard-panel__heading"><div><span className="alerti-overline">OBSERVED ACTIVITY</span><h2>Recent competitor changes</h2><p>Events are calculated by comparing consecutive stored product observations.</p></div><span className="alerti-alert-feed__count">{visibleEvents.length} events</span></div>
+      {loading ? <div className="alerti-dashboard-empty">Loading observed changes…</div> : visibleEvents.length === 0 ? <div className="alerti-dashboard-empty"><Icon name="bell" size={27} /><strong>No changes found in this range</strong><span>When a successful scan records a price, stock or first-detection change, it will appear here.</span></div> : <div className="alerti-alert-list">
+        {visibleEvents.map((event, index) => <article className={`alerti-alert-event alerti-alert-event--${event.event_type.toLowerCase()}`} key={`${event.product_id}-${event.event_type}-${event.observed_at}-${index}`}>
           <span className="alerti-alert-event__icon"><Icon name={event.event_type === "FIRST_DETECTED" ? "plus" : event.event_type === "STOCK_CHANGE" ? "box" : "chart"} size={17} /></span>
           <div className="alerti-alert-event__main"><div className="alerti-alert-event__meta"><strong>{labels[event.event_type]}</strong><span>{event.store_domain}</span></div><a href={event.product_url} target="_blank" rel="noreferrer">{event.title} <Icon name="arrowUp" size={11} /></a><p>{eventDescription(event)}</p></div>
           <time>{when(event.observed_at)}</time>

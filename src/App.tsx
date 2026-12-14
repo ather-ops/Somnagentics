@@ -10,6 +10,7 @@ import ReportHistoryPage from "./alerti/ReportHistoryPage";
 import RecipientsPage from "./alerti/RecipientsPage";
 import AlertsPage from "./alerti/AlertsPage";
 import MonitoringSchedulePage from "./alerti/MonitoringSchedulePage";
+import SettingsPage from "./alerti/SettingsPage";
 import AlertiIsland from "./alerti/AlertiIsland";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
@@ -58,7 +59,7 @@ export default function App() {
           <Route path="recipients" element={<RecipientsPage />} />
           <Route path="alerts" element={<AlertsPage />} />
           <Route path="schedule" element={<MonitoringSchedulePage />} />
-          <Route path="settings" element={<WorkspacePlaceholder />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
