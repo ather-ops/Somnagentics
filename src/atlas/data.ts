@@ -98,10 +98,10 @@ export function clock(d: Date): string {
 }
 
 export const FEATURES = [
-  { tag: "#Discovery", title: "Find openings across company career pages", body: "Atlas is built to read public job boards and company career pages on a schedule, so you do not check ten sites a day.", tone: "pink" },
-  { tag: "#Trust", title: "Check the listing before you click", body: "Duplicates are merged into one record, scam wording is filtered, and every link carries a plain verification label.", tone: "yellow" },
-  { tag: "#Fit", title: "A score with reasons, not a mystery number", body: "Hard filters first, then a weighted score. Each job lists matching skills, gaps and a short explanation.", tone: "blue" },
-  { tag: "#Digest", title: "One email every 6 hours", body: "The best new matches arrive together at 00:00, 06:00, 12:00 and 18:00, never the same job twice.", tone: "green" },
+  { tag: "#Discovery", title: "Find openings across company career pages", body: "Atlas is designed to read public job boards and company career pages on a schedule, so you do not check ten sites a day.", tone: "pink" },
+  { tag: "#Trust", title: "Check the listing before you click", body: "The planned workflow merges duplicates, flags suspicious wording, and adds a clear verification label.", tone: "yellow" },
+  { tag: "#Fit", title: "A score with reasons, not a mystery number", body: "The planned workflow uses hard filters, then a weighted score with matching skills, gaps and a short explanation.", tone: "blue" },
+  { tag: "#Digest", title: "One email every 6 hours", body: "The planned digest brings new matches together at 00:00, 06:00, 12:00 and 18:00 without repeating jobs.", tone: "green" },
 ];
 
 export const STEPS = [

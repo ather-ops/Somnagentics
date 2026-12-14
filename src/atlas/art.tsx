@@ -68,15 +68,9 @@ export const FIGURES: FigureProps[] = [
   { shape: "half", bg: "#8b3cff", skin: "#a8704a", hair: "#111111", shirt: "#ff5a36", hairStyle: "curly" },
 ];
 
-/** Atlas mark: three flat shapes forming a compass-like glyph. */
+/** User-supplied Atlas mark, isolated on a transparent background. */
 export function AtlasMark({ size = 26 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <circle cx="9" cy="23" r="7" fill="#ff5a36" />
-      <path d="M16 3 28 24H4Z" fill="#8b3cff" opacity=".92" />
-      <rect x="17" y="17" width="11" height="11" rx="3" fill="#ffd84d" />
-    </svg>
-  );
+  return <img src="/images/atlas/atlas-mark.png" width={size} height={size} alt="" aria-hidden="true" style={{ objectFit: "contain", flexShrink: 0 }} />;
 }
 
 export function Sparkle({ className }: { className?: string }) {

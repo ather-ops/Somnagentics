@@ -19,18 +19,6 @@ export default function Marketify() {
   const requestId = useRef("");
   const inFlight = useRef(false);
 
-  useEffect(() => {
-    let seen = false;
-    try { seen = sessionStorage.getItem("marketify-intro-seen") === "1"; } catch { /* optional storage */ }
-    if (seen) return;
-    const timer = window.setTimeout(() => {
-      if (document.querySelector("dialog[open]")) return;
-      try { sessionStorage.setItem("marketify-intro-seen", "1"); } catch { /* optional storage */ }
-      trigger.current = document.activeElement instanceof HTMLButtonElement ? document.activeElement : null;
-      setOpen(true);
-    }, 900);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   useEffect(() => {
     if (!open) return;

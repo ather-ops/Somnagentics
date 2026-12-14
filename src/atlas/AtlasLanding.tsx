@@ -121,8 +121,8 @@ function FeatureMini({ index }: { index: number }) {
     <div className="at-mini">
       <b>Atlas digest, 06:00</b>
       {SAMPLE_JOBS.slice(0, 3).map(j => <div key={j.id} className="at-mini__row"><span>{j.title}</span><em>{j.score}</em></div>)}
-      <div className="at-mini__btn">Open digest</div>
-      <small>Sample email</small>
+      <span className="at-mini__btn" aria-hidden="true">Open digest</span>
+      <small>Sample email · illustration only</small>
     </div>
   );
 }
@@ -182,17 +182,17 @@ export default function AtlasLanding() {
         <div className="at-solutions__head">
           <span className="at-chip at-chip--yellow">#Pipeline</span>
           <h2>Explore what Atlas does</h2>
-          <p>Discovery, checking, matching and delivery are separate steps, so each one can be tested and trusted on its own.</p>
+          <p>Four planned steps, one clearer path to opportunities. Explore the sample workflow below.</p>
         </div>
         {FEATURES.map((f, i) => (
-          <article key={f.tag} className={`at-card at-card--${f.tone}`}>
-            <div className="at-card__copy">
-              <span className="at-card__icon"><Icon name={(["search", "shield", "target", "mail"] as const)[i]} size={18} /></span>
+          <article key={f.tag} className={`atlas-feature-card atlas-feature-card--${f.tone}`}><div className="atlas-feature-card__number" aria-hidden="true">0{i + 1}</div>
+            <div className="atlas-feature-card__copy">
+              <span className="atlas-feature-card__icon"><Icon name={(["search", "shield", "target", "mail"] as const)[i]} size={18} /></span>
               <h3>{f.title}</h3>
               <p>{f.body}</p>
-              <span className="at-card__tag">{f.tag}</span>
+              <span className="atlas-feature-card__tag">{f.tag}</span>
             </div>
-            <FeatureMini index={i} />
+            <div className="atlas-feature-card__visual"><FeatureMini index={i} /></div>
           </article>
         ))}
       </section>

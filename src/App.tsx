@@ -41,11 +41,13 @@ function MotionRoot() {
   return null;
 }
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
+  return <div className="route-enter" key={location.pathname}><SiteRoutes /></div>;
+}
+
+function SiteRoutes() {
   return (
-    <BrowserRouter>
-      <MotionRoot />
-      <EdgeTouch />
       <Routes>
         <Route path="/alerti" element={<AlertiLanding />} />
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
@@ -87,7 +89,9 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-      <AlertiIsland />
-    </BrowserRouter>
   );
+}
+
+export default function App() {
+  return <BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /><AlertiIsland /></BrowserRouter>;
 }
