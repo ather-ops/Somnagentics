@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createReportsHandler } from "../server/alerti-reports.js";
+import { createReportsHandler, generateReportWithGroq } from "../server/alerti-reports.js";
 
 const secret = "test-alerti-n8n-secret-value-with-32-plus-characters";
 
@@ -234,5 +234,49 @@ test("accepts the scheduler-independent secret environment variable", async () =
     pool.restore();
     if (previous === undefined) delete process.env.ALERTI_SCHEDULER_SECRET;
     else process.env.ALERTI_SCHEDULER_SECRET = previous;
+  }
+});
+
+
+test("generates a factual JSON report through Groq", async () => {
+  const previousKey = process.env.GROQ_API_KEY;
+  const previousModel = process.env.GROQ_MODEL;
+  process.env.GROQ_API_KEY = "test-groq-key";
+  process.env.GROQ_MODEL = "test-model";
+  let requestBody;
+  let requestHeaders;
+  try {
+    const generated = await generateReportWithGroq({
+      window_hours: 24,
+      competitors: [{ store_domain: "allbirds.com", catalogue_status: "accessible", product_count: 10 }],
+      events: [],
+      event_count: 0,
+      has_changes: false,
+    }, async (url, options) => {
+      assert.equal(url, "https://api.groq.com/openai/v1/chat/completions");
+      requestHeaders = options.headers;
+      requestBody = JSON.parse(options.body);
+      return {
+        ok: true,
+        json: async () => ({
+          choices: [{ message: { content: JSON.stringify({
+            subject: "Alerti daily intelligence",
+            text: "No tracked competitor changes were detected in the last 24 hours.",
+          }) } }],
+        }),
+      };
+    });
+    assert.deepEqual(generated, {
+      subject: "Alerti daily intelligence",
+      text: "No tracked competitor changes were detected in the last 24 hours.",
+    });
+    assert.equal(requestHeaders.Authorization, "Bearer test-groq-key");
+    assert.equal(requestBody.model, "test-model");
+    assert.equal(requestBody.response_format.type, "json_object");
+  } finally {
+    if (previousKey === undefined) delete process.env.GROQ_API_KEY;
+    else process.env.GROQ_API_KEY = previousKey;
+    if (previousModel === undefined) delete process.env.GROQ_MODEL;
+    else process.env.GROQ_MODEL = previousModel;
   }
 });
