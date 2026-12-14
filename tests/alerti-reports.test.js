@@ -261,14 +261,14 @@ test("generates a factual JSON report through Groq", async () => {
         json: async () => ({
           choices: [{ message: { content: JSON.stringify({
             subject: "Alerti daily intelligence",
-            text: "**Gymshark**\\n\\\\- [Storm Shorts](https://gymshark.com/products/shorts) - $46.00\\\\n\\nAll listed items are new arrivals.",
+            text: "**Gymshark**\\\n\\- [Storm Shorts](https://gymshark.com/products/shorts) - $46.00\\\n\nAll listed items are new arrivals.",
           }) } }],
         }),
       };
     });
     assert.deepEqual(generated, {
       subject: "Alerti daily intelligence",
-      text: "Gymshark\\n• Storm Shorts (https://gymshark.com/products/shorts) - $46.00\\n\\nAll listed items are new arrivals.",
+      text: "Gymshark\n• Storm Shorts (https://gymshark.com/products/shorts) - $46.00\n\nAll listed items are new arrivals.",
     });
     assert.equal(requestHeaders.Authorization, "Bearer test-groq-key");
     assert.equal(requestBody.model, "test-model");
