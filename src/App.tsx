@@ -8,6 +8,8 @@ import StoresPage from "./alerti/StoresPage";
 import ProductIntelligencePage from "./alerti/ProductIntelligencePage";
 import ReportHistoryPage from "./alerti/ReportHistoryPage";
 import RecipientsPage from "./alerti/RecipientsPage";
+import AlertsPage from "./alerti/AlertsPage";
+import MonitoringSchedulePage from "./alerti/MonitoringSchedulePage";
 import AlertiIsland from "./alerti/AlertiIsland";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
@@ -16,6 +18,7 @@ import "./alerti/stores.css";
 import "./alerti/products.css";
 import "./alerti/reports.css";
 import "./alerti/recipients.css";
+import "./alerti/dashboard.css";
 import Home, { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
@@ -53,7 +56,9 @@ export default function App() {
           <Route path="products" element={<ProductIntelligencePage />} />
           <Route path="reports" element={<ReportHistoryPage />} />
           <Route path="recipients" element={<RecipientsPage />} />
-          {["alerts", "schedule", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
+          <Route path="alerts" element={<AlertsPage />} />
+          <Route path="schedule" element={<MonitoringSchedulePage />} />
+          <Route path="settings" element={<WorkspacePlaceholder />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
