@@ -9,8 +9,8 @@ import net from "node:net";
  */
 export function cleanPublicStorefrontUrl(value) {
   if (typeof value !== "string" || value.length > 2048) return null;
-  const input = value.trim().replace(/^[<"'\u0060]+|[>"'\u0060]+$/g, "");
-  if (!input || /[\\u0000-\\u0020\\u007f]/.test(input)) return null;
+  const input = value.trim();
+  if (!input || /\s/.test(input)) return null;
 
   let parsed;
   try {
