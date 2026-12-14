@@ -211,3 +211,28 @@ test("does not send a report run that is already marked sent", async () => {
     else process.env.ALERTI_FROM_EMAIL = previousFrom;
   }
 });
+
+
+test("accepts the scheduler-independent secret environment variable", async () => {
+  const previous = process.env.ALERTI_SCHEDULER_SECRET;
+  process.env.ALERTI_SCHEDULER_SECRET = secret;
+  const pool = installPool(async (sql) => {
+    if (sql === "BEGIN" || sql === "COMMIT") return { rows: [], rowCount: 0 };
+    if (sql.includes("FROM public.alerti_anonymous_workspaces")) return { rows: [], rowCount: 0 };
+    throw new Error("Unexpected query");
+  });
+  const handler = createReportsHandler({
+    getPoolFn: () => globalThis.__alertiReportsPool,
+    getDatabaseUrl: () => "postgresql://test",
+  });
+  try {
+    const res = response();
+    await handler(request("POST", {}, `Bearer ${secret}`), res);
+    assert.equal(res.statusCode, 200);
+    assert.deepEqual(res.body, { ok: true, claimed: false });
+  } finally {
+    pool.restore();
+    if (previous === undefined) delete process.env.ALERTI_SCHEDULER_SECRET;
+    else process.env.ALERTI_SCHEDULER_SECRET = previous;
+  }
+});
