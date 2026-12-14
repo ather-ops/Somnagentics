@@ -1,3 +1,4 @@
+import AtlasSection from "../atlas/AtlasSection";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useLocation, useOutletContext, useSearchParams } from "react-router-dom";
 import Reveal from "../components/Reveal";
@@ -232,6 +233,8 @@ export default function Home() {
     </section>
 
     <AlertiSection />
+
+    <AtlasSection />
 
     <MarketifySection />
 

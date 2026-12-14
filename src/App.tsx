@@ -12,6 +12,9 @@ import AlertsPage from "./alerti/AlertsPage";
 import MonitoringSchedulePage from "./alerti/MonitoringSchedulePage";
 import SettingsPage from "./alerti/SettingsPage";
 import AlertiIsland from "./alerti/AlertiIsland";
+import AtlasLanding from "./atlas/AtlasLanding";
+import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
+import "./atlas/atlas.css";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
@@ -43,11 +46,13 @@ function MotionRoot() {
   return null;
 }
 
-export default function App() {
+function AnimatedRoutes() {
+  const location = useLocation();
+  return <div className="route-enter" key={location.pathname}><SiteRoutes /></div>;
+}
+
+function SiteRoutes() {
   return (
-    <BrowserRouter>
-      <MotionRoot />
-      <EdgeTouch />
       <Routes>
         <Route path="/alerti" element={<AlertiLanding />} />
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
@@ -60,6 +65,17 @@ export default function App() {
           <Route path="alerts" element={<AlertsPage />} />
           <Route path="schedule" element={<MonitoringSchedulePage />} />
           <Route path="settings" element={<SettingsPage />} />
+        </Route>
+        <Route path="/atlas" element={<AtlasLanding />} />
+        <Route path="/atlas/app" element={<AtlasWorkspace />}>
+          <Route index element={<AtlasOverviewPage />} />
+          <Route path="matches" element={<AtlasMatchesPage />} />
+          <Route path="alerts" element={<AtlasAlertsPage />} />
+          <Route path="applications" element={<AtlasApplicationsPage />} />
+          <Route path="schedule" element={<AtlasSchedulePage />} />
+          <Route path="profile" element={<AtlasProfilePage />} />
+          <Route path="agent" element={<AtlasAgentPage />} />
+          <Route path="settings" element={<AtlasSettingsPage />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
@@ -83,7 +99,9 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-      <AlertiIsland />
-    </BrowserRouter>
   );
+}
+
+export default function App() {
+  return <BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /><AlertiIsland /></BrowserRouter>;
 }

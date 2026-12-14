@@ -10,6 +10,7 @@ const PRIMARY = [
   { label: "Services", to: "/services" },
   { label: "Alerti", to: "/alerti" },
   { label: "Marketify", to: "/marketify" },
+  { label: "Atlas", to: "/atlas" },
   { label: "Process", to: "/#how-it-works" },
   { label: "Trust", to: "/#trust" },
   { label: "Demo", to: "/platform" },
@@ -19,7 +20,7 @@ const PRIMARY = [
 ];
 
 const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
-  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Marketify", to: "/marketify" }] },
+  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Atlas", to: "/atlas" }, { label: "Marketify", to: "/marketify" }] },
   {
     title: "Services",
     links: [
@@ -209,6 +210,8 @@ export default function Layout() {
 
         <Marketify />
         <AlertiAnnouncement />
+        <AtlasAnnouncement />
+        <AlertiIntro />
 
         <main id="main" tabIndex={-1}>
           <Outlet context={{ openAlyxa }} />
@@ -351,6 +354,46 @@ function AlertiAnnouncement() {
     <Link to="/alerti" className="alerti-announcement__link">Discover Alerti <Icon name="arrow" size={15} /></Link>
     <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Alerti announcement"><Icon name="close" size={18} /></button>
   </aside>;
+}
+
+
+function AtlasAnnouncement() {
+  const [visible, setVisible] = useState(() => { try { return sessionStorage.getItem("atlas-announcement-dismissed") !== "1"; } catch { return true; } });
+  if (!visible) return null;
+  const dismiss = () => { setVisible(false); try { sessionStorage.setItem("atlas-announcement-dismissed", "1"); } catch { /* optional storage */ } };
+  return <aside className="alerti-announcement atlas-announcement" aria-label="Atlas announcement">
+    <div className="atlas-announcement__mark" aria-hidden="true"><img src="/images/atlas/atlas-mark.png" alt="" /></div>
+    <div className="alerti-announcement__copy"><span>PRODUCT PREVIEW · IN DEVELOPMENT</span><strong>Meet Atlas</strong><p>Explore a preview of job discovery and career intelligence.</p></div>
+    <Link to="/atlas" className="alerti-announcement__link">Discover Atlas <Icon name="arrow" size={15} /></Link>
+    <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Atlas announcement"><Icon name="close" size={18} /></button>
+  </aside>;
+}
+
+function AlertiIntro() {
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    try { if (sessionStorage.getItem("alerti-intro-seen") === "1") return; } catch { /* optional storage */ }
+    const timer = window.setTimeout(() => { if (!document.querySelector("dialog[open]")) setOpen(true); }, 900);
+    return () => window.clearTimeout(timer);
+  }, []);
+  useEffect(() => {
+    if (!open) return;
+    const el = dialog.current;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    el?.showModal();
+    return () => { if (el?.open) el.close(); previous?.focus(); };
+  }, [open]);
+  const dismiss = () => { setOpen(false); try { sessionStorage.setItem("alerti-intro-seen", "1"); } catch { /* optional storage */ } };
+  if (!open) return null;
+  return <dialog ref={dialog} className="alerti-intro" aria-labelledby="alerti-intro-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
+    <button type="button" className="alerti-intro__close" onClick={dismiss} aria-label="Close announcement"><Icon name="close" size={20} /></button>
+    <div className="alerti-intro__art" aria-hidden="true"><i /><i /><i /></div>
+    <div className="alerti-intro__brand">alerti <span>BY ATHERVA</span></div>
+    <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">A FIRST LOOK</span><h2 id="alerti-intro-title">Introducing<br />Alerti <span>Beta.</span></h2>
+    <p>Explore the Alerti preview. Shopify catalog monitoring is still in development.</p>
+    <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>
+  </dialog>;
 }
 
 function BackToTop() {
