@@ -1,6 +1,7 @@
 import dns from "node:dns/promises";
 import https from "node:https";
 import net from "node:net";
+import { cleanPublicStorefrontUrl } from "./alerti-url-guard.js";
 
 function isPublicIpv4(address) {
   const parts = address.split(".").map(Number);
@@ -144,9 +145,9 @@ function httpDiagnostic(response) {
 }
 
 export async function verifyShopifyStorefront(storeUrl, options = {}) {
-  let current;
-  try { current = new URL(storeUrl); }
-  catch { return { verified: false, platform: "unknown", error: "invalid_url" }; }
+  const cleaned = cleanPublicStorefrontUrl(storeUrl);
+  if (!cleaned) return { verified: false, platform: "unknown", error: "invalid_url" };
+  const current = new URL(cleaned.storeUrl);
   if (current.protocol !== "https:" || current.username || current.password ||
       current.port || current.hostname.length > 253) {
     return { verified: false, platform: "unknown", error: "invalid_url" };

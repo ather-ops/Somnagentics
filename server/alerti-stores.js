@@ -3,6 +3,7 @@ import pg from "pg";
 import { getAlertiWorkspaceId, isAlertiSameOrigin } from "./alerti-auth.js";
 import { verifyShopifyStorefront } from "./alerti-store-verification.js";
 import { discoverAndSaveProducts } from "./alerti-catalogue.js";
+import { cleanPublicStorefrontUrl } from "./alerti-url-guard.js";
 
 function getPool() {
   globalThis.__alertiStoresPool ||= new pg.Pool({
@@ -73,17 +74,7 @@ async function sendSetupEmail({ to, stores, verifiedCount }) {
 }
 
 function normalizeStoreUrl(value) {
-  if (typeof value !== "string" || value.length > 2048) return null;
-  let parsed;
-  try { parsed = new URL(value.includes("://") ? value : `https://${value}`); }
-  catch { return null; }
-  if (parsed.protocol !== "https:" || parsed.username || parsed.password || parsed.port) return null;
-  const hostname = parsed.hostname.toLowerCase().replace(/^www\./, "");
-  if (!hostname || hostname === "localhost" || hostname.endsWith(".localhost") ||
-      hostname.endsWith(".local") || hostname.split(".").length < 2 ||
-      /^\d{1,3}(\.\d{1,3}){3}$/.test(hostname) || hostname.includes(":")) return null;
-  if (!hostname.split(".").every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label))) return null;
-  return { storeUrl: `https://${hostname}`, domain: hostname };
+  return cleanPublicStorefrontUrl(value);
 }
 
 async function verifyAndSaveStore(client, workspaceId, store) {

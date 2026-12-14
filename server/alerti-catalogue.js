@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { requestPublicUrl } from "./alerti-store-verification.js";
+import { cleanPublicStorefrontUrl } from "./alerti-url-guard.js";
 
 // The public storefront endpoint may ignore `fields` and include full variant/image
 // payloads. Start small and fall back to one product so a large catalogue cannot
@@ -212,7 +213,9 @@ async function mapWithConcurrency(items, concurrency, mapper) {
 }
 
 export async function fetchShopifyCatalogue(storeUrl, options = {}) {
-  const origin = new URL(storeUrl).origin;
+  const cleaned = cleanPublicStorefrontUrl(storeUrl);
+  if (!cleaned) return { ok: false, error: "catalogue_unsafe_destination" };
+  const origin = cleaned.storeUrl;
   const listing = await fetchProductList(origin, options);
   if (listing.ok) {
     const listed = listing.products.slice(0, MAX_PRODUCTS_PER_SCAN);
