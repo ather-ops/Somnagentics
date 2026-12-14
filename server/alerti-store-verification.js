@@ -233,7 +233,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
   }
 
   try {
-    const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options);
+    const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
     if (homepage.statusCode === 200 &&
         String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
         hasShopifyHtmlSignals(homepage.body)) {
