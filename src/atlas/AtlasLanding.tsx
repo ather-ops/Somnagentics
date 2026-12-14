@@ -136,26 +136,33 @@ const DREAM_COMPANIES = [
   { name: "Accenture", logo: "accenture", url: "https://www.accenture.com/careers" },
   { name: "Deloitte", logo: "deloitte", url: "https://www.deloitte.com/global/en/careers.html" },
   { name: "Apple", logo: "apple", url: "https://jobs.apple.com/" },
+  { name: "Intel", logo: "intel", url: "https://jobs.intel.com/" },
+  { name: "Samsung", logo: "samsung", url: "https://www.samsung.com/us/careers/" },
+  { name: "Cisco", logo: "cisco", url: "https://jobs.cisco.com/" },
+  { name: "NVIDIA", logo: "nvidia", url: "https://www.nvidia.com/en-us/about-nvidia/careers/" },
+  { name: "Netflix", logo: "netflix", url: "https://jobs.netflix.com/" },
+  { name: "Spotify", logo: "spotify", url: "https://www.lifeatspotify.com/jobs" },
 ];
 
 function DreamCompanies() {
   return <section className="atlas-dream" aria-labelledby="atlas-dream-title">
     <div className="atlas-dream__copy">
       <span className="at-chip at-chip--yellow">#DreamCompanies</span>
-      <h2 id="atlas-dream-title">Be notified when your dream company is hiring.</h2>
-      <p>Atlas is being designed to help you follow opportunities from the companies you care about, without checking every careers page yourself.</p>
-      <p className="atlas-dream__note">Planned feature · Notifications and company tracking are not active in this preview.</p>
+      <h2 id="atlas-dream-title">Your dream company.<br />Your next opportunity.</h2>
+      <p>Atlas is being designed to help you discover openings from companies you care about and keep you informed when a fitting opportunity appears.</p>
+      <span className="atlas-dream__status"><i /> COMPANY NOTIFICATIONS · PLANNED</span>
     </div>
-    <div className="atlas-dream__ticker" aria-label="Examples of company career sites">
+    <div className="atlas-dream__ticker" aria-label="Explore example company career sites">
       <div className="atlas-dream__track">
-        {[0, 1].map(copy => <div className="atlas-dream__group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-          {DREAM_COMPANIES.map(company => <a key={company.name} href={company.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={`${company.name} careers (opens in a new tab)`}>
-            <img src={`/images/atlas/companies/${company.logo}.svg`} alt="" loading="lazy" />{company.logo !== "deloitte" && <span>{company.name}</span>}
+        {[0, 1].map(copy => <div className="atlas-dream__line" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+          {DREAM_COMPANIES.map(company => <a className="atlas-dream__company" key={company.name} href={company.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={`${company.name} careers (opens in a new tab)`}>
+            <img className={company.logo === "deloitte" ? "atlas-dream__wordmark" : "atlas-dream__icon"} src={`/images/atlas/companies/${company.logo}.svg`} alt="" loading="lazy" />
+            {company.logo !== "deloitte" && <span>{company.name}</span>}
           </a>)}
         </div>)}
       </div>
     </div>
-    <p className="atlas-dream__disclaimer">Links go to official careers pages. These companies are examples only; their inclusion does not imply a partnership, supported integration, or active notifications.</p>
+    <p className="atlas-dream__disclaimer">Career links are examples, not partnerships. Atlas notifications aren’t active yet.</p>
   </section>;
 }
 

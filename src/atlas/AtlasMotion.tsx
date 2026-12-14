@@ -3,8 +3,6 @@ import { useEffect } from "react";
 // Motion is progressive enhancement: cards remain visible if JS or the observer is unavailable.
 const CARD = ".atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card:not(.atw-form), .atw-job, .atw-kcard";
 
-const GRADIENT_CARD = `${CARD}, .at-mini, .at-panelcard, .at-chatmock, .atw-form`;
-
 export default function AtlasMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".atlas-page, .atlas-app");
@@ -12,30 +10,6 @@ export default function AtlasMotion() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const cards = Array.from(root.querySelectorAll<HTMLElement>(CARD));
     let active: HTMLElement | null = null;
-    let glowing: HTMLElement | null = null;
-    let glowTimer = 0;
-    const clearGlow = () => {
-      window.clearTimeout(glowTimer);
-      glowing?.classList.remove("atlas-gradient-active");
-      glowing = null;
-    };
-    const showGlow = (event: PointerEvent) => {
-      const target = event.target instanceof Element ? (event.target.closest<HTMLElement>(".atlas-feature-card") ?? event.target.closest<HTMLElement>(GRADIENT_CARD)) : null;
-      if (!target || !root.contains(target)) { clearGlow(); return; }
-      window.clearTimeout(glowTimer);
-      if (glowing !== target) { glowing?.classList.remove("atlas-gradient-active"); glowing = target; }
-      const box = target.getBoundingClientRect();
-      if (!box.width || !box.height) return;
-      target.style.setProperty("--atlas-glow-x", `${Math.max(0, Math.min(100, (event.clientX - box.left) / box.width * 100))}%`);
-      target.style.setProperty("--atlas-glow-y", `${Math.max(0, Math.min(100, (event.clientY - box.top) / box.height * 100))}%`);
-      target.classList.add("atlas-gradient-active");
-    };
-    const glowMove = (event: PointerEvent) => {
-      if (event.pointerType === "mouse" || event.buttons) showGlow(event);
-    };
-    const endGlow = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") glowTimer = window.setTimeout(clearGlow, 700);
-    };
     const reset = () => {
       if (!active) return;
       active.classList.remove("atlas-gravity-active");
@@ -57,11 +31,6 @@ export default function AtlasMotion() {
       target.classList.add("atlas-gravity-active");
     };
     root.addEventListener("pointermove", move);
-    root.addEventListener("pointermove", glowMove);
-    root.addEventListener("pointerdown", showGlow);
-    root.addEventListener("pointerleave", clearGlow);
-    window.addEventListener("pointerup", endGlow);
-    window.addEventListener("pointercancel", clearGlow);
     root.addEventListener("pointerleave", reset);
     preference.addEventListener("change", reset);
 
@@ -81,14 +50,8 @@ export default function AtlasMotion() {
     cards.forEach(card => observer?.observe(card));
     return () => {
       reset();
-      clearGlow();
       observer?.disconnect();
       root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointermove", glowMove);
-      root.removeEventListener("pointerdown", showGlow);
-      root.removeEventListener("pointerleave", clearGlow);
-      window.removeEventListener("pointerup", endGlow);
-      window.removeEventListener("pointercancel", clearGlow);
       root.removeEventListener("pointerleave", reset);
       preference.removeEventListener("change", reset);
     };
