@@ -45,7 +45,7 @@ export default function SettingsPage() {
       <Toggle label="Stock changes" description="Show products that moved in or out of stock." checked={preferences.showStockChanges} onChange={v => update("showStockChanges", v)} />
       <Toggle label="First detected products" description="Show products first observed by Alerti." checked={preferences.showFirstDetected} onChange={v => update("showFirstDetected", v)} />
     </section>
-    <section className="alerti-dashboard-panel"><div className="alerti-dashboard-panel__heading"><div><span className="alerti-overline">DISPLAY</span><h2>Dashboard experience</h2><p>These preferences apply in this browser on this device.</p></div><Icon name="sliders" size={20} /></div>
+    <section className="alerti-dashboard-panel"><div className="alerti-dashboard-panel__heading"><div><span className="alerti-overline">DISPLAY</span><h2>Dashboard experience</h2><p>These preferences apply in this browser on this device.</p></div><Icon name="settings" size={20} /></div>
       <Toggle label="Compact dashboard" description="Reduce spacing in dashboard panels and activity lists." checked={preferences.compactDashboard} onChange={v => update("compactDashboard", v)} />
       <Toggle label="Reduce motion" description="Limit non-essential transitions and animated effects." checked={preferences.reducedMotion} onChange={v => update("reducedMotion", v)} />
     </section>
