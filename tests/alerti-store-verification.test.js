@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyVerificationFailure, createPinnedLookup, hasShopifyHtmlSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
+import { classifyVerificationFailure, createPinnedLookup, hasShopifyHtmlSignals, hasShopifyResponseSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
 
 test("classifies network errors into safe diagnostic categories", () => {
   const cases = [
@@ -86,7 +86,7 @@ test("does not classify non-Shopify JSON or generic HTML as Shopify", async () =
   });
   assert.equal(result.verified, false);
   assert.equal(result.platform, "unknown");
-  assert.equal(result.error, "not_shopify_catalogue");
+  assert.equal(result.error, "catalogue_http_200_homepage_http_200_non_shopify_html");
 });
 
 test("recognises multiple independent Shopify storefront HTML signals", () => {
@@ -176,5 +176,44 @@ test("uses a bounded range read to detect Shopify when the homepage exceeds the 
   assert.equal(result.verified, false);
   assert.equal(result.platform, "shopify");
   assert.equal(result.error, "catalogue_blocked_catalogue_response_too_large");
+  assert.equal(result.detection_method, "storefront_html");
+});
+
+
+test("recognises explicit Shopify response headers on regional storefronts", () => {
+  assert.equal(hasShopifyResponseSignals({ "x-shopify-stage": "production" }), true);
+  assert.equal(hasShopifyResponseSignals({ "X-Sorting-Hat-Shopid": "12345" }), true);
+  assert.equal(hasShopifyResponseSignals({ "content-type": "text/html" }), false);
+});
+
+test("reports the catalogue and homepage response separately when Shopify is not detected", async () => {
+  let requestCount = 0;
+  const result = await verifyShopifyStorefront("https://shop.example", {
+    lookup: async () => [{ address: "8.8.8.8", family: 4 }],
+    requestPinned: async () => {
+      requestCount += 1;
+      return requestCount === 1
+        ? { statusCode: 404, headers: { "content-type": "text/html" }, body: "Not found" }
+        : { statusCode: 200, headers: { "content-type": "text/html" }, body: "<html><title>Regional storefront</title></html>" };
+    },
+  });
+  assert.equal(result.verified, false);
+  assert.equal(result.platform, "unknown");
+  assert.equal(result.error, "catalogue_http_404_homepage_http_200_non_shopify_html");
+});
+
+test("recognises Shopify from response headers even without HTML markers", async () => {
+  let requestCount = 0;
+  const result = await verifyShopifyStorefront("https://shop.example", {
+    lookup: async () => [{ address: "8.8.8.8", family: 4 }],
+    requestPinned: async () => {
+      requestCount += 1;
+      return requestCount === 1
+        ? { statusCode: 404, headers: { "content-type": "text/html" }, body: "Not found" }
+        : { statusCode: 200, headers: { "content-type": "text/html", "x-shopify-stage": "production" }, body: "<html><title>Store</title></html>" };
+    },
+  });
+  assert.equal(result.platform, "shopify");
+  assert.equal(result.error, "catalogue_blocked_catalogue_http_404");
   assert.equal(result.detection_method, "storefront_html");
 });
