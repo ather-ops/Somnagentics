@@ -158,3 +158,24 @@ test("caps each scheduler invocation at one competitor for serverless safety", a
     pool.restore();
   }
 });
+
+
+test("accepts the scheduler-independent secret environment variable", async () => {
+  const previous = process.env.ALERTI_SCHEDULER_SECRET;
+  process.env.ALERTI_SCHEDULER_SECRET = secret;
+  const pool = installPool({ claimed: [] });
+  const handler = createMonitorHandler({
+    getPoolFn: () => globalThis.__alertiMonitorPool,
+    getDatabaseUrl: () => "postgresql://test",
+  });
+  try {
+    const res = response();
+    await handler(request("POST", {}, `Bearer ${secret}`), res);
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.claimed, 0);
+  } finally {
+    pool.restore();
+    if (previous === undefined) delete process.env.ALERTI_SCHEDULER_SECRET;
+    else process.env.ALERTI_SCHEDULER_SECRET = previous;
+  }
+});
