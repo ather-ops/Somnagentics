@@ -10,7 +10,7 @@ import { BLUEPRINTS } from "../lib/insights";
 import { PROJECT_DEMOS } from "../lib/projectDemos";
 import { downloadText } from "../utils/download";
 import { FreeTrial, TrustBand } from "../components/TrialTrust";
-import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake } from "simple-icons";
+import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake, siNotion, siShopify, siPostgresql, siPython, siGithub, siAirtable, siZoom, siHubspot } from "simple-icons";
 import MotionText from "../components/MotionText";
 
 const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName }[] = [
@@ -315,16 +315,19 @@ const BRAND_TOOLS = [
   { name: "Calendly", logo: siCalendly }, { name: "Gmail", logo: siGmail },
   { name: "Meta Ads", logo: siMeta }, { name: "QuickBooks", logo: siQuickbooks },
   { name: "n8n", logo: siN8n }, { name: "Zapier", logo: siZapier }, { name: "Make", logo: siMake },
+  { name: "Notion", logo: siNotion }, { name: "Shopify", logo: siShopify }, { name: "PostgreSQL", logo: siPostgresql },
+  { name: "Python", logo: siPython }, { name: "GitHub", logo: siGithub }, { name: "Airtable", logo: siAirtable },
+  { name: "Zoom", logo: siZoom }, { name: "HubSpot", logo: siHubspot },
 ];
 function ToolsSection() {
-  const [moving, setMoving] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [moving, setMoving] = useState(true);
   return <section className="tool-wall" aria-labelledby="tool-wall-title"><div className="g-container">
     <div className="tool-wall__head"><div><span>THE TOOLS BEHIND THE WORK</span><h2 id="tool-wall-title">Tools we work with,<br />built around your workflow.</h2></div><p>We design around your workflow, choosing the right tools and integrations for the work. Availability and access depend on your project and each platform.</p></div>
     <div className="tool-marquee" data-moving={moving ? "true" : "false"} aria-label="Tools we work with">
       <div className="tool-marquee__track">{[0, 1].map(copy => <div className="tool-marquee__line" key={copy} aria-hidden={copy === 1 ? true : undefined}>{BRAND_TOOLS.map(({name, logo}) => <div className="tool-marquee__item" key={name}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ color: `#${logo.hex}` }}><path d={logo.path} /></svg><span>{name}</span></div>)}</div>)}</div>
     </div>
     <button type="button" className="tool-marquee__control" onClick={() => setMoving(value => !value)} aria-label={moving ? "Pause tools motion" : "Play tools motion"}>{moving ? "Pause motion" : "Play motion"}</button>
-    <div className="tool-wall__footer"><p>Examples of technologies we work with—not claims of partnership or endorsement. Logos are trademarks of their respective owners.</p><span>Agentic AI · FAISS · Code agents · Multi-agent systems</span></div>
+    <div className="tool-wall__footer"><p>Examples of technologies we can work with; availability depends on project requirements and access. No partnership or endorsement is implied.</p><span>Agentic AI · FAISS · Code agents · Multi-agent systems</span></div>
   </div></section>;
 }
 const ALERTI_FEATURES: {title: string; text: string; icon: IconName}[] = [
