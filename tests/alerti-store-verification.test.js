@@ -217,3 +217,20 @@ test("recognises Shopify from response headers even without HTML markers", async
   assert.equal(result.error, "catalogue_blocked_catalogue_http_404");
   assert.equal(result.detection_method, "storefront_html");
 });
+
+
+test("does not claim Shopify when the catalogue is forbidden and partial homepage has no Shopify signals", async () => {
+  let requestCount = 0;
+  const result = await verifyShopifyStorefront("https://regional.example", {
+    lookup: async () => [{ address: "8.8.8.8", family: 4 }],
+    requestPinned: async () => {
+      requestCount += 1;
+      return requestCount === 1
+        ? { statusCode: 403, headers: { "content-type": "application/json" }, body: '{"error":"Forbidden"}' }
+        : { statusCode: 206, headers: { "content-type": "text/html; charset=utf-8", "content-range": "bytes 0-524287/2000000" }, body: "<html><title>Regional store</title><body>Partial page</body></html>", truncated: true };
+    },
+  });
+  assert.equal(result.verified, false);
+  assert.equal(result.platform, "unknown");
+  assert.equal(result.error, "catalogue_http_403_homepage_http_206_non_shopify_html");
+});
