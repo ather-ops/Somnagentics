@@ -194,6 +194,17 @@ export default function ProductIntelligencePage() {
         {inaccessible.length > 0 && <div className="alerti-products-blocked"><strong>Catalogue access unavailable</strong><span>{inaccessible.map(store => store.store_domain).join(", ")} cannot currently provide a public product catalogue. Alerti will not invent product or price data.</span></div>}
         <a href="/alerti/app/stores">Go to competitor stores <Icon name="arrow" size={14} /></a>
       </div> : filteredProducts.length === 0 ? <div className="alerti-products-empty">
+        <label className="alerti-product-store-filter" htmlFor="alerti-product-store-empty">Store</label>
+        <select id="alerti-product-store-empty" className="alerti-product-store-select" value={selectedStoreId} onChange={event => {
+          const nextStoreId = event.target.value;
+          setSelectedStoreId(nextStoreId);
+          const nextProduct = products.find(product => !nextStoreId || product.competitor_id === nextStoreId);
+          setSelectedId(nextProduct?.id || "");
+          setHistory([]);
+        }}>
+          <option value="">All stores</option>
+          {competitors.map(store => <option key={store.id} value={store.id}>{store.store_domain} · {store.product_count}</option>)}
+        </select>
         <Icon name="box" size={28} />
         <h2>No products for this store yet</h2>
         <p>Products appear here after Alerti records a successful catalogue scan for this competitor.</p>
