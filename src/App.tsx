@@ -6,6 +6,9 @@ import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
 import CrewChat from "./alerti/CrewChat";
 import AlertiIsland from "./alerti/AlertiIsland";
+import AtlasLanding from "./atlas/AtlasLanding";
+import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
+import "./atlas/atlas.css";
 import { useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
@@ -50,6 +53,17 @@ export default function App() {
           <Route index element={<WorkspacePlaceholder />} />
           <Route path="crew" element={<CrewChat />} />
           {["stores", "products", "alerts", "schedule", "recipients", "settings"].map(path => <Route key={path} path={path} element={<WorkspacePlaceholder />} />)}
+        </Route>
+        <Route path="/atlas" element={<AtlasLanding />} />
+        <Route path="/atlas/app" element={<AtlasWorkspace />}>
+          <Route index element={<AtlasOverviewPage />} />
+          <Route path="matches" element={<AtlasMatchesPage />} />
+          <Route path="alerts" element={<AtlasAlertsPage />} />
+          <Route path="applications" element={<AtlasApplicationsPage />} />
+          <Route path="schedule" element={<AtlasSchedulePage />} />
+          <Route path="profile" element={<AtlasProfilePage />} />
+          <Route path="agent" element={<AtlasAgentPage />} />
+          <Route path="settings" element={<AtlasSettingsPage />} />
         </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />

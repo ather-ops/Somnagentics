@@ -10,6 +10,7 @@ const PRIMARY = [
   { label: "Services", to: "/services" },
   { label: "Alerti", to: "/alerti" },
   { label: "Marketify", to: "/marketify" },
+  { label: "Atlas", to: "/atlas" },
   { label: "Process", to: "/#how-it-works" },
   { label: "Trust", to: "/#trust" },
   { label: "Demo", to: "/platform" },
@@ -19,7 +20,7 @@ const PRIMARY = [
 ];
 
 const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
-  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Marketify", to: "/marketify" }] },
+  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Atlas", to: "/atlas" }, { label: "Marketify", to: "/marketify" }] },
   {
     title: "Services",
     links: [
