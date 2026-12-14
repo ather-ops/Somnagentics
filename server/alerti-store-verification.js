@@ -127,6 +127,18 @@ export async function requestPublicUrl(startUrl, accept, options = {}, requestOp
   throw new Error("redirect_limit");
 }
 
+export function hasShopifyResponseSignals(headers = {}) {
+  const normalized = Object.fromEntries(
+    Object.entries(headers).map(([key, value]) => [key.toLowerCase(), String(value || "").toLowerCase()]),
+  );
+  return [
+    "x-shopify-stage",
+    "x-shopify-shop-id",
+    "x-shopid",
+    "x-sorting-hat-shopid",
+  ].some(name => Boolean(normalized[name]));
+}
+
 export function hasShopifyHtmlSignals(html) {
   if (typeof html !== "string" || html.length > 1024 * 1024) return false;
   const source = html.toLowerCase();
@@ -196,7 +208,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
       const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
       if ([200, 206].includes(homepage.statusCode) &&
           String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
-          hasShopifyHtmlSignals(homepage.body)) {
+          (hasShopifyHtmlSignals(homepage.body) || hasShopifyResponseSignals(homepage.headers))) {
         return {
           verified: false,
           platform: "shopify",
@@ -236,7 +248,7 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
     const homepage = await requestPublicUrl(current, "text/html,application/xhtml+xml", options, { maxBytes: 512 * 1024, range: true });
     if ([200, 206].includes(homepage.statusCode) &&
         String(homepage.headers["content-type"] || "").toLowerCase().includes("html") &&
-        hasShopifyHtmlSignals(homepage.body)) {
+        (hasShopifyHtmlSignals(homepage.body) || hasShopifyResponseSignals(homepage.headers))) {
       return {
         verified: false,
         platform: "shopify",
@@ -246,8 +258,19 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
         detection_method: "storefront_html",
       };
     }
-    if ([200, 206].includes(homepage.statusCode) && !hasShopifyHtmlSignals(homepage.body)) {
-      return { verified: false, platform: "unknown", error: "not_shopify_catalogue" };
+    if ([200, 206].includes(homepage.statusCode) &&
+        !hasShopifyHtmlSignals(homepage.body) &&
+        !hasShopifyResponseSignals(homepage.headers)) {
+      const catalogueDiagnostic = catalogueResponse.statusCode === 200
+        ? "catalogue_invalid_response"
+        : withPhase("catalogue", httpDiagnostic(catalogueResponse));
+      const homepageType = String(homepage.headers["content-type"] || "").toLowerCase().includes("html")
+        ? "html" : "non_html";
+      return {
+        verified: false,
+        platform: "unknown",
+        error: `${catalogueDiagnostic}_homepage_http_${homepage.statusCode}_non_shopify_${homepageType}`,
+      };
     }
     return {
       verified: false,
