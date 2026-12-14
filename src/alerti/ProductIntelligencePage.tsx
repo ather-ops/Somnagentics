@@ -109,6 +109,7 @@ export default function ProductIntelligencePage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [competitors, setCompetitors] = useState<Competitor[]>([]);
   const [selectedId, setSelectedId] = useState("");
+  const [selectedStoreId, setSelectedStoreId] = useState("");
   const [range, setRange] = useState<Range>("24h");
   const [history, setHistory] = useState<Observation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -156,7 +157,10 @@ export default function ProductIntelligencePage() {
     return () => { active = false; };
   }, [selectedId, range]);
 
-  const selected = products.find(product => product.id === selectedId) || null;
+  const filteredProducts = selectedStoreId
+    ? products.filter(product => product.competitor_id === selectedStoreId)
+    : products;
+  const selected = filteredProducts.find(product => product.id === selectedId) || filteredProducts[0] || null;
   const latest = history.length ? history[history.length - 1] : null;
   const pricedObservations = history.filter(item => item.price !== null && Number.isFinite(Number(item.price)));
   const firstPriced = pricedObservations[0];
@@ -189,10 +193,25 @@ export default function ProductIntelligencePage() {
         <p>Discover products from a verified competitor in Stores. Alerti will show price history here after it records observations.</p>
         {inaccessible.length > 0 && <div className="alerti-products-blocked"><strong>Catalogue access unavailable</strong><span>{inaccessible.map(store => store.store_domain).join(", ")} cannot currently provide a public product catalogue. Alerti will not invent product or price data.</span></div>}
         <a href="/alerti/app/stores">Go to competitor stores <Icon name="arrow" size={14} /></a>
+      </div> : filteredProducts.length === 0 ? <div className="alerti-products-empty">
+        <Icon name="box" size={28} />
+        <h2>No products for this store yet</h2>
+        <p>Products appear here after Alerti records a successful catalogue scan for this competitor.</p>
       </div> : <div className="alerti-products-layout">
         <aside className="alerti-product-list">
-          <div className="alerti-product-list__heading"><strong>Discovered products</strong><span>{products.length}</span></div>
-          {products.map(product => <button type="button" key={product.id} className={product.id === selectedId ? "alerti-product-item is-selected" : "alerti-product-item"} onClick={() => setSelectedId(product.id)}>
+          <div className="alerti-product-list__heading"><strong>Products by store</strong><span>{filteredProducts.length}</span></div>
+          <label className="alerti-product-store-filter" htmlFor="alerti-product-store">Store</label>
+          <select id="alerti-product-store" className="alerti-product-store-select" value={selectedStoreId} onChange={event => {
+            const nextStoreId = event.target.value;
+            setSelectedStoreId(nextStoreId);
+            const nextProduct = products.find(product => !nextStoreId || product.competitor_id === nextStoreId);
+            setSelectedId(nextProduct?.id || "");
+            setHistory([]);
+          }}>
+            <option value="">All stores</option>
+            {competitors.map(store => <option key={store.id} value={store.id}>{store.store_domain} · {store.product_count}</option>)}
+          </select>
+          {filteredProducts.map(product => <button type="button" key={product.id} className={product.id === selectedId ? "alerti-product-item is-selected" : "alerti-product-item"} onClick={() => setSelectedId(product.id)}>
             {product.image_url ? <img src={product.image_url} alt="" loading="lazy" /> : <span className="alerti-product-item__placeholder"><Icon name="box" size={18} /></span>}
             <span className="alerti-product-item__copy"><strong>{product.title}</strong><small>{product.store_domain}</small><b>{formatPrice(product.price, product.currency)}</b></span>
           </button>)}
