@@ -129,7 +129,7 @@
 .alerti-report-copy { color: #e1ebfa; }
 
 /* Darken the Alerti public product pages without changing the Atherva site. */
-.alerti-exp { color: #e9f2ff; background: #080f1b; }
+.alerti-exp { color-scheme: dark; color: #e9f2ff; background: #080f1b; }
 .alerti-exp h1, .alerti-exp h2, .alerti-exp h3 { color: #f2f6ff; }
 .alerti-exp h1 em, .alerti-exp h2 em { color: #8fc7ff; }
 .alerti-exp__hero p, .alerti-exp__head p, .alerti-exp__how p, .alerti-exp__preview p { color: #bdcbe0; }
