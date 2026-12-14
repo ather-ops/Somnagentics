@@ -105,15 +105,27 @@ export default function StoresPage() {
   }
 
   function verificationLabel(store: Store) {
-    if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Shopify verified · Catalogue blocked";
+    if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Shopify detected · Catalogue needs attention";
     if (store.platform === "shopify" && store.status === "active") return "Shopify verified";
+    if (store.verification_error?.includes("non_shopify_")) return "Shopify signals not detected";
     if (store.status === "error") return "Verification failed";
     return "Platform unknown";
   }
 
+  function verificationHelpText(store: Store) {
+    const code = store.verification_error || "";
+    if (code.includes("non_shopify_html")) return "The storefront responded, but Alerti could not confirm Shopify from its public catalogue, page markup, or response headers. This can happen with headless or region-specific storefronts.";
+    if (code.includes("non_shopify_non_html")) return "The storefront returned a response that was not an identifiable Shopify page.";
+    if (code === "not_shopify_catalogue") return "Alerti could not identify Shopify signals in the public storefront response.";
+    if (code.startsWith("catalogue_blocked_")) return "Shopify was detected, but the public product catalogue endpoint was unavailable.";
+    if (code) return `Verification diagnostic: ${code.replace(/_/g, " ")}.`;
+    return "";
+  }
+
   function statusLabel(store: Store) {
-    if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue blocked";
+    if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue needs attention";
     if (store.status === "active" && store.platform === "shopify") return "Verified";
+    if (store.verification_error?.includes("non_shopify_")) return "Not identified";
     if (store.status === "error") return "Verification failed";
     return "Not verified";
   }
@@ -148,7 +160,7 @@ export default function StoresPage() {
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{verifiedCount} of {stores.length} stores verified.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :
-      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small></div><span className="alerti-store-status">{statusLabel(store)}</span>{store.status === "active" && store.platform === "shopify" && <button type="button" className="alerti-store-discover" onClick={() => void discoverProducts(store)} disabled={discovering === store.id}>{discovering === store.id ? "Discovering..." : "Discover products"}</button>}<button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id || discovering === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
+      <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small>{verificationHelpText(store) && <small className="alerti-store-diagnostic">{verificationHelpText(store)}</small>}</div><span className="alerti-store-status">{statusLabel(store)}</span>{store.status === "active" && store.platform === "shopify" && <button type="button" className="alerti-store-discover" onClick={() => void discoverProducts(store)} disabled={discovering === store.id}>{discovering === store.id ? "Discovering..." : "Discover products"}</button>}<button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id || discovering === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
     <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Alerti checks publicly accessible storefront signals. Verification does not guarantee product catalogue access.</p>
   </section>;
 }
