@@ -30,7 +30,6 @@ import "./edge-lighting.css";
 import "./handhold-direction.css";
 import "./alerti/topic-pages.css";
 import "./alerti/landing.css";
-import "./alerti/dark-theme.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
