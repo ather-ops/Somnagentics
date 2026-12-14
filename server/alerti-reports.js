@@ -34,9 +34,18 @@ function safeSubject(value) {
 }
 
 function safeReportText(value) {
-  return typeof value === "string" && value.trim().length > 0 && value.length <= 20000
-    ? value.trim()
-    : null;
+  if (typeof value !== "string" || value.length > 20000) return null;
+  const cleaned = value
+    .replace(/\\\\?\\r?\\n/g, "\\n")
+    .replace(/\\\\([\\\\*_\x60#>\\-])/g, "$1")
+    .replace(/\\*\\*(.*?)\\*\\*/gs, "$1")
+    .replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g, "$1 ($2)")
+    .replace(/^\\s*[-*]\\s+/gm, "• ")
+    .replace(/^\\s*#{1,6}\\s+/gm, "")
+    .replace(/[ \\t]+\\n/g, "\\n")
+    .replace(/\\n{3,}/g, "\\n\\n")
+    .trim();
+  return cleaned.length > 0 ? cleaned : null;
 }
 
 async function claimDueReport(client) {
@@ -125,7 +134,7 @@ async function loadReportContext(client, workspaceId) {
        SELECT p.id AS product_id, p.competitor_id, c.store_domain,
               p.title, p.product_url, p.currency,
               NULL::numeric AS previous_price, p.price AS current_price, NULL::boolean AS previous_stock,
-              p.in_stock AS current_stock, 'NEW_ARRIVAL'::text AS event_type,
+              p.in_stock AS current_stock, 'FIRST_DETECTED'::text AS event_type,
               p.first_seen_at AS observed_at
          FROM public.alerti_catalog_products p
          JOIN public.alerti_competitors c
@@ -315,8 +324,10 @@ export async function generateReportWithGroq(reportContext, fetchFn) {
           content: [
             "You are Alerti, a factual competitive-intelligence analyst.",
             "Use only the supplied report_context. Never invent competitor actions, products, prices, stock states, dates, or causes.",
+            "FIRST_DETECTED means Alerti observed the product for the first time during this monitoring period. It does NOT prove the competitor newly launched or added the product during that period. Describe these as newly detected or newly observed by Alerti, never as confirmed new arrivals.",
             "If events is empty, clearly say no tracked changes were detected in the 24-hour window; do not imply that no changes occurred outside monitored public data.",
             "Explain only changes explicitly represented by event_type, previous/current values, and observed_at.",
+            "Write plain text suitable for an email. Do not use Markdown, asterisks for bold, backslash escapes, Markdown links, or Markdown headings. Use clear section headings and simple bullet characters. Include a short note that first detection is not proof of a newly launched product.",
             "Keep the report concise, useful, neutral, and suitable for a business customer.",
             'Return valid JSON only with exactly two string fields: "subject" and "text".',
           ].join(" "),
