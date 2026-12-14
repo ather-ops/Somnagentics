@@ -317,9 +317,13 @@ const BRAND_TOOLS = [
   { name: "n8n", logo: siN8n }, { name: "Zapier", logo: siZapier }, { name: "Make", logo: siMake },
 ];
 function ToolsSection() {
+  const [moving, setMoving] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return <section className="tool-wall" aria-labelledby="tool-wall-title"><div className="g-container">
     <div className="tool-wall__head"><div><span>THE TOOLS BEHIND THE WORK</span><h2 id="tool-wall-title">Tools we work with,<br />built around your workflow.</h2></div><p>We design around your workflow, choosing the right tools and integrations for the work. Availability and access depend on your project and each platform.</p></div>
-    <div className="tool-wall__grid">{BRAND_TOOLS.map(({name, logo}) => <div className="tool-wall__brand" key={name}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ color: `#${logo.hex}` }}><path d={logo.path} /></svg><span>{name}</span></div>)}</div>
+    <div className="tool-marquee" data-moving={moving ? "true" : "false"} aria-label="Tools we work with">
+      <div className="tool-marquee__track">{[0, 1].map(copy => <div className="tool-marquee__line" key={copy} aria-hidden={copy === 1 ? true : undefined}>{BRAND_TOOLS.map(({name, logo}) => <div className="tool-marquee__item" key={name}><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" style={{ color: `#${logo.hex}` }}><path d={logo.path} /></svg><span>{name}</span></div>)}</div>)}</div>
+    </div>
+    <button type="button" className="tool-marquee__control" onClick={() => setMoving(value => !value)} aria-label={moving ? "Pause tools motion" : "Play tools motion"}>{moving ? "Pause motion" : "Play motion"}</button>
     <div className="tool-wall__footer"><p>Examples of technologies we work with—not claims of partnership or endorsement. Logos are trademarks of their respective owners.</p><span>Agentic AI · FAISS · Code agents · Multi-agent systems</span></div>
   </div></section>;
 }

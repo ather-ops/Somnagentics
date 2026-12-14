@@ -909,3 +909,20 @@
 @keyframes alerti-art-drift { to { transform:translateY(18px); } }
 @media (max-width:600px) { .alerti-intro { min-height:360px; padding:25px; }.alerti-intro__content { margin-top:92px; }.alerti-intro__art { opacity:.65; width:70%; } }
 @media (prefers-reduced-motion:reduce) { .alerti-intro__art i { animation:none; } }
+
+/* The tools section shares Atlas's clean, card-free scrolling logo treatment. */
+.tool-marquee { overflow:hidden; margin-top:54px; scrollbar-width:none; -ms-overflow-style:none; }
+.tool-marquee::-webkit-scrollbar { display:none; }
+.tool-marquee__track { display:flex; width:max-content; }
+.tool-marquee[data-moving="true"] .tool-marquee__track { animation:tool-marquee-scroll 25s linear infinite; will-change:transform; }
+.tool-marquee[data-moving="false"] { overflow-x:auto; }
+.tool-marquee[data-moving="false"] .tool-marquee__line[aria-hidden="true"] { display:none; }
+.tool-marquee__line { display:flex; flex-shrink:0; align-items:center; gap:56px; padding:10px 56px 10px 2px; }
+.tool-marquee__item { display:inline-flex; align-items:center; gap:10px; white-space:nowrap; color:#1f2e40; font-size:16px; font-weight:700; }
+.tool-marquee__item svg { width:28px; height:28px; flex:0 0 28px; fill:currentColor; }
+.tool-marquee__control { display:block; margin:16px 0 0; padding:4px 0; background:none; border:0; color:#625775; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.tool-marquee__control:focus-visible { outline:2px solid #1752b8; outline-offset:4px; }
+[data-theme="dark"] .tool-marquee__item { color:#e3edfa; }
+[data-theme="dark"] .tool-marquee__control { color:#c1d2e6; }
+@keyframes tool-marquee-scroll { to { transform:translateX(-50%); } }
+@media(max-width:700px) { .tool-marquee { margin-top:35px; }.tool-marquee__line { gap:36px; padding-right:36px; } }
