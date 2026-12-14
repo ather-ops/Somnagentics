@@ -145,6 +145,7 @@ const DREAM_COMPANIES = [
 ];
 
 function DreamCompanies() {
+  const [moving, setMoving] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   return <section className="atlas-dream" aria-labelledby="atlas-dream-title">
     <div className="atlas-dream__copy">
       <span className="at-chip at-chip--yellow">#DreamCompanies</span>
@@ -152,7 +153,7 @@ function DreamCompanies() {
       <p>Atlas is being designed to help you discover openings from companies you care about and keep you informed when a fitting opportunity appears.</p>
       <span className="atlas-dream__status"><i /> COMPANY NOTIFICATIONS · PLANNED</span>
     </div>
-    <div className="atlas-dream__ticker" aria-label="Explore example company career sites">
+    <div className="atlas-dream__ticker" data-moving={moving ? "true" : "false"} aria-label="Explore example company career sites">
       <div className="atlas-dream__track">
         {[0, 1].map(copy => <div className="atlas-dream__line" key={copy} aria-hidden={copy === 1 ? true : undefined}>
           {DREAM_COMPANIES.map(company => <a className="atlas-dream__company" key={company.name} href={company.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={`${company.name} careers (opens in a new tab)`}>
@@ -162,6 +163,7 @@ function DreamCompanies() {
         </div>)}
       </div>
     </div>
+    <button type="button" className="atlas-dream__motion-control" onClick={() => setMoving(value => !value)} aria-label={moving ? "Pause company logos" : "Play company logos"}>{moving ? "Pause motion" : "Play motion"}</button>
     <p className="atlas-dream__disclaimer">Career links are examples, not partnerships. Atlas notifications aren’t active yet.</p>
   </section>;
 }

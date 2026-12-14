@@ -290,15 +290,20 @@
 .atlas-dream__status i { width:7px; height:7px; border-radius:50%; background:#9662ca; }
 .atlas-dream__ticker { margin-top:44px; overflow:hidden; border:0; background:transparent; scrollbar-width:none; -ms-overflow-style:none; }
 .atlas-dream__ticker::-webkit-scrollbar { display:none; }
-.atlas-dream__track { display:flex; width:max-content; animation:atlas-company-scroll 35s linear infinite; }
-.atlas-dream__ticker:focus-within .atlas-dream__track { animation-play-state:paused; }
+.atlas-dream__track { display:flex; width:max-content; }
+.atlas-dream__ticker[data-moving="true"] .atlas-dream__track { animation:atlas-company-scroll 25s linear infinite; will-change:transform; }
+.atlas-dream__ticker:has(a:focus-visible) .atlas-dream__track { animation-play-state:paused; }
+.atlas-dream__ticker[data-moving="false"] { overflow-x:auto; }
+.atlas-dream__ticker[data-moving="false"] .atlas-dream__line[aria-hidden="true"] { display:none; }
 .atlas-dream__line { display:flex; align-items:center; flex-shrink:0; gap:56px; padding:10px 56px 10px 2px; }
 .atlas-dream__company { display:inline-flex; align-items:center; gap:10px; white-space:nowrap; color:#211b28; font-size:16px; font-weight:700; text-decoration:none; transition:opacity .2s; }
 .atlas-dream__company:hover { opacity:.65; }
 .atlas-dream__company:focus-visible { outline:2px solid #6030a6; outline-offset:5px; }
 .atlas-dream__icon { display:block; width:28px; height:28px; object-fit:contain; }
 .atlas-dream__wordmark { display:block; width:116px; height:30px; object-fit:contain; }
-.atlas-dream__disclaimer { margin:24px 0 0; font-size:11px; line-height:1.6; color:#71677e; }
+.atlas-dream__motion-control { margin-top:18px; padding:4px 0; background:none; border:0; color:#625775; font-size:11px; text-decoration:underline; text-underline-offset:3px; }
+.atlas-dream__motion-control:focus-visible { outline:2px solid #6030a6; outline-offset:4px; }
+.atlas-dream__disclaimer { margin:8px 0 0; font-size:11px; line-height:1.6; color:#71677e; }
 @keyframes atlas-company-scroll { to { transform:translateX(-50%); } }
 @media (max-width:420px) { .atlas-dream { width:calc(100% - 32px); } .atlas-dream__line { gap:36px; padding-right:36px; } }
-@media (prefers-reduced-motion: reduce) { .atlas-dream__ticker { overflow-x:auto; } .atlas-dream__track { animation:none; } .atlas-dream__line[aria-hidden="true"] { display:none; } .atlas-dream__company { transition:none; } }
+@media (prefers-reduced-motion: reduce) { .atlas-dream__company { transition:none; } }
