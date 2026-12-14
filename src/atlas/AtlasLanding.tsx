@@ -142,10 +142,16 @@ const DREAM_COMPANIES = [
   { name: "NVIDIA", logo: "nvidia", url: "https://www.nvidia.com/en-us/about-nvidia/careers/" },
   { name: "Netflix", logo: "netflix", url: "https://jobs.netflix.com/" },
   { name: "Spotify", logo: "spotify", url: "https://www.lifeatspotify.com/jobs" },
+  { name: "Uber", logo: "uber", url: "https://www.uber.com/global/en/careers/" },
+  { name: "Airbnb", logo: "airbnb", url: "https://careers.airbnb.com/" },
+  { name: "PayPal", logo: "paypal", url: "https://careers.pypl.com/" },
+  { name: "Stripe", logo: "stripe", url: "https://stripe.com/jobs" },
+  { name: "Dell", logo: "dell", url: "https://jobs.dell.com/" },
+  { name: "SAP", logo: "sap", url: "https://jobs.sap.com/" },
 ];
 
 function DreamCompanies() {
-  const [moving, setMoving] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [moving, setMoving] = useState(true);
   return <section className="atlas-dream" aria-labelledby="atlas-dream-title">
     <div className="atlas-dream__copy">
       <span className="at-chip at-chip--yellow">#DreamCompanies</span>
