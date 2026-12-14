@@ -1,6 +1,7 @@
 import { useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { Icon, type IconName } from "../components/Icon";
+import AtlasMotion from "./AtlasMotion";
 import { AtlasMark } from "./art";
 import AtlasAgent from "./AtlasAgent";
 import { atlasConnected, requestTestDigest } from "./api";
@@ -18,6 +19,7 @@ function Shell() {
   useEffect(() => { document.title = "Atlas workspace | Atherva Automations"; }, []);
   return (
     <div className="atlas-app">
+      <AtlasMotion />
       <aside className="atw-side">
         <Link to="/atlas" className="at-brand" aria-label="Back to Atlas"><AtlasMark /><span>atlas</span></Link>
         <small className="atw-side__by">by Atherva Automations</small>

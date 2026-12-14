@@ -259,3 +259,64 @@
   .atlas-page .atlas-feature-card:is(:hover, :active), .atlas-page .at-window:hover, .atlas-page .at-split__panel:hover { transform: none; }
   .atlas-page .atlas-feature-card:is(:hover, :active) .at-mini { transform: none; }
 }
+
+/* Atlas-only card motion. The tilt settles back like a lightly weighted card. */
+:is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card:not(.atw-form), .atw-job, .atw-kcard) {
+  transition: transform .45s cubic-bezier(.18,.85,.32,1.2), box-shadow .35s ease;
+  transform-origin: center;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card, .atw-job, .atw-kcard).atlas-gravity-active {
+    transform: perspective(1000px) translateY(-4px) rotateX(var(--gravity-y, 0deg)) rotateY(var(--gravity-x, 0deg));
+    box-shadow: 0 16px 30px #1b16301a;
+  }
+}
+@media (hover: none) {
+  :is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card:not(.atw-form), .atw-job, .atw-kcard):active {
+    transform: scale(.99) translateY(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card, .atw-job, .atw-kcard) { transition: none; }
+  :is(.atlas-page, .atlas-app) .atlas-gravity-active { transform: none; }
+}
+
+/* Soft colour wash follows a finger or pointer, never intercepting card controls. */
+:is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card, .atw-job, .atw-kcard, .at-mini, .at-panelcard, .at-chatmock) { position: relative; }
+:is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card, .atw-job, .atw-kcard, .at-mini, .at-panelcard, .at-chatmock)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at var(--atlas-glow-x, 50%) var(--atlas-glow-y, 50%), #ffdf51b8 0%, #ff7fce99 28%, #9a75ff80 58%, #55c9ff66 100%);
+  transition: opacity .35s ease;
+}
+:is(.atlas-page, .atlas-app) .atlas-gradient-active::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { :is(.atlas-page, .atlas-app) .atlas-gradient-active::after { transition: none; } }
+
+/* Explicit card specificity ensures the wash wins over its default hidden state. */
+:is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card, .atw-job, .atw-kcard, .at-mini, .at-panelcard, .at-chatmock):is(.atlas-gradient-active, :hover, :active, :focus-within)::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  :is(.atlas-page, .atlas-app) :is(.atlas-feature-card, .at-window, .at-split__panel, .at-jobcard, .at-how li, .at-bounds__grid article, .atw-tile, .atw-card, .atw-job, .atw-kcard, .at-mini, .at-panelcard, .at-chatmock)::after { transition: none; }
+}
+
+/* Company links are examples, not an integration or endorsement. */
+.atlas-dream { width:min(1180px, calc(100% - 48px)); margin:110px auto 0; padding:clamp(30px, 5vw, 64px) 0 32px; overflow:hidden; border-radius:22px; background:#eee6ff; color:#131018; }
+.atlas-dream__copy { max-width:680px; margin:0 auto; padding:0 26px; text-align:center; }
+.atlas-dream__copy h2 { margin:20px auto 16px; max-width:650px; font-size:clamp(30px, 4vw, 48px); line-height:1.1; letter-spacing:-.045em; }
+.atlas-dream__copy p { margin:0 auto; max-width:550px; font-size:14px; line-height:1.7; color:#555064; }
+.atlas-dream__copy .atlas-dream__note { margin-top:14px; font-size:12px; font-weight:700; color:#544372; }
+.atlas-dream__ticker { margin-top:38px; overflow:hidden; }
+.atlas-dream__track { display:flex; width:max-content; animation:atlas-companies-scroll 36s linear infinite; }
+.atlas-dream__ticker:is(:hover, :focus-within) .atlas-dream__track { animation-play-state:paused; }
+.atlas-dream__group { display:flex; flex-shrink:0; gap:12px; padding-right:12px; }
+.atlas-dream__group a { display:flex; align-items:center; justify-content:center; gap:10px; width:160px; min-height:76px; padding:14px; border-radius:14px; background:#fff; border:1px solid #d8c8f5; color:#18131f; font-size:14px; font-weight:700; transition:transform .2s, box-shadow .2s; }
+.atlas-dream__group a:hover, .atlas-dream__group a:focus-visible { transform:translateY(-3px); box-shadow:0 8px 20px #4d2b7c24; }
+.atlas-dream__group img { width:28px; height:28px; object-fit:contain; }
+.atlas-dream__group img[src$="deloitte.svg"] { width:108px; height:30px; }
+.atlas-dream__disclaimer { max-width:720px; padding:0 24px; margin:22px auto 0; text-align:center; font-size:11px; line-height:1.6; color:#71677e; }
+@keyframes atlas-companies-scroll { to { transform:translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .atlas-dream__ticker { overflow-x:auto; } .atlas-dream__track { animation:none; } .atlas-dream__group[aria-hidden="true"] { display:none; } .atlas-dream__group a { transition:none; } }

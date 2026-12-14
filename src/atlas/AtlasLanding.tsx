@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Icon } from "../components/Icon";
+import AtlasMotion from "./AtlasMotion";
 import { AtlasMark, FIGURES, Figure, Sparkle } from "./art";
 import { FAQ, FEATURES, SAMPLE_JOBS, SOURCES, STEPS, clock, countdown, nextDigest } from "./data";
 
@@ -127,12 +128,44 @@ function FeatureMini({ index }: { index: number }) {
   );
 }
 
+const DREAM_COMPANIES = [
+  { name: "Amazon", logo: "amazon", url: "https://www.amazon.jobs/" },
+  { name: "Google", logo: "google", url: "https://www.google.com/about/careers/applications/" },
+  { name: "Meta", logo: "meta", url: "https://www.metacareers.com/" },
+  { name: "Microsoft", logo: "microsoft", url: "https://careers.microsoft.com/" },
+  { name: "Accenture", logo: "accenture", url: "https://www.accenture.com/careers" },
+  { name: "Deloitte", logo: "deloitte", url: "https://www.deloitte.com/global/en/careers.html" },
+  { name: "Apple", logo: "apple", url: "https://jobs.apple.com/" },
+];
+
+function DreamCompanies() {
+  return <section className="atlas-dream" aria-labelledby="atlas-dream-title">
+    <div className="atlas-dream__copy">
+      <span className="at-chip at-chip--yellow">#DreamCompanies</span>
+      <h2 id="atlas-dream-title">Be notified when your dream company is hiring.</h2>
+      <p>Atlas is being designed to help you follow opportunities from the companies you care about, without checking every careers page yourself.</p>
+      <p className="atlas-dream__note">Planned feature · Notifications and company tracking are not active in this preview.</p>
+    </div>
+    <div className="atlas-dream__ticker" aria-label="Examples of company career sites">
+      <div className="atlas-dream__track">
+        {[0, 1].map(copy => <div className="atlas-dream__group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+          {DREAM_COMPANIES.map(company => <a key={company.name} href={company.url} target="_blank" rel="noopener noreferrer" tabIndex={copy === 1 ? -1 : undefined} aria-label={`${company.name} careers (opens in a new tab)`}>
+            <img src={`/images/atlas/companies/${company.logo}.svg`} alt="" loading="lazy" />{company.logo !== "deloitte" && <span>{company.name}</span>}
+          </a>)}
+        </div>)}
+      </div>
+    </div>
+    <p className="atlas-dream__disclaimer">Links go to official careers pages. These companies are examples only; their inclusion does not imply a partnership, supported integration, or active notifications.</p>
+  </section>;
+}
+
 export default function AtlasLanding() {
   const [open, setOpen] = useState<number | null>(0);
   useEffect(() => { document.title = "Atlas | Atherva Automations"; window.scrollTo({ top: 0, behavior: "auto" }); }, []);
 
   return (
     <div className="atlas-page">
+      <AtlasMotion />
       <div className="at-banner"><span><b>Frontend preview.</b> Sample data only. The Atlas backend connects next, so no job search or email is running yet.</span><Link to="/">Atherva Automations</Link></div>
 
       <header className="at-nav">
@@ -177,6 +210,8 @@ export default function AtlasLanding() {
         <span>Designed to read</span>
         {SOURCES.map(s => <b key={s}>{s}</b>)}
       </section>
+
+      <DreamCompanies />
 
       <section className="at-solutions">
         <div className="at-solutions__head">
