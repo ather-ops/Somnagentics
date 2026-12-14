@@ -107,6 +107,7 @@ export default function StoresPage() {
   function verificationLabel(store: Store) {
     if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Shopify detected · Catalogue needs attention";
     if (store.platform === "shopify" && store.status === "active") return "Shopify verified";
+    if (store.verification_error === "catalogue_http_403_homepage_http_206_non_shopify_html") return "Public access restricted · Shopify unconfirmed";
     if (store.verification_error?.includes("non_shopify_")) return "Shopify signals not detected";
     if (store.status === "error") return "Verification failed";
     return "Platform unknown";
@@ -114,6 +115,7 @@ export default function StoresPage() {
 
   function verificationHelpText(store: Store) {
     const code = store.verification_error || "";
+    if (code === "catalogue_http_403_homepage_http_206_non_shopify_html") return "The public product-catalogue endpoint returned HTTP 403, and the partial homepage response did not expose verifiable Shopify signals. Alerti cannot safely confirm or monitor this regional storefront. This is an access restriction, not proof that the store uses a different platform.";
     if (code.includes("non_shopify_html")) return "The storefront responded, but Alerti could not confirm Shopify from its public catalogue, page markup, or response headers. This can happen with headless or region-specific storefronts.";
     if (code.includes("non_shopify_non_html")) return "The storefront returned a response that was not an identifiable Shopify page.";
     if (code === "not_shopify_catalogue") return "Alerti could not identify Shopify signals in the public storefront response.";
@@ -125,6 +127,7 @@ export default function StoresPage() {
   function statusLabel(store: Store) {
     if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue needs attention";
     if (store.status === "active" && store.platform === "shopify") return "Verified";
+    if (store.verification_error === "catalogue_http_403_homepage_http_206_non_shopify_html") return "Access restricted";
     if (store.verification_error?.includes("non_shopify_")) return "Not identified";
     if (store.status === "error") return "Verification failed";
     return "Not verified";
