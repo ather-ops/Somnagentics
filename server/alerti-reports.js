@@ -293,7 +293,7 @@ async function deliverReport(client, req, fetchFn) {
 }
 
 
-async function generateReportWithGroq(reportContext, fetchFn) {
+export async function generateReportWithGroq(reportContext, fetchFn) {
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) throw new Error("groq_not_configured");
 
