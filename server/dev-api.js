@@ -6,6 +6,7 @@ import { handler as alertiProductsHandler } from "./alerti-products.js";
 import { handler as alertiMonitorHandler } from "./alerti-monitor.js";
 import { handler as alertiReportsHandler } from "./alerti-reports.js";
 import { handler as alertiReportHistoryHandler } from "./alerti-report-history.js";
+import { handler as atlasHandler } from "./atlas-http.js";
 
 const routes = new Map([
   ["/api/feature-requests", featureRequestsHandler],
@@ -21,7 +22,10 @@ const server = http.createServer(async (req, res) => {
   res.status = (code) => { res.statusCode = code; return res; };
   res.json = (data) => { res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(data)); };
 
-  const route = routes.get(req.url?.split("?")[0]);
+  const path = req.url?.split("?")[0];
+  if (path === "/api/atlas" || path?.startsWith("/api/atlas/")) return atlasHandler(req, res);
+
+  const route = routes.get(path);
   if (!route) return res.status(404).json({ error: "Not found." });
 
   let body = "";
