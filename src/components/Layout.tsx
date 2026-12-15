@@ -350,7 +350,7 @@ function AlertiAnnouncement() {
   const dismiss = () => { setVisible(false); try { sessionStorage.setItem("alerti-announcement-dismissed", "1"); } catch { /* optional storage */ } };
   return <aside className="alerti-announcement" aria-label="Alerti Intelligence announcement">
     <img src="/images/alerti-clock-transparent.png" alt="" />
-    <div className="alerti-announcement__copy"><span>OUR FIRST PRODUCT IS COMING</span><strong>Meet Alerti Intelligence</strong><p>Our Shopify catalog monitoring product is in development.</p></div>
+    <div className="alerti-announcement__copy"><span>OUR FIRST PRODUCT · LIVE BETA</span><strong>Meet Alerti Intelligence</strong><p>Explore our Shopify catalog monitoring beta.</p></div>
     <Link to="/alerti" className="alerti-announcement__link">Discover Alerti <Icon name="arrow" size={15} /></Link>
     <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Alerti announcement"><Icon name="close" size={18} /></button>
   </aside>;
@@ -391,7 +391,7 @@ function AlertiIntro() {
     <div className="alerti-intro__art" aria-hidden="true"><i /><i /><i /></div>
     <div className="alerti-intro__brand">alerti <span>BY ATHERVA</span></div>
     <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">A FIRST LOOK</span><h2 id="alerti-intro-title">Introducing<br />Alerti <span>Beta.</span></h2>
-    <p>Explore the Alerti preview. Shopify catalog monitoring is still in development.</p>
+    <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
     <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>
   </dialog>;
 }

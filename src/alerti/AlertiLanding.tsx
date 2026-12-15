@@ -10,21 +10,21 @@ import FeatureIllustration from "./FeatureIllustration";
 /* ── the page's own copy ─────────────────────────────────────────────── */
 
 const STATS = [
-  { value: "7", unit: "", label: "planned features, each\nwith its own page" },
+  { value: "7", unit: "", label: "features, each\nwith its own page" },
   { value: "100", unit: "%", label: "public data — no logins,\nno private stores" },
 ];
 
 const QUOTE = {
-  body: "Alerti is being designed to answer the question every merchant asks on a Monday morning: what changed while I was away? Every planned capability follows from that one idea.",
+  body: "Alerti helps merchants explore a simple question: what changed while I was away? Its beta workspace brings catalog information together in one place.",
   name: "Atherva Automations",
-  role: "Product team · concept preview",
+  role: "Product team · live beta",
 };
 
 const STAGES = [
   {
     tag: "Store monitoring",
     title: ["Watch the storefronts", "you care about."],
-    body: "The planned starting point. You would add a publicly accessible Shopify catalog and Alerti would keep an eye on it.",
+    body: "Add a publicly accessible Shopify catalog to your beta workspace and review its verification status.",
     points: [
       { strong: "Public catalogs only", text: "No logins, no private or password-protected stores. Only what a storefront publishes." },
       { strong: "What you choose to watch", text: "Monitoring scope is yours to set, not scraped indiscriminately across the web." },
@@ -37,7 +37,7 @@ const STAGES = [
   {
     tag: "Product monitoring",
     title: ["Every new listing,", "in perspective."],
-    body: "A planned view of what is in a monitored catalog, including items that appear for the first time.",
+    body: "Explore available product listings and newly discovered items in your workspace.",
     points: [
       { strong: "New listings surface", text: "Products that appear after a check are identified as additions." },
       { strong: "Context, not just rows", text: "Each item keeps the detail needed to understand why a change mattered." },
@@ -50,7 +50,7 @@ const STAGES = [
   {
     tag: "Price changes",
     title: ["Know the moment", "a price shifts."],
-    body: "Designed to compare observed prices between checks and surface the increases and decreases worth noticing.",
+    body: "Compare available price observations and explore changes between checks.",
     points: [
       { strong: "Meaningful movement only", text: "The intent is signal over noise — a change log, not a ticker of every penny." },
       { strong: "Between observations", text: "Alerti reports what a check saw. It will not claim knowledge it does not have." },
@@ -63,7 +63,7 @@ const STAGES = [
   {
     tag: "Insights & alerts",
     title: ["Understand it,", "then hear about it."],
-    body: "AI summaries are planned to explain what moved, and email alerts to tell you when it matters.",
+    body: "Configured reports can summarize observed changes and deliver updates by email.",
     points: [
       { strong: "Summaries that explain", text: "Insights are intended to make observations easier to act on, not to make decisions for you." },
       { strong: "Email, on your terms", text: "Choose the kinds of change worth hearing about and who receives them." },
@@ -82,12 +82,12 @@ const SCALE = [
 ];
 
 const FAQ = [
-  { q: "Is Alerti available today?", a: "Alerti is in development. A beta workspace can be explored; access, monitoring and delivery depend on configuration and availability." },
+  { q: "Is Alerti available today?", a: "Yes. Alerti is live in beta. Access, monitoring and delivery depend on your workspace configuration and availability." },
   { q: "Which stores can it monitor?", a: "The intended scope is publicly accessible Shopify product catalogs. It is not a login integration, so private or password-protected stores are out of scope." },
   { q: "How often would checks run?", a: "Monitoring depends on the workspace setup and eligible public stores. Available scheduling controls and delivery depend on configuration." },
   { q: "What happens to my data?", a: "The workspace may send information you enter to the server to provide its features. Monitoring is intended for publicly accessible product information; review the privacy policy for details." },
   { q: "How do I get started?", a: "Open your workspace, add a public competitor storefront URL, and save it. Storefront verification and scheduled monitoring are being connected for beta." },
-  { q: "How does Alerti differ from a price tracker?", a: "Price tracking is one planned part. Alerti is intended to combine catalog, price and stock changes with summaries and alerts, so you get the story rather than a list." },
+  { q: "How does Alerti differ from a price tracker?", a: "Alerti brings public catalog, price and stock observations together with summaries and reports where configured." },
 ];
 
 const FOOTER_GROUPS = [
@@ -111,8 +111,8 @@ export default function AlertiLanding() {
     <div className="alerti-page">
       {/* announcement */}
       <div className="al-banner">
-        <span><b>In development.</b> Alerti is in development. Workspace features depend on setup and availability.</span>
-        <Link to="/alerti/features/products">Read the plan <Icon name="arrow" size={13} /></Link>
+        <span><b>Live beta.</b> Explore Alerti. Monitoring and delivery depend on setup and availability.</span>
+        <Link to="/alerti/features/products">Explore features <Icon name="arrow" size={13} /></Link>
       </div>
 
       {/* nav */}
@@ -135,10 +135,10 @@ export default function AlertiLanding() {
       {/* ── hero ──────────────────────────────────────────────────── */}
       <section className="al-hero">
         <h1>A clearer view<br />of every <em>change</em></h1>
-        <p data-motion="rise" data-delay="90">Monitoring planned for the public Shopify catalogs that matter to you.</p>
+        <p data-motion="rise" data-delay="90">A clearer view of the public Shopify catalogs that matter to you.</p>
         <div className="al-hero__actions" data-motion="rise" data-delay="160">
           <Link to="/alerti/app" className="al-solid al-solid--lg">Explore the workspace <Icon name="arrow" size={14} /></Link>
-          <a href="#alerti-features" className="al-soft al-soft--lg">See the plan</a>
+          <a href="#alerti-features" className="al-soft al-soft--lg">See the features</a>
         </div>
         <span className="al-hero__note" data-motion="fade" data-delay="230">Workspace availability depends on configuration</span>
         <div className="al-craft-window" aria-label="Illustration of the Alerti workspace using example content">
@@ -152,7 +152,7 @@ export default function AlertiLanding() {
       </section>
 
       {/* ── the seven, as a logo-style strip ──────────────────────── */}
-      <section className="al-strip" aria-label="Planned Alerti features" data-motion="stagger">
+      <section className="al-strip" aria-label="Alerti features" data-motion="stagger">
         {ALERTI_TOPICS.map((topic) => (
           <Link key={topic.slug} to={`/alerti/features/${topic.slug}`} className="al-strip__item">
             <Icon name={topic.icon} size={17} />
@@ -183,9 +183,9 @@ export default function AlertiLanding() {
       {/* ── the large sand panel ──────────────────────────────────── */}
       <section className="al-panel" data-motion="scale">
         <div className="al-panel__orbs" aria-hidden="true"><i /><i /><i /><i /></div>
-        <span className="al-panel__tag">Concept preview</span>
+        <span className="al-panel__tag">LIVE BETA</span>
         <h2>See Alerti in <em>perspective</em></h2>
-        <p>Let the preview walk you through the intended product.</p>
+        <p>Explore the beta workspace and see the product in action.</p>
         <Link to="/alerti/app" className="al-solid">Open the workspace <Icon name="arrow" size={14} /></Link>
       </section>
 
@@ -193,7 +193,7 @@ export default function AlertiLanding() {
       <section className="al-journey" id="alerti-features">
         <div className="al-journey__head" data-motion="rise">
           <h2>Four stages of<br />the <em>journey</em></h2>
-          <p>Most catalog work is full of small blind spots. Alerti is being designed to watch the places you would otherwise have to check by hand — from storefront to alert.</p>
+          <p>Most catalog work is full of small blind spots. Alerti brings public storefront observations together, from catalog to report.</p>
         </div>
 
         {STAGES.map((stage, i) => (
@@ -223,7 +223,7 @@ export default function AlertiLanding() {
 
       {/* ── getting started ───────────────────────────────────────── */}
       <section className="al-steps" id="alerti-how">
-        <h2>How it’s planned<br />to <em>work</em></h2>
+        <h2>How Alerti<br /><em>works</em></h2>
         <div className="al-steps__grid" data-motion="rise">
           <ol className="al-steps__list">
             {["Add a public Shopify catalog", "Choose what matters to you", "Review the changes that appear"].map((step, i) => (
@@ -232,7 +232,7 @@ export default function AlertiLanding() {
                 <div><strong>{step}</strong></div>
               </li>
             ))}
-            <li className="al-steps__cta"><span /><div><Link to="/alerti/app" className="al-solid">Explore the preview</Link></div></li>
+            <li className="al-steps__cta"><span /><div><Link to="/alerti/app" className="al-solid">Explore the beta</Link></div></li>
           </ol>
           <div className="al-deploy">
             <div className="al-deploy__side" aria-hidden="true">
@@ -242,12 +242,12 @@ export default function AlertiLanding() {
             </div>
             <div className="al-deploy__main">
               <span className="al-deploy__kicker">Workspace</span>
-              <h4>What is planned</h4>
+              <h4>Workspace overview</h4>
               <div className="al-deploy__tabs"><b>Monitoring</b><span>Alerts</span></div>
               <p className="al-deploy__label">Stores</p>
-              <div className="al-deploy__row"><i /><span>Public catalog</span><small>planned</small></div>
+              <div className="al-deploy__row"><i /><span>Public catalog</span><small>beta</small></div>
               <p className="al-deploy__label">Integrations</p>
-              <div className="al-deploy__row"><i /><span>Email delivery</span><small>planned</small></div>
+              <div className="al-deploy__row"><i /><span>Email delivery</span><small>beta</small></div>
               <div className="al-deploy__code">
                 <span>&lt;!-- illustrative only --&gt;</span>
                 <code>{"{ stores, schedules, alerts }"}</code>
@@ -260,14 +260,14 @@ export default function AlertiLanding() {
       {/* ── scale ─────────────────────────────────────────────────── */}
       <section className="al-scale">
         <h2>Scale your attention<br />without growing <em>it</em></h2>
-        <p>A monitored catalog moves quickly. Alerti is being designed to keep the useful signal in front of you, and to say plainly when it is not happening yet.</p>
+        <p>A monitored catalog moves quickly. Alerti brings useful observations together, with availability and delivery dependent on configuration.</p>
         <div className="al-scale__grid" data-motion="rise">
           <div className="al-generate">
             <span className="al-generate__kicker">Quick setup</span>
             <div className="al-orbs" aria-hidden="true"><i /><i /><i /></div>
             <p className="al-generate__note">Add a public competitor storefront to your private Alerti workspace.</p>
             <Link to="/alerti/app/stores" className="al-solid">Add a competitor <Icon name="arrow" size={14} /></Link>
-            <p className="al-generate__reply">Storefront verification and live monitoring are being connected for beta.</p>
+            <p className="al-generate__reply">Store verification and monitoring availability depend on configuration.</p>
           </div>
           <div className="al-scale__cards">
             {SCALE.map((card) => (
@@ -282,7 +282,7 @@ export default function AlertiLanding() {
 
       {/* ── quote ─────────────────────────────────────────────────── */}
       <section className="al-bigquote" data-motion="rise">
-        <span className="al-kicker">What this preview is for</span>
+        <span className="al-kicker">What Alerti is for</span>
         <p>“{QUOTE.body}”</p>
         <footer>
           <span className="al-quote__mark" aria-hidden="true">A</span>
@@ -312,7 +312,7 @@ export default function AlertiLanding() {
         <p>Set up competitor monitoring in seconds with Alerti agents. Add a public storefront and get a clearer view of the product changes that matter.</p>
         <div className="al-cta__actions">
           <Link to="/alerti/app/stores" className="al-solid">Add a competitor <Icon name="arrow" size={14} /></Link>
-          <Link to="/alerti/features/products" className="al-soft">Read the plan</Link>
+          <Link to="/alerti/features/products" className="al-soft">Explore features</Link>
         </div>
       </section>
 
@@ -321,7 +321,7 @@ export default function AlertiLanding() {
         <div className="al-footer__top">
           <div className="al-footer__brand">
             <Link className="al-brand" to="/alerti" aria-label="Alerti home"><img className="al-logo-mark" src="/images/alerti/alerti-mark.png" alt="" /><Wordmark round={false} /></Link>
-            <p>Alerti is in development by Atherva Automations. Workspace features, monitoring and delivery depend on configuration and availability.</p>
+            <p>Alerti is live in beta by Atherva Automations. Workspace features, monitoring and delivery depend on configuration and availability.</p>
             <p>Photography is illustrative and licensed from Pexels. Illustrations do not depict Alerti customers or product screens.</p>
           </div>
           {FOOTER_GROUPS.map((group) => (
@@ -335,7 +335,7 @@ export default function AlertiLanding() {
         </div>
         <div className="al-footer__legal">
           <span>© {new Date().getFullYear()} Atherva Automations</span>
-          <span>In development</span>
+          <span>Live beta</span>
         </div>
       </footer>
 

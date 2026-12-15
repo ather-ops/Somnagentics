@@ -61,7 +61,7 @@ export default function FeaturePage() {
             <Link to="/alerti#alerti-features" className="alerti-topic-crumb">← ALL FEATURES</Link>
             <p className="alerti-topic-index">
               <span>{String(index + 1).padStart(2, "0")}</span>
-              {topic.label} · planned
+              {topic.label} · beta
             </p>
             <h1>
               {line1}{" "}
@@ -76,7 +76,7 @@ export default function FeaturePage() {
                 </span>
               </Link>
             </div>
-            <p className="alerti-topic-disclaimer">In development · functionality and access depend on workspace configuration.</p>
+            <p className="alerti-topic-disclaimer">Live beta · functionality and access depend on workspace configuration.</p>
           </div>
 
           <FeatureIllustration slug={topic.slug} />
@@ -86,10 +86,10 @@ export default function FeaturePage() {
         <section className="alerti-topic-board" aria-labelledby="alerti-topic-board-title">
           <div className="alerti-topic-board__head" data-motion="rise">
             <div>
-              <span className="alerti-topic-kicker">The Alerti vision · 7 planned features</span>
+              <span className="alerti-topic-kicker">The Alerti beta · 7 features</span>
               <h2 id="alerti-topic-board-title">One product.<br /><em>Every angle.</em></h2>
             </div>
-            <p>Seven planned capabilities, each with its own page: what it is, how it is intended to work and what is not connected yet.</p>
+            <p>Explore the features behind Alerti, with details on how they work and what affects availability.</p>
           </div>
           <div className="alerti-topic-grid al-feature-grid">
             {ALERTI_TOPICS.map((item, i) => (
@@ -123,7 +123,7 @@ export default function FeaturePage() {
           <div>
             <span className="alerti-topic-kicker">Looking ahead</span>
             <h2>How it’s intended to work.</h2>
-            <p>These steps describe the planned experience, not functionality available today.</p>
+            <p>Explore the workflow. Availability depends on workspace configuration and public storefront access.</p>
           </div>
           <ol>
             {topic.steps.map((step, i) => (
@@ -137,7 +137,7 @@ export default function FeaturePage() {
           <div>
             <span className="alerti-topic-kicker">Open about the details</span>
             <h2>A clear picture of<br /><em>where things stand.</em></h2>
-            <p>Alerti is in development. This page describes an intended experience. Availability and functionality depend on setup and configuration.</p>
+            <p>Alerti is live in beta. Availability and functionality depend on setup and configuration.</p>
           </div>
           <div className="alerti-topic-trust__cards">
             <article>
