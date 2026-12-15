@@ -232,6 +232,8 @@ export default function Home() {
       </div>
     </section>
 
+    <ProductShowcase />
+
     <AlertiSection />
 
     <AtlasSection />
@@ -292,6 +294,27 @@ const MARKETIFY_AGENTS = [
   ["05", "Campaign management", "Bring channels, tasks and schedules together in one workflow."],
   ["06", "Analytics", "Learn from available performance data and suggest improvements."],
 ];
+
+const showcaseProducts = [
+  { name: "Alerti", status: "Live beta", image: "/images/alerti/alerti-mark.png", to: "/alerti", description: "A beta workspace for monitoring changes in accessible public Shopify catalogs. Features and delivery depend on configuration." },
+  { name: "Atlas", status: "In development", image: "/images/atlas/atlas-mark.png", to: "/atlas", description: "A preview of a career intelligence experience, currently using sample jobs and local browser storage." },
+  { name: "Marketify", status: "In development", image: "/images/marketify-blue-transparent.png", to: "/marketify", description: "Our planned open-source project for coordinating marketing research, strategy and content workflows." },
+];
+
+function ProductShowcase() {
+  return <section className="product-showcase" aria-labelledby="product-showcase-title">
+    <div className="product-showcase__inner">
+      <div className="product-showcase__heading"><span>BUILT BY ATHERVA</span><h2 id="product-showcase-title">Ideas in motion.<br /><em>Products with purpose.</em></h2><p>Meet the products we’re building to make complex work feel a little clearer.</p></div>
+      <div className="product-showcase__motion" aria-hidden="true"><div className="product-showcase__track">
+        {[0, 1].map(copy => <div className="product-showcase__line" key={copy}>{showcaseProducts.map(product => <div className="product-showcase__logo" key={product.name}><img src={product.image} alt="" /><span>{product.name}</span><i>✳</i></div>)}</div>)}
+      </div></div>
+      <div className="product-showcase__details">{showcaseProducts.map(product => <article key={product.name}>
+        <div className="product-showcase__detail-top"><img src={product.image} alt="" /><span className={product.status === "Live beta" ? "is-live" : ""}>{product.status}</span></div>
+        <h3>{product.name}</h3><p>{product.description}</p><Link to={product.to}>Explore {product.name} <Icon name="arrow" size={14} /></Link>
+      </article>)}</div>
+    </div>
+  </section>;
+}
 
 export function MarketifySection() {
   return <section className="marketify-story" id="marketify" aria-labelledby="marketify-story-title">
