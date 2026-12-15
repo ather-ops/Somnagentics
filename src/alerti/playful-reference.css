@@ -1,0 +1,71 @@
+/* Alerti landing only: playful editorial layout inspired by the supplied reference. */
+.alerti-page { --ink:#171c28; --ink-2:#303c4e; --muted:#68788a; --line:#e4e8ec; background:#fff; color:var(--ink); font-family:"Plus Jakarta Sans",sans-serif; }
+.alerti-page :is(h1,h2,h3,h4) { font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; letter-spacing:-.055em; }
+.alerti-page :is(h1,h2,h3) em { font:inherit; color:inherit; font-style:normal; }
+.alerti-page .al-banner { background:#e5f3ff; color:#305e89; }
+.alerti-page .al-nav { width:100%; max-width:none; padding:0 max(32px,calc((100% - 1180px)/2)); height:80px; background:#f8f8f1; }
+.alerti-page .al-nav__links { gap:32px; font-size:12px; font-weight:600; }
+.alerti-page .al-nav__actions .al-ghost { color:#26394f; }
+.alerti-page .al-solid { background:#171d29; border:1px solid #171d29; border-radius:9px; color:#fff; }
+.alerti-page .al-solid:hover { background:#2f6194; border-color:#2f6194; }
+.alerti-page .al-soft { background:transparent; border:1px solid #1f2937; color:#1f2937; border-radius:9px; }
+.alerti-page .al-soft:hover { background:#fff; }
+.alerti-page .al-hero { background:#f8f8f1; min-height:730px; padding:76px 24px 0; overflow:hidden; }
+.alerti-page .al-hero::before { display:none; }
+.alerti-page .al-hero h1 { position:relative; z-index:1; max-width:800px; margin:16px auto 0; color:#151c29; font-size:clamp(45px,5.4vw,72px); line-height:1.09; letter-spacing:-.065em; }
+.alerti-page .al-hero h1 em { color:#152945; background:#a8dcff; border:2px solid #182a42; border-radius:12px; padding:0 .11em .04em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.alerti-page .al-hero > p { color:#536175; max-width:480px; font-size:14px; }
+.alerti-page .al-hero__eyebrow { color:#427cba; font-size:10px; font-weight:800; letter-spacing:.14em; }
+.alerti-page .al-hero__note { color:#788798; }
+.alerti-page .al-hero__decor { position:absolute; display:grid; place-items:center; width:80px; height:80px; border:2px solid #233247; color:#24384f; z-index:0; }
+.alerti-page .al-hero__decor--one { left:11%; top:105px; border-radius:50% 50% 12px 50%; background:#f89f91; transform:rotate(-16deg); }
+.alerti-page .al-hero__decor--two { right:12%; top:110px; border-radius:18px 50% 50% 50%; background:#9adfff; transform:rotate(14deg); }
+.alerti-page .al-hero__decor--three { left:17%; top:260px; border-radius:17px; background:#ffdf73; transform:rotate(12deg); }
+.alerti-page .al-hero__decor--four { right:15%; top:270px; border-radius:50% 50% 10px 10px; background:#cbb4fc; transform:rotate(-12deg); }
+.alerti-page .al-craft-window { width:min(870px,92%); margin:62px auto -36px; border:3px solid #1a2634; border-radius:14px 14px 0 0; box-shadow:0 16px 0 #dde7f1; }
+.alerti-page .al-craft-window__heading strong { font:700 22px "Plus Jakarta Sans",sans-serif; letter-spacing:-.04em; }
+.alerti-page .al-craft-window__cards > div { border-radius:9px; background:#dceeff; }
+.alerti-page .al-craft-window__cards > div:nth-child(2) { background:#fff0bc; }
+.alerti-page .al-craft-window__cards > div:nth-child(3) { background:#f3dff3; }
+.alerti-page .al-strip { padding:70px 0 50px; gap:20px 32px; }
+.alerti-page .al-strip__item { flex-direction:row; min-width:auto; color:#708196; }
+.alerti-page .al-stats { padding:30px 0 70px; }
+.alerti-page .al-panel { background:#d4eaff; border:1px solid #c4dff9; border-radius:14px; }
+.alerti-page .al-panel h2,.alerti-page .al-journey__head h2,.alerti-page .al-steps h2,.alerti-page .al-scale h2,.alerti-page .al-cta h2 { font-size:clamp(35px,4.5vw,56px); line-height:1.1; }
+.alerti-page .al-journey { padding-top:105px; }
+.alerti-page .al-journey__head h2 em { background:#ffdf7f; border-radius:6px; padding:0 .12em; }
+.alerti-page .al-stage { border-radius:12px; background:#f5def1; margin-bottom:22px; }
+.alerti-page .al-stage:nth-of-type(2) { background:#fff0bb; }
+.alerti-page .al-stage:nth-of-type(3) { background:#dcefff; }
+.alerti-page .al-stage:nth-of-type(4) { background:#e9e1ff; }
+.alerti-page .al-stage__copy h3 { font-size:clamp(28px,3.3vw,43px); line-height:1.12; }
+.alerti-page .al-tag { border-radius:5px; background:#ffffff9c; color:#405e80; }
+.alerti-page .al-stage__points li { border-color:#263b4d22; }
+.alerti-page .al-stage__points li:hover,.alerti-page .al-stage__points li.is-open { background:#ffffff66; }
+.alerti-page .al-stage .al-feature-art { border-radius:10px; background:#e8c3e7; }
+.alerti-page .al-stage:nth-of-type(2) .al-feature-art { background:#f5d67a; }
+.alerti-page .al-stage:nth-of-type(3) .al-feature-art { background:#a9d3f4; }
+.alerti-page .al-stage:nth-of-type(4) .al-feature-art { background:#c8b6ef; }
+.alerti-page .al-feature-art__window { border:2px solid #273447; border-radius:10px; box-shadow:5px 6px 0 #28374b; }
+.alerti-page .al-feature-art__head strong { font:700 20px "Plus Jakarta Sans",sans-serif; letter-spacing:-.04em; }
+.alerti-page .al-steps__grid { border-radius:12px; background:#fff0bd; }
+.alerti-page .al-scale__cards article { background:#eef5ff; }
+.alerti-page .al-cta { border-radius:12px; background:#cde8ff; }
+.alerti-page .al-footer { border-top:1px solid #e1e7ee; }
+@media(max-width:800px) { .alerti-page .al-nav { padding-inline:20px; } .alerti-page .al-hero { min-height:650px; padding-top:70px; } .alerti-page .al-hero__decor { width:55px; height:55px; opacity:.85; } .alerti-page .al-hero__decor--one { left:3%; top:65px; } .alerti-page .al-hero__decor--two { right:3%; top:75px; } .alerti-page .al-hero__decor--three { left:5%; top:270px; } .alerti-page .al-hero__decor--four { right:5%; top:275px; } }
+@media(max-width:560px) { .alerti-page .al-hero { min-height:570px; padding:60px 16px 0; } .alerti-page .al-hero h1 { font-size:clamp(38px,10vw,54px); } .alerti-page .al-hero__decor { width:36px; height:36px; border-width:1px; } .alerti-page .al-hero__decor svg { width:17px; height:17px; } .alerti-page .al-hero__decor--one,.alerti-page .al-hero__decor--two { top:32px; } .alerti-page .al-hero__decor--three,.alerti-page .al-hero__decor--four { top:255px; } .alerti-page .al-craft-window { width:100%; margin-top:45px; } .alerti-page .al-stage__copy { padding:28px 24px; } }
+/* Feature pages carry the same Alerti identity and playful visual language. */
+.alerti-topic-page :is(h1,h2,h3) { font-family:"Plus Jakarta Sans",sans-serif; font-weight:700; letter-spacing:-.055em; }
+.alerti-topic-page :is(h1,h2,h3) em { color:inherit; font:inherit; font-style:normal; }
+.alerti-topic-page .alerti-topic-nav { background:#f8f8f1; }
+.alerti-topic-page .alerti-topic-hero { background:#f8f8f1; }
+.alerti-topic-page .alerti-topic-hero h1 em { background:#a8dcff; border:2px solid #182a42; border-radius:9px; padding:0 .1em; box-decoration-break:clone; -webkit-box-decoration-break:clone; }
+.alerti-topic-page .al-feature-art__window { border:2px solid #273447; border-radius:10px; box-shadow:5px 6px 0 #28374b; }
+.alerti-topic-page .al-feature-art__head strong { font:700 20px "Plus Jakarta Sans",sans-serif; letter-spacing:-.04em; }
+.alerti-topic-page .al-feature-tile { border-radius:12px; }
+.alerti-topic-page .al-feature-tile__copy h3 { font-size:23px; }
+.alerti-topic-page .alerti-topic-detail { background:#dcefff; }
+.alerti-topic-page .alerti-topic-steps { background:#fff0bd; }
+.alerti-topic-page .alerti-topic-next { background:#e9e1ff; }
+/* A friendly, legible lowercase wordmark to match the new Alerti typography. */
+:is(.alerti-page, .alerti-topic-page, .alerti-topic-notfound, .awork) .wordmark { font-family:"Plus Jakarta Sans",sans-serif; font-weight:800; letter-spacing:-.075em; font-feature-settings:normal; color:inherit; }

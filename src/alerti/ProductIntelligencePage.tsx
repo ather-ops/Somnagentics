@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Icon } from "../components/Icon";
 import DirectionalPriceChart from "./DirectionalPriceChart";
 
@@ -59,50 +59,6 @@ function formatPrice(value: string | number | null, currency: string | null) {
 function formatDate(value: string, options: Intl.DateTimeFormatOptions = {}) {
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? "Unknown" : date.toLocaleString(undefined, options);
-}
-
-function PriceChart({ observations, currency }: { observations: Observation[]; currency: string | null }) {
-  const points = useMemo(() => observations
-    .filter(item => item.price !== null && Number.isFinite(Number(item.price)))
-    .map(item => ({ time: new Date(item.observed_at).getTime(), price: Number(item.price) }))
-    .filter(item => Number.isFinite(item.time))
-    .sort((a, b) => a.time - b.time), [observations]);
-
-  if (!points.length) {
-    return <div className="alerti-price-chart__empty"><Icon name="chart" size={22} /><span>No price observations in this period.</span><small>Price history appears after successful monitoring runs.</small></div>;
-  }
-  if (points.length === 1) {
-    return <div className="alerti-price-chart__empty"><Icon name="chart" size={22} /><strong>{formatPrice(points[0].price, currency)}</strong><span>One observation recorded.</span><small>A second observation is needed to show price movement.</small></div>;
-  }
-
-  const width = 760;
-  const height = 250;
-  const left = 62;
-  const right = 18;
-  const top = 18;
-  const bottom = 38;
-  const min = Math.min(...points.map(point => point.price));
-  const max = Math.max(...points.map(point => point.price));
-  const spread = max - min || Math.max(Math.abs(max) * 0.04, 1);
-  const low = min - spread * 0.12;
-  const high = max + spread * 0.12;
-  const x = (index: number) => left + (index / (points.length - 1)) * (width - left - right);
-  const y = (price: number) => top + ((high - price) / (high - low)) * (height - top - bottom);
-  const polyline = points.map((point, index) => `${x(index)},${y(point.price)}`).join(" ");
-  const labels = [points[0], points[Math.floor((points.length - 1) / 2)], points[points.length - 1]];
-
-  return <div className="alerti-price-chart">
-    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Product price history from ${formatDate(new Date(points[0].time).toISOString())} to ${formatDate(new Date(points[points.length - 1].time).toISOString())}`}>
-      {[0, 1, 2, 3].map(step => {
-        const value = high - ((high - low) * step / 3);
-        const yy = top + ((height - top - bottom) * step / 3);
-        return <g key={step}><line x1={left} x2={width - right} y1={yy} y2={yy} className="alerti-chart-grid" /><text x={left - 10} y={yy + 4} textAnchor="end" className="alerti-chart-label">{formatPrice(value, currency)}</text></g>;
-      })}
-      <polyline points={polyline} className="alerti-chart-line" />
-      {points.map((point, index) => <circle key={`${point.time}-${index}`} cx={x(index)} cy={y(point.price)} r={points.length > 60 ? 2 : 3.5} className="alerti-chart-point"><title>{formatPrice(point.price, currency)} · {formatDate(new Date(point.time).toISOString())}</title></circle>)}
-      {labels.map((point, index) => <text key={index} x={x(index === 0 ? 0 : index === 1 ? Math.floor((points.length - 1) / 2) : points.length - 1)} y={height - 12} textAnchor={index === 0 ? "start" : index === 2 ? "end" : "middle"} className="alerti-chart-label">{new Date(point.time).toLocaleString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</text>)}
-    </svg>
-  </div>;
 }
 
 export default function ProductIntelligencePage() {

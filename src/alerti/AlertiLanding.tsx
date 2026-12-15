@@ -76,9 +76,9 @@ const STAGES = [
 ];
 
 const SCALE = [
-  { title: "Always on", body: "Checks on a schedule you set — not a scraper running flat out." },
+  { title: "Thoughtful monitoring", body: "Explore scheduled checks where available and configured for your workspace." },
   { title: "Readable at a glance", body: "Insights written to be understood by a person, not parsed by one." },
-  { title: "Personal to your catalog", body: "Scope and cadence adapt to the stores you actually monitor." },
+  { title: "Focused on your stores", body: "Explore information from the public catalogs you choose to add." },
 ];
 
 const FAQ = [
@@ -86,7 +86,7 @@ const FAQ = [
   { q: "Which stores can it monitor?", a: "The intended scope is publicly accessible Shopify product catalogs. It is not a login integration, so private or password-protected stores are out of scope." },
   { q: "How often would checks run?", a: "Monitoring depends on the workspace setup and eligible public stores. Available scheduling controls and delivery depend on configuration." },
   { q: "What happens to my data?", a: "The workspace may send information you enter to the server to provide its features. Monitoring is intended for publicly accessible product information; review the privacy policy for details." },
-  { q: "How do I get started?", a: "Open your workspace, add a public competitor storefront URL, and save it. Storefront verification and scheduled monitoring are being connected for beta." },
+  { q: "How do I get started?", a: "Open your workspace, add a public competitor storefront URL, and save it. Add a public storefront and review its verification status. Monitoring depends on configuration and availability." },
   { q: "How does Alerti differ from a price tracker?", a: "Alerti brings public catalog, price and stock observations together with summaries and reports where configured." },
 ];
 
@@ -134,8 +134,10 @@ export default function AlertiLanding() {
 
       {/* ── hero ──────────────────────────────────────────────────── */}
       <section className="al-hero">
-        <h1>A clearer view<br />of every <em>change</em></h1>
-        <p data-motion="rise" data-delay="90">A clearer view of the public Shopify catalogs that matter to you.</p>
+        <div className="al-hero__decor al-hero__decor--one" aria-hidden="true"><Icon name="box" size={26} /></div><div className="al-hero__decor al-hero__decor--two" aria-hidden="true"><Icon name="chart" size={26} /></div><div className="al-hero__decor al-hero__decor--three" aria-hidden="true"><Icon name="bell" size={25} /></div><div className="al-hero__decor al-hero__decor--four" aria-hidden="true"><Icon name="spark" size={26} /></div>
+        <span className="al-hero__eyebrow">MEET ALERTI · LIVE BETA</span>
+        <h1>Know your market.<br /><em>Notice what changes.</em></h1>
+        <p data-motion="rise" data-delay="90">A clearer way to follow the public Shopify catalogs that matter to your business.</p>
         <div className="al-hero__actions" data-motion="rise" data-delay="160">
           <Link to="/alerti/app" className="al-solid al-solid--lg">Explore the workspace <Icon name="arrow" size={14} /></Link>
           <a href="#alerti-features" className="al-soft al-soft--lg">See the features</a>
@@ -192,7 +194,7 @@ export default function AlertiLanding() {
       {/* ── the journey ───────────────────────────────────────────── */}
       <section className="al-journey" id="alerti-features">
         <div className="al-journey__head" data-motion="rise">
-          <h2>Four stages of<br />the <em>journey</em></h2>
+          <h2>Explore what Alerti<br /><em>can help you see.</em></h2>
           <p>Most catalog work is full of small blind spots. Alerti brings public storefront observations together, from catalog to report.</p>
         </div>
 
@@ -309,7 +311,7 @@ export default function AlertiLanding() {
       {/* ── closing cta ───────────────────────────────────────────── */}
       <section className="al-cta" data-motion="rise">
         <h2>Give every catalog<br />a <em>second look</em></h2>
-        <p>Set up competitor monitoring in seconds with Alerti agents. Add a public storefront and get a clearer view of the product changes that matter.</p>
+        <p>Add a public storefront and explore the beta workspace. Monitoring and delivery depend on configuration and availability.</p>
         <div className="al-cta__actions">
           <Link to="/alerti/app/stores" className="al-solid">Add a competitor <Icon name="arrow" size={14} /></Link>
           <Link to="/alerti/features/products" className="al-soft">Explore features</Link>
@@ -322,7 +324,6 @@ export default function AlertiLanding() {
           <div className="al-footer__brand">
             <Link className="al-brand" to="/alerti" aria-label="Alerti home"><img className="al-logo-mark" src="/images/alerti/alerti-mark.png" alt="" /><Wordmark round={false} /></Link>
             <p>Alerti is live in beta by Atherva Automations. Workspace features, monitoring and delivery depend on configuration and availability.</p>
-            <p>Photography is illustrative and licensed from Pexels. Illustrations do not depict Alerti customers or product screens.</p>
           </div>
           {FOOTER_GROUPS.map((group) => (
             <div key={group.title} className="al-footer__group">

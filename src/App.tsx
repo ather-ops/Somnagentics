@@ -40,6 +40,7 @@ import "./handhold-direction.css";
 import "./alerti/topic-pages.css";
 import "./alerti/landing.css";
 import "./alerti/craft-reference.css";
+import "./alerti/playful-reference.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
