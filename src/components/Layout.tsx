@@ -209,8 +209,7 @@ export default function Layout() {
         </header>
 
         <Marketify />
-        <AlertiAnnouncement />
-        <AtlasAnnouncement />
+        <ProductAnnouncements />
         <AlertiIntro />
 
         <main id="main" tabIndex={-1}>
@@ -344,28 +343,24 @@ export function StatusPill({ status }: { status: "live" | "soon" }) {
 }
 
 
-function AlertiAnnouncement() {
-  const [visible, setVisible] = useState(() => { try { return sessionStorage.getItem("alerti-announcement-dismissed") !== "1"; } catch { return true; } });
-  if (!visible) return null;
-  const dismiss = () => { setVisible(false); try { sessionStorage.setItem("alerti-announcement-dismissed", "1"); } catch { /* optional storage */ } };
-  return <aside className="alerti-announcement" aria-label="Alerti Intelligence announcement">
-    <img src="/images/alerti-clock-transparent.png" alt="" />
-    <div className="alerti-announcement__copy"><span>OUR FIRST PRODUCT · LIVE BETA</span><strong>Meet Alerti Intelligence</strong><p>Explore our Shopify catalog monitoring beta.</p></div>
-    <Link to="/alerti" className="alerti-announcement__link">Discover Alerti <Icon name="arrow" size={15} /></Link>
-    <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Alerti announcement"><Icon name="close" size={18} /></button>
-  </aside>;
-}
+const productAnnouncements = [
+  { name: "Alerti", status: "Live beta", image: "/images/alerti/alerti-mark.png", to: "/alerti" },
+  { name: "Atlas", status: "In development", image: "/images/atlas/atlas-mark.png", to: "/atlas" },
+  { name: "Marketify", status: "In development", image: "/images/marketify-blue-transparent.png", to: "/marketify" },
+];
 
-
-function AtlasAnnouncement() {
-  const [visible, setVisible] = useState(() => { try { return sessionStorage.getItem("atlas-announcement-dismissed") !== "1"; } catch { return true; } });
+function ProductAnnouncements() {
+  const [visible, setVisible] = useState(() => { try { return sessionStorage.getItem("product-announcements-dismissed") !== "1"; } catch { return true; } });
   if (!visible) return null;
-  const dismiss = () => { setVisible(false); try { sessionStorage.setItem("atlas-announcement-dismissed", "1"); } catch { /* optional storage */ } };
-  return <aside className="alerti-announcement atlas-announcement" aria-label="Atlas announcement">
-    <div className="atlas-announcement__mark" aria-hidden="true"><img src="/images/atlas/atlas-mark.png" alt="" /></div>
-    <div className="alerti-announcement__copy"><span>PRODUCT PREVIEW · IN DEVELOPMENT</span><strong>Meet Atlas</strong><p>Explore a preview of job discovery and career intelligence.</p></div>
-    <Link to="/atlas" className="alerti-announcement__link">Discover Atlas <Icon name="arrow" size={15} /></Link>
-    <button type="button" className="alerti-announcement__close" onClick={dismiss} aria-label="Dismiss Atlas announcement"><Icon name="close" size={18} /></button>
+  const dismiss = () => { setVisible(false); try { sessionStorage.setItem("product-announcements-dismissed", "1"); } catch { /* optional storage */ } };
+  return <aside className="product-ticker" aria-label="Product announcements">
+    <span className="product-ticker__label">Our products</span>
+    <div className="product-ticker__window"><div className="product-ticker__track">
+      {[0, 1].map(copy => <div className="product-ticker__group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+        {productAnnouncements.map(product => <Link key={product.name} to={product.to} tabIndex={copy === 1 ? -1 : undefined} className="product-ticker__item"><img src={product.image} alt="" /><strong>{product.name}</strong><span className={product.status === "Live beta" ? "is-live" : ""}>{product.status}</span><Icon name="arrow" size={13} /></Link>)}
+      </div>)}
+    </div></div>
+    <button type="button" className="product-ticker__close" onClick={dismiss} aria-label="Dismiss product announcements"><Icon name="close" size={17} /></button>
   </aside>;
 }
 
@@ -392,6 +387,7 @@ function AlertiIntro() {
     <div className="alerti-intro__brand">alerti <span>BY ATHERVA</span></div>
     <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">A FIRST LOOK</span><h2 id="alerti-intro-title">Introducing<br />Alerti <span>Beta.</span></h2>
     <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
+    <div className="intro-products"><Link to="/atlas" onClick={dismiss}><img src="/images/atlas/atlas-mark.png" alt="" /> Atlas <small>In development</small></Link><Link to="/marketify" onClick={dismiss}><img src="/images/marketify-blue-transparent.png" alt="" /> Marketify <small>In development</small></Link></div>
     <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>
   </dialog>;
 }
