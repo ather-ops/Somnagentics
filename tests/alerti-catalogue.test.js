@@ -178,3 +178,41 @@ test("does not use sitemap fallback when Shopify explicitly denies catalogue acc
   assert.deepEqual(result, { ok: false, error: "catalogue_access_denied" });
   assert.deepEqual(requested, ["/products.json"]);
 });
+
+test("a truncated bounded listing retries smaller limits before using the sitemap fallback", async () => {
+  const limits = [];
+  const requested = [];
+  const result = await fetchShopifyCatalogue("https://shop.example.com", {
+    lookup: async () => [{ address: "93.184.216.34", family: 4 }],
+    requestPinned: async url => {
+      requested.push(url.pathname);
+      if (url.pathname === "/products.json") {
+        limits.push(Number(url.searchParams.get("limit")));
+        return { statusCode: 200, headers: { "content-type": "application/json" }, body: '{"products":[{', truncated: true };
+      }
+      if (url.pathname === "/sitemap.xml") {
+        return {
+          statusCode: 200,
+          headers: { "content-type": "application/xml" },
+          body: '<sitemapindex><sitemap><loc>https://shop.example.com/sitemap_products_1.xml</loc></sitemap></sitemapindex>',
+        };
+      }
+      if (url.pathname === "/sitemap_products_1.xml") {
+        return {
+          statusCode: 200,
+          headers: { "content-type": "application/xml" },
+          body: '<urlset><url><loc>https://shop.example.com/products/cap</loc></url></urlset>',
+        };
+      }
+      if (url.pathname === "/products/cap.js") {
+        return json({ id: 60, title: "Cap", handle: "cap", variants: [{ price: 1200, available: true }] });
+      }
+      throw new Error("unexpected_request");
+    },
+  });
+  assert.deepEqual(limits, [10, 5, 1]);
+  assert.equal(result.ok, true);
+  assert.equal(result.discovery_method, "sitemap");
+  assert.equal(result.products[0].price, 12);
+  assert.ok(requested.includes("/sitemap.xml"));
+});

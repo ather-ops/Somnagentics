@@ -57,10 +57,15 @@ export default function StoresPage() {
         setStores(current => [payload.store, ...current.filter(store => store.id !== payload.store.id)]);
       }
       setUrl("");
+      // Reflect the actual backend outcomes: an unverified competitor and an
+      // unconfirmed email are failures, not success messages.
+      const verificationMessage = payload.verified_count === 1
+        ? "Competitor verified as an accessible Shopify store."
+        : "Competitor could not be verified. See the diagnostic under the store below.";
       const emailMessage = payload.email_sent
-        ? ` Confirmation email sent to ${payload.report_email || reportEmail}.`
-        : ` Email not sent: ${payload.email_message || "delivery is not configured"}.`;
-      setNotice(`${payload.message || "Competitor check completed."}${emailMessage}`);
+        ? ` Confirmation email accepted by the email provider for ${payload.report_email || reportEmail.trim()}.`
+        : ` Confirmation email was not confirmed: ${payload.email_message || "email delivery is not configured"}.`;
+      setNotice(`${payload.message || verificationMessage}${emailMessage}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to set up this competitor.");
     } finally { setSettingUp(false); }

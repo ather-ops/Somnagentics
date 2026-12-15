@@ -1,6 +1,7 @@
 import dns from "node:dns/promises";
 import https from "node:https";
 import net from "node:net";
+import zlib from "node:zlib";
 import { cleanPublicStorefrontUrl } from "./alerti-url-guard.js";
 
 function isPublicIpv4(address) {
@@ -52,19 +53,46 @@ export function createPinnedLookup(pinnedAddress) {
   };
 }
 
+export function publicRequestHeaders(accept, { maxBytes = 1024 * 1024, range = false } = {}) {
+  const headers = {
+    accept,
+    "user-agent": "AlertiStoreVerifier/1.0 (+https://atherva-automations.vercel.app)",
+    // Node's https module does not decompress responses for us. Request an
+    // uncompressed body so JSON/HTML parsing sees the real storefront payload.
+    "accept-encoding": "identity",
+  };
+  // Ask for only the document prefix when inspecting storefront HTML. Some
+  // storefronts ignore Range, so the streaming byte cap remains authoritative.
+  if (range) headers.range = `bytes=0-${maxBytes - 1}`;
+  return headers;
+}
+
+// Some CDNs compress even when the client asked for identity. Decode the known
+// encodings with a bounded output so a compressed body is never parsed as
+// UTF-8 text (which made valid Shopify stores fail verification).
+export function decodePublicResponseBody(buffer, encoding, maxBytes = 1024 * 1024) {
+  const normalized = String(encoding || "identity").toLowerCase().trim();
+  if (normalized === "identity") return buffer.toString("utf8");
+  const decompress = {
+    gzip: zlib.gunzipSync,
+    deflate: zlib.inflateSync,
+    br: zlib.brotliDecompressSync,
+  }[normalized];
+  if (!decompress) return null;
+  try {
+    return decompress(buffer, { maxOutputLength: maxBytes * 4 }).toString("utf8");
+  } catch {
+    return null;
+  }
+}
+
 function requestPinned(url, pinnedAddress, accept = "application/json", requestOptions = {}) {
   return new Promise((resolve, reject) => {
     const maxBytes = Math.min(
       Number.isInteger(requestOptions.maxBytes) ? requestOptions.maxBytes : 1024 * 1024,
       1024 * 1024,
     );
-    const headers = {
-      accept,
-      "user-agent": "AlertiStoreVerifier/1.0 (+https://atherva-automations.vercel.app)",
-    };
-    // Ask for only the document prefix when inspecting storefront HTML. Some
-    // storefronts ignore Range, so the streaming byte cap remains authoritative.
-    if (requestOptions.range) headers.range = `bytes=0-${maxBytes - 1}`;
+    const headers = publicRequestHeaders(accept, { maxBytes, range: requestOptions.range });
 
     const request = https.request(url, {
       method: "GET",
@@ -78,10 +106,17 @@ function requestPinned(url, pinnedAddress, accept = "application/json", requestO
       const finish = truncated => {
         if (settled) return;
         settled = true;
+        const body = decodePublicResponseBody(Buffer.concat(chunks), response.headers["content-encoding"], maxBytes);
+        if (body === null) {
+          // A truncated compressed stream cannot be decoded; treat it as an
+          // oversized response so callers retry with a smaller bounded read.
+          reject(new Error(truncated ? "response_too_large" : "unsupported_content_encoding"));
+          return;
+        }
         resolve({
           statusCode: response.statusCode || 0,
           headers: response.headers,
-          body: Buffer.concat(chunks).toString("utf8"),
+          body,
           truncated,
         });
       };
@@ -164,6 +199,7 @@ export function classifyVerificationFailure(error) {
   const code = String(error?.code || error?.cause?.code || "");
   if (message === "request_timeout" || ["ETIMEDOUT", "ESOCKETTIMEDOUT", "ECONNABORTED"].includes(code)) return "timeout";
   if (message === "response_too_large") return "response_too_large";
+  if (message === "unsupported_content_encoding") return "unsupported_content_encoding";
   if (message === "unsafe_address") return "unsafe_address";
   if (message === "unsafe_redirect") return "unsafe_redirect";
   if (message === "redirect_limit") return "redirect_limit";
@@ -261,9 +297,9 @@ export async function verifyShopifyStorefront(storeUrl, options = {}) {
     if ([200, 206].includes(homepage.statusCode) &&
         !hasShopifyHtmlSignals(homepage.body) &&
         !hasShopifyResponseSignals(homepage.headers)) {
-      const catalogueDiagnostic = catalogueResponse.statusCode === 200
-        ? "catalogue_invalid_response"
-        : withPhase("catalogue", httpDiagnostic(catalogueResponse));
+      // Keep the catalogue HTTP status in the diagnostic even for a 200 whose
+      // body was not an identifiable Shopify catalogue.
+      const catalogueDiagnostic = withPhase("catalogue", httpDiagnostic(catalogueResponse));
       const homepageType = String(homepage.headers["content-type"] || "").toLowerCase().includes("html")
         ? "html" : "non_html";
       return {

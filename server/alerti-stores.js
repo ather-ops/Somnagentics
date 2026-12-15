@@ -1,9 +1,14 @@
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import pg from "pg";
 import { getAlertiWorkspaceId, isAlertiSameOrigin } from "./alerti-auth.js";
 import { verifyShopifyStorefront } from "./alerti-store-verification.js";
 import { discoverAndSaveProducts } from "./alerti-catalogue.js";
 import { cleanPublicStorefrontUrl } from "./alerti-url-guard.js";
+import { createAlertiEmailSender, isValidReportEmail } from "./alerti-email.js";
+
+// Kept as a named export here because existing callers/tests import it from
+// this module. The validation itself lives with the shared email delivery code.
+export { isValidReportEmail };
 
 function getPool() {
   globalThis.__alertiStoresPool ||= new pg.Pool({
@@ -19,22 +24,22 @@ function send(res, status, body) {
   return res.status(status).json(body);
 }
 
-export function isValidReportEmail(email) {
-  return typeof email === "string" && email.length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
 export function isValidDailyReportTime(value) {
   return typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
-async function sendSetupEmail({ to, stores, verifiedCount }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ALERTI_FROM_EMAIL;
-  if (!apiKey || !from) {
-    return { sent: false, message: "Email delivery is not configured yet. Add RESEND_API_KEY and ALERTI_FROM_EMAIL in Vercel." };
-  }
+// One verification email per workspace/store/recipient/day (or per verify-all
+// run/day). Resend returns the original response for a repeated key instead of
+// sending a second message, which also makes browser retries safe. Hash the
+// address so no recipient data is sent in the provider's idempotency header.
+function setupEmailKey(workspaceId, scope, recipient, date = new Date().toISOString().slice(0, 10)) {
+  const recipientHash = createHash("sha256")
+    .update(String(recipient).trim().toLowerCase())
+    .digest("hex").slice(0, 16);
+  return `alerti-setup-${workspaceId}-${scope}-${recipientHash}-${date}`;
+}
 
+async function sendSetupEmail({ to, stores, verifiedCount, idempotencyKey, sendEmail }) {
   const allVerified = verifiedCount === stores.length;
   const subject = allVerified
     ? "Alerti: competitor store setup successful"
@@ -54,31 +59,32 @@ async function sendSetupEmail({ to, stores, verifiedCount }) {
     "This email was sent because you added this address as your Alerti report recipient.",
   ].join("\n");
 
-  try {
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ from, to: [to], subject, text }),
-      signal: AbortSignal.timeout(10000),
-    });
-    if (!response.ok) {
-      return { sent: false, message: "Email provider rejected the message. Check the Resend sender configuration." };
-    }
-    return { sent: true, message: "Setup email sent." };
-  } catch {
-    return { sent: false, message: "Email provider could not be reached. Store verification results were saved." };
-  }
+  const result = await sendEmail({ to, subject, text, idempotencyKey });
+  return {
+    sent: result.ok,
+    message: result.ok
+      ? "Verification email accepted by the email provider."
+      : `No verification email was confirmed. ${result.message} Store verification results were saved.`,
+  };
 }
 
 function normalizeStoreUrl(value) {
   return cleanPublicStorefrontUrl(value);
 }
 
-async function verifyAndSaveStore(client, workspaceId, store) {
-  const verification = await verifyShopifyStorefront(store.store_url);
+async function verifyAndSaveStore(client, workspaceId, store, verifyFn) {
+  let verification;
+  try {
+    verification = await verifyFn(store.store_url);
+  } catch {
+    // An unexpected verifier failure must not be reported as a successful save.
+    console.error("Alerti store verification failed: stage=verify reason=unexpected_error");
+    throw new Error("store_verification_failed");
+  }
+  if (!verification || typeof verification.verified !== "boolean") {
+    console.error("Alerti store verification failed: stage=verify reason=invalid_result");
+    throw new Error("store_verification_failed");
+  }
   const updated = await client.query(
     `UPDATE public.alerti_competitors
         SET platform = $1,
@@ -92,10 +98,36 @@ async function verifyAndSaveStore(client, workspaceId, store) {
                 verified_at, last_verification_at, verification_error`,
     [verification.platform, verification.verified ? "active" : "error", verification.verified, verification.error, store.id, workspaceId],
   );
+  if (!updated.rowCount || !updated.rows[0]) {
+    console.error("Alerti store verification failed: stage=persist reason=store_not_updated");
+    throw new Error("store_verification_not_persisted");
+  }
+  if (!verification.verified) {
+    // Diagnostic codes only; never log the storefront URL, address or body.
+    const diagnostic = String(verification.error || "unknown")
+      .replace(/[^a-z0-9_]/gi, "_").slice(0, 200);
+    console.error(`Alerti store verification unsuccessful: diagnostic=${diagnostic}`);
+  }
   return updated.rows[0];
 }
 
-export async function handler(req, res) {
+export function createStoresHandler({
+  getPoolFn = getPool,
+  fetchFn = (...args) => fetch(...args),
+  verifyFn = verifyShopifyStorefront,
+  discoverFn = discoverAndSaveProducts,
+  sendEmailFn,
+} = {}) {
+  const deps = {
+    getPoolFn,
+    verifyFn,
+    discoverFn,
+    sendEmail: sendEmailFn || createAlertiEmailSender({ fetchFn }),
+  };
+  return (req, res) => handleRequest(req, res, deps);
+}
+
+async function handleRequest(req, res, deps) {
   res.setHeader("Cache-Control", "no-store, private");
   res.setHeader("Vary", "Cookie, Origin");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -109,7 +141,7 @@ export async function handler(req, res) {
 
   let client;
   try {
-    client = await getPool().connect();
+    client = await deps.getPoolFn().connect();
     const workspaceId = await getAlertiWorkspaceId(req, client);
     if (!workspaceId) return send(res, 401, { error: "Your workspace session has expired. Refresh the page to reopen it." });
 
@@ -249,20 +281,28 @@ export async function handler(req, res) {
       }
       if (!store) return send(res, 500, { error: "The competitor could not be saved. Please retry." });
 
-      const verifiedStore = await verifyAndSaveStore(client, workspaceId, store);
+      const verifiedStore = await verifyAndSaveStore(client, workspaceId, store, deps.verifyFn);
       const verifiedCount = verifiedStore.status === "active" && verifiedStore.platform === "shopify" ? 1 : 0;
-      const emailResult = await sendSetupEmail({ to: email, stores: [verifiedStore], verifiedCount });
+      const emailResult = await sendSetupEmail({
+        to: email,
+        stores: [verifiedStore],
+        verifiedCount,
+        idempotencyKey: setupEmailKey(workspaceId, verifiedStore.id, email),
+        sendEmail: deps.sendEmail,
+      });
       return send(res, 200, {
         ok: true,
-        report_email: savedWorkspace.rows[0].report_email,
-        daily_report_time: savedWorkspace.rows[0].daily_report_time,
-        report_timezone: savedWorkspace.rows[0].report_timezone,
+        report_email: savedWorkspace.rows[0]?.report_email || email,
+        daily_report_time: savedWorkspace.rows[0]?.daily_report_time || dailyReportTime,
+        report_timezone: savedWorkspace.rows[0]?.report_timezone || "Asia/Kolkata",
         store: verifiedStore,
         verified_count: verifiedCount,
         total_count: 1,
         email_sent: emailResult.sent,
         email_message: emailResult.message,
-        message: verifiedCount === 1 ? "Competitor verified and setup email sent." : "Competitor checked. Review the verification result below.",
+        message: verifiedCount === 1
+          ? "Competitor verified as an accessible Shopify store."
+          : "Competitor could not be verified. Review the verification result below.",
       });
     }
 
@@ -283,7 +323,7 @@ export async function handler(req, res) {
         return send(res, 409, { error: "Verify this competitor as an accessible Shopify store before discovering products." });
       }
 
-      const discovery = await discoverAndSaveProducts(client, { workspaceId, competitor });
+      const discovery = await deps.discoverFn(client, { workspaceId, competitor });
       if (!discovery.ok) {
         const catalogueStatus = discovery.error === "catalogue_access_denied" ||
           discovery.error === "catalogue_unsafe_destination" ? "blocked"
@@ -331,7 +371,9 @@ export async function handler(req, res) {
       if (!saved.rowCount) {
         return send(res, 409, { error: "Your Alerti workspace could not be found. Refresh the page to reopen it." });
       }
-      return send(res, 200, { ok: true, report_email: saved.rows[0].report_email, message: "Report recipient saved to this private workspace." });
+      // Use the validated, normalized address rather than trusting a RETURNING
+      // row that a driver/database may omit.
+      return send(res, 200, { ok: true, report_email: email, message: "Report recipient saved to this private workspace." });
     }
 
     if (req.method === "POST" && req.body?.action === "verify-all") {
@@ -356,7 +398,7 @@ export async function handler(req, res) {
 
       const verifiedStores = [];
       for (const store of result.rows) {
-        verifiedStores.push(await verifyAndSaveStore(client, workspaceId, store));
+        verifiedStores.push(await verifyAndSaveStore(client, workspaceId, store, deps.verifyFn));
       }
       const verifiedCount = verifiedStores.filter(store =>
         store.status === "active" && store.platform === "shopify"
@@ -365,6 +407,8 @@ export async function handler(req, res) {
         to: recipient,
         stores: verifiedStores,
         verifiedCount,
+        idempotencyKey: setupEmailKey(workspaceId, "all", recipient),
+        sendEmail: deps.sendEmail,
       });
       return send(res, 200, {
         ok: true,
@@ -408,9 +452,15 @@ export async function handler(req, res) {
     if (!deleted.rowCount) return send(res, 404, { error: "Store not found in this workspace." });
     return send(res, 200, { ok: true, deleted: id });
   } catch (error) {
-    console.error(`Alerti stores request failed: code=${error?.code || "unknown"}`);
+    // Log only stable diagnostic codes; no storefront URLs, emails or DB text.
+    const reason = error?.message === "store_verification_failed" ? "verification_failed"
+      : error?.message === "store_verification_not_persisted" ? "verification_not_persisted"
+      : "unexpected_error";
+    console.error(`Alerti stores request failed: stage=handler reason=${reason} code=${error?.code || "unknown"}`);
     return send(res, 503, { error: "Unable to access competitor stores right now." });
   } finally {
     client?.release();
   }
 }
+
+export const handler = createStoresHandler();
