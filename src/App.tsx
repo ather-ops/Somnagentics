@@ -11,7 +11,6 @@ import RecipientsPage from "./alerti/RecipientsPage";
 import AlertsPage from "./alerti/AlertsPage";
 import MonitoringSchedulePage from "./alerti/MonitoringSchedulePage";
 import SettingsPage from "./alerti/SettingsPage";
-import AlertiIsland from "./alerti/AlertiIsland";
 import AtlasLanding from "./atlas/AtlasLanding";
 import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
 import "./atlas/atlas.css";
@@ -39,6 +38,7 @@ import "./edge-lighting.css";
 import "./handhold-direction.css";
 import "./alerti/topic-pages.css";
 import "./alerti/landing.css";
+import "./alerti/craft-reference.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
@@ -103,5 +103,5 @@ function SiteRoutes() {
 }
 
 export default function App() {
-  return <BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /><AlertiIsland /></BrowserRouter>;
+  return <BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /></BrowserRouter>;
 }

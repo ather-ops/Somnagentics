@@ -79,9 +79,9 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   if (!q) return { text: "Ask me about our services, project presentations, delivery times or service terms." };
 
   if (/alerti|alertia|first product|competitor monitor|shopify.*(monitor|track)|telegram.*(alert|notification)/.test(q)) {
-    let text = "Alerti Intelligence is Atherva's first product, in development. It aims to monitor changes in publicly accessible Shopify product catalogs, including price changes, new products and stock availability, with scheduled checks, summaries and planned notifications including email and Telegram. It is not yet launched.";
-    if (/price|cost|launch|when|available|ready|access/.test(q)) text = "Alerti Intelligence is in development. A launch date, pricing and feature availability have not been announced. Contact the team to ask about the project.";
-    else if (/how|feature|what|track|monitor|telegram/.test(q)) text = "Alerti aims to monitor public Shopify product catalogs for price changes, new products and stock changes. Planned workflows include scheduled monitoring, concise change summaries and planned email and Telegram notifications. These are planned capabilities, not a live-service guarantee.";
+    let text = "Alerti Intelligence is Atherva's first product, live in beta. It helps monitor accessible public Shopify product catalogs for product, price and stock changes. Monitoring and delivery depend on configuration and availability; Telegram notifications are planned.";
+    if (/price|cost|launch|when|available|ready|access/.test(q)) text = "Alerti Intelligence is live in beta. Pricing and feature availability may vary; contact the team for details.";
+    else if (/how|feature|what|track|monitor|telegram/.test(q)) text = "Alerti monitors accessible public Shopify catalogs in beta. It includes workflows for product and price changes, summaries and email delivery where configured. Telegram notifications are planned; actual access and delivery depend on configuration.";
     return { text, link: { label: "Explore Alerti Intelligence", to: "/alerti" } };
   }
 

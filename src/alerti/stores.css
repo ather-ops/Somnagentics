@@ -55,3 +55,31 @@
 
 .alerti-store-discover{border:1px solid #dce4df;border-radius:8px;background:#edf4ef;color:#365b45;padding:8px 10px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}
 .alerti-store-discover:disabled{opacity:.55;cursor:not-allowed}
+
+/* Competitor workspace — Alerti's soft blue beta direction. */
+.alerti-stores-page { max-width:1160px; color:#1b2e45; }
+.alerti-stores-heading { align-items:center; padding:clamp(24px,4vw,44px); border-radius:22px; background:#e7f2ff; position:relative; overflow:hidden; }
+.alerti-stores-heading::after { content:""; position:absolute; width:250px; height:250px; right:-60px; top:-110px; border-radius:50%; background:#cbdfff; opacity:.65; pointer-events:none; }
+.alerti-stores-heading > * { position:relative; z-index:1; }
+.alerti-stores-heading h1 { margin:14px 0 12px; max-width:570px; font:400 clamp(40px,5vw,64px)/1 "Instrument Serif",Georgia,serif; letter-spacing:-.03em; }
+.alerti-stores-heading h1 em { color:#4778bd; }
+.alerti-stores-heading p { max-width:520px; color:#60758c; font-size:13px; line-height:1.7; }
+.alerti-stores-heading .alerti-overline { color:#5d80a9; font-size:10px; }
+.alerti-stores-heading__summary { flex:none; min-width:182px; display:flex; align-items:center; gap:13px; padding:18px; border-radius:15px; background:#ffffffd9; box-shadow:0 10px 30px #3c6a9c12; }
+.alerti-stores-heading__symbol { display:grid; place-items:center; width:44px; height:44px; border-radius:13px; background:#e4efff; color:#4777b5; }
+.alerti-stores-heading__summary small { display:block; color:#90a0b2; font-size:8px; font-weight:700; letter-spacing:.09em; }
+.alerti-stores-heading__summary strong { display:block; margin-top:4px; font-size:23px; line-height:1; color:#283d59; }.alerti-stores-heading__summary strong span { color:#9caabd; font-size:13px; font-weight:500; }
+.alerti-stores-heading__summary p { margin:5px 0 0; font-size:10px; }
+.alerti-stores-panel { padding:clamp(22px,3vw,34px); border-color:#e3eaf2; border-radius:20px; box-shadow:0 12px 34px #1c46700a; }
+.alerti-stores-panel h2,.alerti-stores-list-heading h2 { color:#1c3049; font:400 29px/1.1 "Instrument Serif",Georgia,serif; }
+.alerti-stores-panel p,.alerti-stores-list-heading p { color:#76899b; }
+.alerti-stores-icon,.alerti-store-row__icon { background:#e9f2ff; color:#4675b2; }
+.alerti-store-form label { color:#455c73; margin-top:15px; font-size:11px; font-weight:700; }
+.alerti-store-form input { border-color:#dbe5ee; background:#fbfdff; color:#203750; }
+.alerti-store-form input:focus { border-color:#7ba6dd; box-shadow:0 0 0 3px #78a8e329; }
+.alerti-store-form button { background:#1b4d96; color:#fff; }.alerti-store-form button:hover:not(:disabled) { background:#163b75; }
+.alerti-store-form small { color:#8293a3; line-height:1.6; }
+.alerti-stores-list-heading { margin-top:42px; }.alerti-stores-list-heading button { background:#edf4fd; color:#426795; }
+.alerti-stores-empty { min-height:180px; align-content:center; border-color:#dce8f3; background:#f8fbff; color:#8393a3; }.alerti-stores-empty > svg { color:#77a1d4; }.alerti-stores-empty h3 { color:#2b425c; }
+.alerti-stores-list { border-color:#e3eaf2; border-radius:18px; }.alerti-store-row { border-color:#edf2f7; padding:18px; }.alerti-store-row__details a { color:#6484a7; }.alerti-store-row__details small { color:#8b9aab; }.alerti-store-status { border-color:#d8e7f7; color:#5276a0; background:#f5f9ff; }.alerti-store-discover { border-color:#d8e7f7; background:#edf5ff; color:#345e94; }.alerti-store-remove { border-color:#e9eef4; }.alerti-stores-footnote { color:#8293a3; }
+@media(max-width:640px) { .alerti-stores-heading { gap:22px; }.alerti-stores-heading__summary { min-width:0; width:100%; }.alerti-store-form__schedule input { flex:initial; width:100%; }.alerti-stores-page { padding:24px 16px; } }

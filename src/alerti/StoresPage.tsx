@@ -137,11 +137,11 @@ export default function StoresPage() {
 
   return <section className="alerti-stores-page">
     <div className="alerti-stores-heading">
-      <div><span className="alerti-overline">COMPETITOR MONITORING</span><h1>Stores<span>.</span></h1><p>Add a public Shopify competitor and receive its verification result by email.</p></div>
-      <span className="alerti-stores-count">{stores.length} / 10 stores</span>
+      <div><span className="alerti-overline">ALERTI BETA · COMPETITOR MONITORING</span><h1>Know your <em>competition.</em></h1><p>Bring your public Shopify competitors together, check storefront access and explore their catalogs in one place.</p></div>
+      <div className="alerti-stores-heading__summary"><span className="alerti-stores-heading__symbol"><Icon name="box" size={21} /></span><div><small>YOUR WORKSPACE</small><strong>{loading || error ? "—" : stores.length} <span>/ 10</span></strong><p>competitors added</p></div></div>
     </div>
     <div className="alerti-stores-panel">
-      <div className="alerti-stores-panel__intro"><span className="alerti-stores-icon"><Icon name="plus" size={19} /></span><div><h2>Set up a competitor</h2><p>Enter your email and the competitor's public website. Alerti saves both, checks the storefront, and emails you the result.</p></div></div>
+      <div className="alerti-stores-panel__intro"><span className="alerti-stores-icon"><Icon name="plus" size={19} /></span><div><h2>Set up a competitor</h2><p>Enter a public storefront and your email. Alerti checks the store and attempts to send a confirmation when email delivery is configured.</p></div></div>
       <form className="alerti-store-form" onSubmit={setupAndVerify}>
         <label htmlFor="alerti-report-email">Your email address</label>
         <div className="alerti-store-form__row">
@@ -156,13 +156,13 @@ export default function StoresPage() {
           <input id="alerti-daily-report-time" type="time" value={dailyReportTime} onChange={event => setDailyReportTime(event.target.value)} required />
           <button type="submit" disabled={settingUp || stores.length >= 10}>{settingUp ? "Saving & verifying..." : "Verify & send email"} <Icon name="arrow" size={15} /></button>
         </div>
-        <small>Your selected time is saved with this workspace. Daily report delivery will activate when monitoring automation is connected. Timezone: Asia/Kolkata (IST). Maximum 10 competitors per beta workspace.</small>
+        <small>Your selected time is saved to this workspace in Asia/Kolkata (IST). Report delivery depends on monitoring and email configuration. Maximum 10 competitors per beta workspace.</small>
       </form>
     </div>
     {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
     {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
-    <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{verifiedCount} of {stores.length} stores verified.</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
-    {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :
+    <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{loading || error ? "Verification status unavailable." : `${verifiedCount} of ${stores.length} stores verified.`}</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
+    {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : error && stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="info" size={25} /><h3>Couldn’t load competitors</h3><p>Check your connection and try refresh. Your list may still be available in your workspace.</p></div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :
       <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small>{verificationHelpText(store) && <small className="alerti-store-diagnostic">{verificationHelpText(store)}</small>}</div><span className="alerti-store-status">{statusLabel(store)}</span>{store.status === "active" && store.platform === "shopify" && <button type="button" className="alerti-store-discover" onClick={() => void discoverProducts(store)} disabled={discovering === store.id}>{discovering === store.id ? "Discovering..." : "Discover products"}</button>}<button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id || discovering === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
     <p className="alerti-stores-footnote"><Icon name="info" size={14} /> Alerti checks publicly accessible storefront signals. Verification does not guarantee product catalogue access.</p>
   </section>;
