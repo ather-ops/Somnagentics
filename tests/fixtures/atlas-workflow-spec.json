@@ -1,0 +1,414 @@
+{
+  "source": "Written Atlas task brief. Exact source-workflow Code node parity is pending the missing export.",
+  "greenhouse": {
+    "input": {
+      "id": 101,
+      "title": "Data Analyst Intern",
+      "absolute_url": "https://boards.greenhouse.io/northwind/jobs/101",
+      "updated_at": "2026-12-14T08:30:00.000Z",
+      "location": {
+        "name": "Bengaluru"
+      },
+      "content": "<p>Work with <strong>Python</strong>, SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.</p>"
+    },
+    "source": {
+      "kind": "greenhouse",
+      "token": "northwind",
+      "company": "Northwind Labs"
+    },
+    "expected": {
+      "job_id": "d282f90b8c9717b2df1845ae2b8ea99a",
+      "source": "greenhouse",
+      "source_job_id": "101",
+      "company": "Northwind Labs",
+      "title": "Data Analyst Intern",
+      "location": "Bengaluru",
+      "url": "https://boards.greenhouse.io/northwind/jobs/101",
+      "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+      "posted_at": "2026-12-14T08:30:00.000Z",
+      "employment_type": "internship",
+      "seniority": "entry",
+      "is_remote": false,
+      "verification": "source_confirmed",
+      "status": "open",
+      "first_seen_at": null,
+      "last_seen_at": null,
+      "missed_refreshes": 0,
+      "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+      "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+    }
+  },
+  "lever": {
+    "input": {
+      "id": "lever-202",
+      "text": "Frontend Developer",
+      "hostedUrl": "https://jobs.lever.co/brightlane/lever-202",
+      "categories": {
+        "location": "Remote, India",
+        "commitment": "Contract"
+      },
+      "descriptionPlain": "Build accessible React and TypeScript interfaces. The role is fully remote and includes code review, testing and documentation. The description includes enough text to pass the minimum length filter.",
+      "createdAt": 1765699200000
+    },
+    "source": {
+      "kind": "lever",
+      "token": "brightlane",
+      "company": "Brightlane"
+    },
+    "expected": {
+      "job_id": "253c5df55328fdc401a16e84db9045dd",
+      "source": "lever",
+      "source_job_id": "lever-202",
+      "company": "Brightlane",
+      "title": "Frontend Developer",
+      "location": "Remote, India",
+      "url": "https://jobs.lever.co/brightlane/lever-202",
+      "description": "Build accessible React and TypeScript interfaces. The role is fully remote and includes code review, testing and documentation. The description includes enough text to pass the minimum length filter.",
+      "posted_at": "2025-12-14T08:00:00.000Z",
+      "employment_type": "contract",
+      "seniority": "entry",
+      "is_remote": true,
+      "verification": "source_confirmed",
+      "status": "open",
+      "first_seen_at": null,
+      "last_seen_at": null,
+      "missed_refreshes": 0,
+      "dedupe_key": "brightlane|frontend developer|remote india",
+      "content_hash": "0fc0e4e25dbdb725e4cff4e2dc4b18e16bc6f4c2605bfebdb8b1ab71ea21982e"
+    }
+  },
+  "dedupe": {
+    "input": [
+      {
+        "job_id": "d282f90b8c9717b2df1845ae2b8ea99a",
+        "source": "greenhouse",
+        "source_job_id": "101",
+        "company": "Northwind Labs",
+        "title": "Data Analyst Intern",
+        "location": "Bengaluru",
+        "url": "https://boards.greenhouse.io/northwind/jobs/101",
+        "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+        "posted_at": "2026-12-14T08:30:00.000Z",
+        "employment_type": "internship",
+        "seniority": "entry",
+        "is_remote": false,
+        "verification": "source_confirmed",
+        "status": "open",
+        "first_seen_at": null,
+        "last_seen_at": null,
+        "missed_refreshes": 0,
+        "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+        "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+      },
+      {
+        "job_id": "dup1",
+        "source": "lever",
+        "source_job_id": "duplicate-record",
+        "company": "Northwind Labs",
+        "title": "Data Analyst Intern",
+        "location": "Bengaluru",
+        "url": "https://boards.greenhouse.io/northwind/jobs/101",
+        "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+        "posted_at": "2026-12-14T08:30:00.000Z",
+        "employment_type": "internship",
+        "seniority": "entry",
+        "is_remote": false,
+        "verification": "source_confirmed",
+        "status": "open",
+        "first_seen_at": null,
+        "last_seen_at": null,
+        "missed_refreshes": 0,
+        "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+        "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+      },
+      {
+        "job_id": "scam1",
+        "company": "Unknown Partner",
+        "title": "Operations Assistant",
+        "location": "Remote",
+        "url": "https://example.com/job",
+        "description": "Pay a registration fee and contact us on WhatsApp. No interview is required. The posting asks for bank details and an upfront payment before any work begins.",
+        "employment_type": "full-time",
+        "seniority": "entry",
+        "is_remote": true,
+        "verification": "needs_review",
+        "status": "open"
+      },
+      {
+        "job_id": "253c5df55328fdc401a16e84db9045dd",
+        "source": "lever",
+        "source_job_id": "lever-202",
+        "company": "Brightlane",
+        "title": "Frontend Developer",
+        "location": "Remote, India",
+        "url": "https://jobs.lever.co/brightlane/lever-202",
+        "description": "Build accessible React and TypeScript interfaces. The role is fully remote and includes code review, testing and documentation. The description includes enough text to pass the minimum length filter.",
+        "posted_at": "2025-12-14T08:00:00.000Z",
+        "employment_type": "contract",
+        "seniority": "entry",
+        "is_remote": true,
+        "verification": "source_confirmed",
+        "status": "open",
+        "first_seen_at": null,
+        "last_seen_at": null,
+        "missed_refreshes": 0,
+        "dedupe_key": "brightlane|frontend developer|remote india",
+        "content_hash": "0fc0e4e25dbdb725e4cff4e2dc4b18e16bc6f4c2605bfebdb8b1ab71ea21982e"
+      },
+      {
+        "job_id": "unverified1",
+        "company": "Ledger Works",
+        "title": "Finance Analyst",
+        "location": "Pune",
+        "url": "https://example.com/jobs/1",
+        "description": "Prepare financial models, reconcile accounts and support monthly reporting. The role includes spreadsheet analysis and documented review steps for a small operations team.",
+        "employment_type": "full-time",
+        "seniority": "entry",
+        "is_remote": false,
+        "verification": "needs_review",
+        "status": "open"
+      }
+    ],
+    "expected": {
+      "accepted": [
+        {
+          "job_id": "d282f90b8c9717b2df1845ae2b8ea99a",
+          "verification": "source_confirmed"
+        },
+        {
+          "job_id": "253c5df55328fdc401a16e84db9045dd",
+          "verification": "source_confirmed"
+        },
+        {
+          "job_id": "unverified1",
+          "verification": "needs_review"
+        }
+      ],
+      "duplicates": [
+        "dup1"
+      ],
+      "suspicious": [
+        "scam1"
+      ]
+    }
+  },
+  "match": {
+    "input": {
+      "jobs": [
+        {
+          "job_id": "d282f90b8c9717b2df1845ae2b8ea99a",
+          "source": "greenhouse",
+          "source_job_id": "101",
+          "company": "Northwind Labs",
+          "title": "Data Analyst Intern",
+          "location": "Bengaluru",
+          "url": "https://boards.greenhouse.io/northwind/jobs/101",
+          "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+          "posted_at": "2026-12-14T08:30:00.000Z",
+          "employment_type": "internship",
+          "seniority": "entry",
+          "is_remote": false,
+          "verification": "source_confirmed",
+          "status": "open",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+          "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+        },
+        {
+          "job_id": "253c5df55328fdc401a16e84db9045dd",
+          "source": "lever",
+          "source_job_id": "lever-202",
+          "company": "Brightlane",
+          "title": "Frontend Developer",
+          "location": "Remote, India",
+          "url": "https://jobs.lever.co/brightlane/lever-202",
+          "description": "Build accessible React and TypeScript interfaces. The role is fully remote and includes code review, testing and documentation. The description includes enough text to pass the minimum length filter.",
+          "posted_at": "2025-12-14T08:00:00.000Z",
+          "employment_type": "contract",
+          "seniority": "entry",
+          "is_remote": true,
+          "verification": "source_confirmed",
+          "status": "open",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "brightlane|frontend developer|remote india",
+          "content_hash": "0fc0e4e25dbdb725e4cff4e2dc4b18e16bc6f4c2605bfebdb8b1ab71ea21982e"
+        },
+        {
+          "job_id": "unverified1",
+          "company": "Ledger Works",
+          "title": "Finance Analyst",
+          "location": "Pune",
+          "url": "https://example.com/jobs/1",
+          "description": "Prepare financial models, reconcile accounts and support monthly reporting. The role includes spreadsheet analysis and documented review steps for a small operations team.",
+          "employment_type": "full-time",
+          "seniority": "entry",
+          "is_remote": false,
+          "verification": "needs_review",
+          "status": "open"
+        },
+        {
+          "job_id": "senior1",
+          "source": "greenhouse",
+          "source_job_id": "101",
+          "company": "Northwind Labs",
+          "title": "Senior Data Engineer",
+          "location": "Bengaluru",
+          "url": "https://boards.greenhouse.io/northwind/jobs/101",
+          "description": "Use Python and SQL to prepare clear reports for a small team. The work includes documented review steps, scheduled check-ins and enough detail to satisfy the minimum description filter.",
+          "posted_at": "2026-12-14T08:30:00.000Z",
+          "employment_type": "internship",
+          "seniority": "senior",
+          "is_remote": false,
+          "verification": "source_confirmed",
+          "status": "open",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+          "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+        },
+        {
+          "job_id": "empty1",
+          "source": "greenhouse",
+          "source_job_id": "101",
+          "company": "Northwind Labs",
+          "title": "Data Analyst Intern",
+          "location": "Bengaluru",
+          "url": "https://boards.greenhouse.io/northwind/jobs/101",
+          "description": "",
+          "posted_at": "2026-12-14T08:30:00.000Z",
+          "employment_type": "internship",
+          "seniority": "entry",
+          "is_remote": false,
+          "verification": "source_confirmed",
+          "status": "open",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+          "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+        },
+        {
+          "job_id": "nolocation1",
+          "source": "greenhouse",
+          "source_job_id": "101",
+          "company": "Northwind Labs",
+          "title": "Data Analyst Intern",
+          "location": "",
+          "url": "https://boards.greenhouse.io/northwind/jobs/101",
+          "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+          "posted_at": "2026-12-14T08:30:00.000Z",
+          "employment_type": "internship",
+          "seniority": "entry",
+          "is_remote": false,
+          "verification": "source_confirmed",
+          "status": "open",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+          "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+        },
+        {
+          "job_id": "closed1",
+          "source": "greenhouse",
+          "source_job_id": "101",
+          "company": "Northwind Labs",
+          "title": "Data Analyst Intern",
+          "location": "Bengaluru",
+          "url": "https://boards.greenhouse.io/northwind/jobs/101",
+          "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+          "posted_at": "2026-12-14T08:30:00.000Z",
+          "employment_type": "internship",
+          "seniority": "entry",
+          "is_remote": false,
+          "verification": "source_confirmed",
+          "status": "closed",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+          "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+        },
+        {
+          "job_id": "sent1",
+          "source": "greenhouse",
+          "source_job_id": "101",
+          "company": "Northwind Labs",
+          "title": "Data Analyst Intern",
+          "location": "Bengaluru",
+          "url": "https://boards.greenhouse.io/northwind/jobs/101",
+          "description": "Work with Python , SQL and Pandas on reporting. This is a paid internship with structured mentoring and a clear interview process. The description includes enough text to pass the minimum length filter.",
+          "posted_at": "2026-12-14T08:30:00.000Z",
+          "employment_type": "internship",
+          "seniority": "entry",
+          "is_remote": false,
+          "verification": "source_confirmed",
+          "status": "open",
+          "first_seen_at": null,
+          "last_seen_at": null,
+          "missed_refreshes": 0,
+          "dedupe_key": "northwind labs|data analyst intern|bengaluru",
+          "content_hash": "7322524b5e076d420c5cd5e8193fb057c7531fd1105e9ec900fbd1af1b7bd733"
+        }
+      ],
+      "profile": {
+        "skills": [
+          "python",
+          "sql",
+          "pandas",
+          "react",
+          "typescript"
+        ],
+        "roles": [
+          "Data Analyst",
+          "Frontend Developer"
+        ],
+        "locations": [
+          "Bengaluru"
+        ],
+        "employmentType": "Any",
+        "remoteOk": true,
+        "level": "Student / Fresher",
+        "threshold": 70,
+        "experience_years": 0
+      },
+      "options": {
+        "sentJobIds": [
+          "sent1"
+        ],
+        "threshold": 70,
+        "cap": 10
+      }
+    },
+    "expected": [
+      {
+        "job_id": "d282f90b8c9717b2df1845ae2b8ea99a",
+        "score": 100,
+        "status_label": "Strong match",
+        "matching_skills": [
+          "python",
+          "sql",
+          "pandas"
+        ],
+        "missing_skills": []
+      },
+      {
+        "job_id": "253c5df55328fdc401a16e84db9045dd",
+        "score": 85,
+        "status_label": "Strong match",
+        "matching_skills": [
+          "typescript",
+          "react"
+        ],
+        "missing_skills": [
+          "testing"
+        ]
+      }
+    ]
+  }
+}
