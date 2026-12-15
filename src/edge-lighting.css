@@ -930,9 +930,10 @@
 /* One quiet, continuously moving line for product announcements. */
 .product-ticker { display:flex; align-items:center; gap:16px; width:min(calc(100% - 104px),1200px); margin:0 auto 20px; padding:8px 12px 8px 18px; border:1px solid #dce8f5; border-radius:12px; background:#f5f9ff; color:#193658; }
 .product-ticker__label { flex:none; font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#597696; }
-.product-ticker__window { overflow:hidden; min-width:0; flex:1; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
-.product-ticker__track { display:flex; width:max-content; animation:product-ticker-move 24s linear infinite; }
-.product-ticker__group { display:flex; align-items:center; flex:none; }
+.product-ticker__window { overflow:hidden; min-width:0; flex:1; scrollbar-width:none; -ms-overflow-style:none; mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent); }
+.product-ticker__window::-webkit-scrollbar { display:none; }
+.product-ticker__track { display:flex; width:max-content; min-width:200%; animation:product-ticker-move 24s linear infinite; }
+.product-ticker__group { display:flex; align-items:center; justify-content:space-around; flex:1 0 50%; }
 .product-ticker__item { display:flex; align-items:center; gap:9px; padding:4px 28px; white-space:nowrap; color:inherit; font-size:13px; }
 .product-ticker__item img { width:30px; height:30px; object-fit:contain; }
 .product-ticker__item span { font-size:10px; font-weight:700; color:#765e91; background:#eee8f7; padding:4px 7px; border-radius:20px; }
@@ -949,4 +950,4 @@
 [data-theme="dark"] .product-ticker { background:#172e49; border-color:#3a5a7e; color:#f0f6ff; }
 [data-theme="dark"] .product-ticker__label { color:#bed5ef; }
 @media (max-width:700px) { .product-ticker { width:calc(100% - 36px); gap:5px; padding-left:10px; } .product-ticker__label { font-size:9px; } .product-ticker__item { padding:4px 18px; } }
-@media (prefers-reduced-motion:reduce) { .product-ticker__window { overflow-x:auto; mask-image:none; } .product-ticker__track { animation:none; } .product-ticker__group[aria-hidden="true"] { display:none; } }
+@media (prefers-reduced-motion:reduce) { .product-ticker__window { overflow:visible; mask-image:none; } .product-ticker__track { animation:none; width:100%; min-width:0; } .product-ticker__group { flex:1; flex-wrap:wrap; justify-content:flex-start; } .product-ticker__item { padding:4px 10px; } .product-ticker__group[aria-hidden="true"] { display:none; } }
