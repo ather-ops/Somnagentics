@@ -209,7 +209,6 @@ export default function Layout() {
         </header>
 
         <Marketify />
-        <ProductAnnouncements />
         <AlertiIntro />
 
         <main id="main" tabIndex={-1}>
@@ -342,27 +341,6 @@ export function StatusPill({ status }: { status: "live" | "soon" }) {
   );
 }
 
-
-const productAnnouncements = [
-  { name: "Alerti", status: "Live beta", image: "/images/alerti/alerti-mark.png", to: "/alerti" },
-  { name: "Atlas", status: "In development", image: "/images/atlas/atlas-mark.png", to: "/atlas" },
-  { name: "Marketify", status: "In development", image: "/images/marketify-blue-transparent.png", to: "/marketify" },
-];
-
-function ProductAnnouncements() {
-  const [visible, setVisible] = useState(() => { try { return sessionStorage.getItem("product-announcements-dismissed") !== "1"; } catch { return true; } });
-  if (!visible) return null;
-  const dismiss = () => { setVisible(false); try { sessionStorage.setItem("product-announcements-dismissed", "1"); } catch { /* optional storage */ } };
-  return <aside className="product-ticker" aria-label="Product announcements">
-    <span className="product-ticker__label">Our products</span>
-    <div className="product-ticker__window"><div className="product-ticker__track">
-      {[0, 1].map(copy => <div className="product-ticker__group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
-        {productAnnouncements.map(product => <Link key={product.name} to={product.to} tabIndex={copy === 1 ? -1 : undefined} className="product-ticker__item"><img src={product.image} alt="" /><strong>{product.name}</strong><span className={product.status === "Live beta" ? "is-live" : ""}>{product.status}</span><Icon name="arrow" size={13} /></Link>)}
-      </div>)}
-    </div></div>
-    <button type="button" className="product-ticker__close" onClick={dismiss} aria-label="Dismiss product announcements"><Icon name="close" size={17} /></button>
-  </aside>;
-}
 
 function AlertiIntro() {
   const [open, setOpen] = useState(false);

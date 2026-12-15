@@ -22,6 +22,7 @@ import "./alerti/products.css";
 import "./alerti/reports.css";
 import "./alerti/recipients.css";
 import "./alerti/dashboard.css";
+import "./alerti/workspace-theme.css";
 import Home, { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
