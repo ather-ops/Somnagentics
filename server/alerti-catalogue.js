@@ -61,6 +61,7 @@ async function fetchProductList(origin, options) {
       }
       const code = error?.message === "request_timeout" ? "catalogue_timeout"
         : error?.message === "unsafe_address" || error?.message === "unsafe_redirect" ? "catalogue_unsafe_destination"
+        : error?.message === "unsupported_content_encoding" ? "catalogue_unsupported_content_encoding"
         : "catalogue_request_failed";
       return { ok: false, error: code };
     }
@@ -69,6 +70,14 @@ async function fetchProductList(origin, options) {
       return { ok: false, error: response.statusCode === 403 ? "catalogue_access_denied"
         : response.statusCode === 404 ? "catalogue_not_available"
         : `catalogue_http_${response.statusCode}` };
+    }
+    // requestPublicUrl resolves with a bounded prefix (truncated: true) rather
+    // than throwing when a 200 response exceeds the byte guard. Treat that as
+    // an oversized listing so smaller limits and the sitemap fallback can run.
+    // Access-denied responses above are never retried through the sitemap.
+    if (response.truncated) {
+      lastOversizeError = true;
+      continue;
     }
     if (!String(response.headers["content-type"] || "").toLowerCase().includes("json")) {
       return { ok: false, error: "catalogue_invalid_content_type" };
@@ -110,7 +119,7 @@ function sitemapLocations(xml) {
 }
 
 function sameStoreHost(left, right) {
-  const normalize = hostname => hostname.toLowerCase().replace(/^www\\./, "");
+  const normalize = hostname => hostname.toLowerCase().replace(/^www\./, "");
   return normalize(left) === normalize(right);
 }
 

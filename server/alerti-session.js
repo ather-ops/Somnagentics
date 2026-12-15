@@ -70,6 +70,11 @@ function send(res, status, body) {
   return res.status(status).json(body);
 }
 
+function hasRateLimitSecret() {
+  return typeof process.env.RATE_LIMIT_SECRET === "string" &&
+    process.env.RATE_LIMIT_SECRET.length >= 32;
+}
+
 /**
  * Creates or resumes an anonymous Alerti workspace.
  * The client never chooses a workspace ID. It is derived from the validated
@@ -97,13 +102,14 @@ export async function handler(req, res) {
     console.error("Alerti session unavailable: stage=config category=missing_database_url");
     return send(res, 503, { error: "Alerti workspace is not configured yet." });
   }
-  const rateLimitSecret = process.env.RATE_LIMIT_SECRET;
-  if (!rateLimitSecret || rateLimitSecret.length < 32) {
+  const existingToken = readCookie(req.headers.cookie, SESSION_COOKIE);
+  // New workspace creation needs the rate-limit secret; fail fast without
+  // opening a database connection. A returning session is validated against
+  // the database first, so a missing secret cannot lock out existing users.
+  if (!existingToken && !hasRateLimitSecret()) {
     console.error("Alerti session unavailable: stage=config category=missing_or_invalid_rate_limit_secret");
     return send(res, 503, { error: "Alerti workspace is not configured yet." });
   }
-
-  const existingToken = readCookie(req.headers.cookie, SESSION_COOKIE);
   const clientIp = getClientIp(req);
   if (!existingToken && !clientIp) {
     console.error("Alerti session unavailable: stage=client_identity category=missing_client_ip_header");
@@ -145,6 +151,14 @@ export async function handler(req, res) {
       }
     }
 
+    // Only new workspace creation needs the rate-limit secret. An existing
+    // valid session can resume without it, so a missing secret cannot lock
+    // out workspaces that were already created.
+    const rateLimitSecret = process.env.RATE_LIMIT_SECRET;
+    if (!hasRateLimitSecret()) {
+      console.error("Alerti session unavailable: stage=config category=missing_or_invalid_rate_limit_secret");
+      return send(res, 503, { error: "Alerti workspace is not configured yet." });
+    }
     const clientHash = createHmac("sha256", rateLimitSecret).update(clientIp).digest("hex");
 
     stage = "rate_limit";
