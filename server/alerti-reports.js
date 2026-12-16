@@ -1,5 +1,6 @@
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import pg from "pg";
+import { createAlertiEmailSender, isValidReportEmail } from "./alerti-email.js";
 
 const CLAIM_STALE_MINUTES = 30;
 const MAX_EVENTS = 150;
@@ -73,6 +74,15 @@ async function claimDueReport(client) {
                AND active.status = 'processing'
                AND active.claimed_at >= now() - ($1::text || ' minutes')::interval
           )
+          -- A recently failed run backs off so one broken workspace cannot
+          -- occupy the single claim slot on every scheduler invocation.
+          AND NOT EXISTS (
+            SELECT 1 FROM public.alerti_daily_report_runs recent
+             WHERE recent.workspace_id = w.id
+               AND recent.report_date = (now() AT TIME ZONE w.report_timezone)::date
+               AND recent.status = 'failed'
+               AND recent.claimed_at >= now() - ($1::text || ' minutes')::interval
+          )
         ORDER BY w.daily_report_time ASC, w.created_at ASC
         LIMIT 1
         FOR UPDATE OF w SKIP LOCKED`,
@@ -85,10 +95,16 @@ async function claimDueReport(client) {
     }
 
     const workspace = due.rows[0];
+    // pg returns `date` columns as JS Date objects at UTC midnight. Passing one
+    // back makes the driver serialize it in the process timezone, which can
+    // shift the workspace-local calendar date by a day. Use a plain date string.
+    const reportDate = workspace.report_date instanceof Date
+      ? workspace.report_date.toISOString().slice(0, 10)
+      : String(workspace.report_date).slice(0, 10);
     const run = await client.query(
       `INSERT INTO public.alerti_daily_report_runs
          (id, workspace_id, report_date, status, claimed_at)
-       VALUES ($1, $2, $3, 'processing', now())
+       VALUES ($1, $2, $3::date, 'processing', now())
        ON CONFLICT (workspace_id, report_date) DO UPDATE SET
          status = 'processing',
          claimed_at = now(),
@@ -97,9 +113,9 @@ async function claimDueReport(client) {
          error_code = NULL
        WHERE public.alerti_daily_report_runs.status = 'failed'
           OR (public.alerti_daily_report_runs.status = 'processing'
-              AND public.alerti_daily_report_runs.claimed_at < now() - interval '30 minutes')
+              AND public.alerti_daily_report_runs.claimed_at < now() - ($4::text || ' minutes')::interval)
        RETURNING id`,
-      [randomUUID(), workspace.workspace_id, workspace.report_date],
+      [randomUUID(), workspace.workspace_id, reportDate, CLAIM_STALE_MINUTES],
     );
 
     if (!run.rowCount) {
@@ -205,18 +221,21 @@ async function loadReportContext(client, workspaceId) {
   };
 }
 
-async function deliverReport(client, req, fetchFn) {
+async function markRunFailed(client, runId, reason) {
+  await client.query(
+    `UPDATE public.alerti_daily_report_runs
+        SET status = 'failed', error_code = $2
+      WHERE id = $1`,
+    [runId, String(reason || "email_delivery_failed").slice(0, 100)],
+  );
+}
+
+async function deliverReport(client, req, sendEmail) {
   const runId = req.body?.report_run_id;
   const subject = safeSubject(req.body?.subject);
   const text = safeReportText(req.body?.text);
   if (typeof runId !== "string" || !/^[0-9a-f-]{36}$/i.test(runId) || !subject || !text) {
     return { status: 400, body: { error: "A valid report run, subject and report text are required." } };
-  }
-
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ALERTI_FROM_EMAIL;
-  if (!apiKey || !from) {
-    return { status: 503, body: { error: "Email delivery is not configured. Check RESEND_API_KEY and ALERTI_FROM_EMAIL." } };
   }
 
   await client.query("BEGIN");
@@ -242,47 +261,36 @@ async function deliverReport(client, req, fetchFn) {
       await client.query("ROLLBACK");
       return { status: 409, body: { error: "This daily report is not currently claimed." } };
     }
-
-    let response;
-    try {
-      response = await fetchFn("https://api.resend.com/emails", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-          "Idempotency-Key": `alerti-daily-report-${runId}`,
-        },
-        body: JSON.stringify({ from, to: [run.report_email], subject, text }),
-        signal: AbortSignal.timeout(15000),
-      });
-    } catch {
-      await client.query(
-        `UPDATE public.alerti_daily_report_runs
-            SET status = 'failed', error_code = 'email_provider_unreachable'
-          WHERE id = $1`,
-        [runId],
-      );
+    // The destination always comes from the workspace, never from the caller.
+    // Reject an unusable saved recipient instead of asking the provider to send
+    // to an empty address and silently reporting a successful run.
+    const recipient = typeof run.report_email === "string"
+      ? run.report_email.trim().toLowerCase() : "";
+    if (!isValidReportEmail(recipient)) {
+      console.error("Alerti daily report delivery failed: stage=recipient reason=invalid_recipient");
+      await markRunFailed(client, runId, "invalid_recipient");
       await client.query("COMMIT");
-      return { status: 502, body: { error: "Email provider could not be reached. The report can be retried." } };
+      return { status: 502, body: { error: "A valid saved report recipient is required. The report can be retried." } };
     }
 
-    if (!response.ok) {
-      await client.query(
-        `UPDATE public.alerti_daily_report_runs
-            SET status = 'failed', error_code = 'email_provider_rejected'
-          WHERE id = $1`,
-        [runId],
-      );
+    const email = await sendEmail({
+      to: recipient,
+      subject,
+      text,
+      idempotencyKey: `alerti-daily-report-${runId}`,
+    });
+    if (!email.ok) {
+      // Never mark a run sent unless the provider confirmed acceptance with a
+      // message id. The stable idempotency key makes a retry safe. Keep the
+      // provider status in the ledger so a rejected report is diagnosable
+      // from Supabase without exposing addresses or credentials.
+      const errorCode = Number.isInteger(email.status)
+        ? `${email.reason}_${email.status}` : email.reason;
+      console.error(`Alerti daily report delivery failed: stage=email reason=${email.reason}${Number.isInteger(email.status) ? ` status=${email.status}` : ""}`);
+      await markRunFailed(client, runId, errorCode);
       await client.query("COMMIT");
-      return { status: 502, body: { error: "Email provider rejected the report. Check sender configuration." } };
-    }
-
-    let providerMessageId = null;
-    try {
-      const payload = await response.json();
-      providerMessageId = typeof payload?.id === "string" ? payload.id.slice(0, 200) : null;
-    } catch {
-      // A successful provider response still counts as accepted if its optional body is unreadable.
+      const status = email.reason === "not_configured" ? 503 : 502;
+      return { status, body: { error: `${email.message} The report can be retried.` } };
     }
 
     await client.query(
@@ -290,7 +298,7 @@ async function deliverReport(client, req, fetchFn) {
           SET status = 'sent', sent_at = now(), provider_message_id = $2,
               subject = $3, report_text = $4, error_code = NULL
         WHERE id = $1`,
-      [runId, providerMessageId, subject, text],
+      [runId, email.providerMessageId, subject, text],
     );
     await client.query("COMMIT");
     return { status: 200, body: { ok: true, sent: true, report_run_id: runId } };
@@ -363,7 +371,10 @@ export function createReportsHandler({
   getDatabaseUrl = () => process.env.DATABASE_URL,
   fetchFn = (...args) => fetch(...args),
   generateReportFn = generateReportWithGroq,
+  sendEmailFn,
 } = {}) {
+  const sendEmail = sendEmailFn || createAlertiEmailSender({ fetchFn });
+
   return async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Content-Type-Options", "nosniff");
@@ -372,7 +383,12 @@ export function createReportsHandler({
       res.setHeader("Allow", "POST");
       return send(res, 405, { error: "Method not allowed." });
     }
-    if (!authorized(req, getSecret())) return send(res, 401, { error: "Unauthorized scheduler request." });
+    if (!authorized(req, getSecret())) {
+      // A missing/mismatched Vault bearer token silently stops every scheduled
+      // report. Make that configuration failure visible without logging secrets.
+      console.error("Alerti daily report request rejected: stage=auth reason=scheduler_secret_mismatch");
+      return send(res, 401, { error: "Unauthorized scheduler request." });
+    }
     if (!getDatabaseUrl()) return send(res, 503, { error: "Alerti storage is not configured." });
 
     let client;
@@ -387,7 +403,9 @@ export function createReportsHandler({
           const context = await loadReportContext(client, claimed.workspace_id);
           generated = await generateReportFn(context, fetchFn);
         } catch (error) {
-          console.error(`Alerti Groq report generation failed: code=${error?.message || "unknown"}`);
+          const reason = typeof error?.message === "string" && error.message.startsWith("groq_")
+            ? error.message : "unexpected_error";
+          console.error(`Alerti Groq report generation failed: stage=generate reason=${reason}`);
           await client.query(
             `UPDATE public.alerti_daily_report_runs
                 SET status = 'failed', error_code = 'report_generation_failed'
@@ -402,7 +420,10 @@ export function createReportsHandler({
             subject: generated.subject,
             text: generated.text,
           },
-        }, fetchFn);
+        }, sendEmail);
+        if (delivery.status >= 500) {
+          console.error(`Alerti daily report delivery failed: stage=deliver status=${delivery.status}`);
+        }
         return send(res, delivery.status, delivery.body);
       }
       if (action === "claim") {
@@ -413,14 +434,19 @@ export function createReportsHandler({
           ok: true,
           claimed: true,
           report_run_id: claimed.report_run_id,
-          report_date: String(claimed.report_date),
+          report_date: claimed.report_date instanceof Date
+            ? claimed.report_date.toISOString().slice(0, 10)
+            : String(claimed.report_date),
           daily_report_time: claimed.daily_report_time,
           report_timezone: claimed.report_timezone,
           report_context: context,
         });
       }
       if (action === "deliver") {
-        const result = await deliverReport(client, req, fetchFn);
+        const result = await deliverReport(client, req, sendEmail);
+        if (result.status >= 500) {
+          console.error(`Alerti daily report delivery failed: stage=deliver status=${result.status}`);
+        }
         return send(res, result.status, result.body);
       }
       if (action === "release") {
@@ -439,7 +465,7 @@ export function createReportsHandler({
       }
       return send(res, 400, { error: "Unsupported report action." });
     } catch (error) {
-      console.error(`Alerti daily report dispatch failed: code=${error?.code || "unknown"}`);
+      console.error(`Alerti daily report dispatch failed: stage=dispatch code=${error?.code || "unknown"}`);
       return send(res, 503, { error: "Unable to process the daily report right now." });
     } finally {
       client?.release();

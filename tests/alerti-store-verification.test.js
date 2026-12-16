@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { classifyVerificationFailure, createPinnedLookup, hasShopifyHtmlSignals, hasShopifyResponseSignals, isPublicAddress, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
+import zlib from "node:zlib";
+import { classifyVerificationFailure, createPinnedLookup, decodePublicResponseBody, hasShopifyHtmlSignals, hasShopifyResponseSignals, isPublicAddress, publicRequestHeaders, resolvePublicHost, verifyShopifyStorefront } from "../server/alerti-store-verification.js";
 
 test("classifies network errors into safe diagnostic categories", () => {
   const cases = [
@@ -233,4 +234,23 @@ test("does not claim Shopify when the catalogue is forbidden and partial homepag
   assert.equal(result.verified, false);
   assert.equal(result.platform, "unknown");
   assert.equal(result.error, "catalogue_http_403_homepage_http_206_non_shopify_html");
+});
+
+test("storefront requests ask for an uncompressed body and a bounded HTML prefix", () => {
+  const jsonHeaders = publicRequestHeaders("application/json", { maxBytes: 1024 });
+  assert.equal(jsonHeaders["accept-encoding"], "identity");
+  assert.equal(jsonHeaders.range, undefined);
+  const htmlHeaders = publicRequestHeaders("text/html", { maxBytes: 512 * 1024, range: true });
+  assert.equal(htmlHeaders["accept-encoding"], "identity");
+  assert.equal(htmlHeaders.range, "bytes=0-524287");
+});
+
+test("compressed storefront responses are decoded before JSON parsing", () => {
+  const payload = JSON.stringify({ products: [{ id: 1, title: "Example" }] });
+  assert.equal(decodePublicResponseBody(zlib.gzipSync(Buffer.from(payload)), "gzip", 1024 * 1024), payload);
+  assert.equal(decodePublicResponseBody(zlib.deflateSync(Buffer.from(payload)), "deflate", 1024 * 1024), payload);
+  assert.equal(decodePublicResponseBody(zlib.brotliCompressSync(Buffer.from(payload)), "br", 1024 * 1024), payload);
+  assert.equal(decodePublicResponseBody(Buffer.from(payload), "identity", 1024 * 1024), payload);
+  assert.equal(decodePublicResponseBody(Buffer.from(payload), "unknown", 1024 * 1024), null);
+  assert.equal(classifyVerificationFailure({ message: "unsupported_content_encoding" }), "unsupported_content_encoding");
 });
