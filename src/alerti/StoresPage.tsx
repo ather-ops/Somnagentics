@@ -19,6 +19,7 @@ export default function StoresPage() {
   const [discovering, setDiscovering] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [noticeIsError, setNoticeIsError] = useState(false);
 
   const loadStores = useCallback(async () => {
     setLoading(true); setError("");
@@ -37,7 +38,7 @@ export default function StoresPage() {
   useEffect(() => { void loadStores(); }, [loadStores]);
 
   async function setupAndVerify(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setSettingUp(true); setError(""); setNotice("");
+    event.preventDefault(); setSettingUp(true); setError(""); setNotice(""); setNoticeIsError(false);
     try {
       const response = await fetch("/api/alerti/stores", {
         method: "POST", credentials: "same-origin",
@@ -62,17 +63,21 @@ export default function StoresPage() {
       const verificationMessage = payload.verified_count === 1
         ? "Competitor verified as an accessible Shopify store."
         : "Competitor could not be verified. See the diagnostic under the store below.";
+      // Backend messages already end in punctuation; don't produce "saved..".
+      const emailText = (payload.email_message || "email delivery is not configured")
+        .trim().replace(/[.!?\s]+$/, "");
       const emailMessage = payload.email_sent
         ? ` Confirmation email accepted by the email provider for ${payload.report_email || reportEmail.trim()}.`
-        : ` Confirmation email was not confirmed: ${payload.email_message || "email delivery is not configured"}.`;
+        : ` Confirmation email was not confirmed: ${emailText}.`;
       setNotice(`${payload.message || verificationMessage}${emailMessage}`);
+      setNoticeIsError(payload.email_sent !== true || payload.verified_count !== 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to set up this competitor.");
     } finally { setSettingUp(false); }
   }
 
   async function discoverProducts(store: Store) {
-    setDiscovering(store.id); setError(""); setNotice("");
+    setDiscovering(store.id); setError(""); setNotice(""); setNoticeIsError(false);
     try {
       const response = await fetch("/api/alerti/stores", {
         method: "POST", credentials: "same-origin",
@@ -93,7 +98,7 @@ export default function StoresPage() {
   }
 
   async function removeStore(id: string) {
-    setRemoving(id); setError(""); setNotice("");
+    setRemoving(id); setError(""); setNotice(""); setNoticeIsError(false);
     try {
       const response = await fetch("/api/alerti/stores", {
         method: "DELETE", credentials: "same-origin",
@@ -165,7 +170,7 @@ export default function StoresPage() {
       </form>
     </div>
     {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
-    {notice && <div className="alerti-stores-message" role="status">{notice}</div>}
+    {notice && <div className={noticeIsError ? "alerti-stores-message is-error" : "alerti-stores-message"} role={noticeIsError ? "alert" : "status"}>{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{loading || error ? "Verification status unavailable." : `${verifiedCount} of ${stores.length} stores verified.`}</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : error && stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="info" size={25} /><h3>Couldn’t load competitors</h3><p>Check your connection and try refresh. Your list may still be available in your workspace.</p></div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :
       <div className="alerti-stores-list">{stores.map(store => <article className="alerti-store-row" key={store.id}><span className="alerti-store-row__icon"><Icon name="box" size={19} /></span><div className="alerti-store-row__details"><strong>{store.store_domain}</strong><a href={store.store_url} target="_blank" rel="noreferrer">{store.store_url} <Icon name="arrowUp" size={12} /></a><small>{verificationLabel(store)} · Added {new Date(store.created_at).toLocaleDateString()}</small>{verificationHelpText(store) && <small className="alerti-store-diagnostic">{verificationHelpText(store)}</small>}</div><span className="alerti-store-status">{statusLabel(store)}</span>{store.status === "active" && store.platform === "shopify" && <button type="button" className="alerti-store-discover" onClick={() => void discoverProducts(store)} disabled={discovering === store.id}>{discovering === store.id ? "Discovering..." : "Discover products"}</button>}<button type="button" className="alerti-store-remove" onClick={() => void removeStore(store.id)} disabled={removing === store.id || discovering === store.id}>{removing === store.id ? "Removing..." : "Remove"}</button></article>)}</div>}
