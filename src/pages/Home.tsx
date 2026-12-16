@@ -12,6 +12,7 @@ import { downloadText } from "../utils/download";
 import { FreeTrial, TrustBand } from "../components/TrialTrust";
 import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake, siNotion, siShopify, siPostgresql, siPython, siGithub, siAirtable, siZoom, siHubspot } from "simple-icons";
 import MotionText from "../components/MotionText";
+import { RepoActivityCard } from "../components/SiteChrome";
 
 const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName }[] = [
   { title: "AI Agents & Agentic Systems", text: "Intelligent agents designed to understand tasks, use tools and execute controlled workflows.", to: "/services/ai-agents", status: "WHAT WE BUILD", icon: "bot" },
@@ -178,6 +179,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
     <section className="g-hero" aria-labelledby="g-hero-title">
       {!embedded && <div className="g-hero__visual" aria-hidden="true"><img src="/images/sky-garden.svg" width="1200" height="1040" fetchPriority="high" alt="" /><div className="g-hero__art-title">The art<br />of growing.</div></div>}
       <div className="g-container g-hero__inner">
+        <RepoActivityCard />
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
           <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span><span className="hero-line hero-line--first">Beyond <em>Automation.</em></span><span className="hero-line hero-line--second">Into <em>Intelligent</em> Execution.</span></h1>
@@ -264,7 +266,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
     <GalacticBand />
 
     <section className="g-perspectives">
-      <div className="g-perspectives__wordmark" aria-hidden="true">atherva automations</div>
+      <div className="g-perspectives__wordmark" aria-hidden="true">Atherva Automations</div>
       <div className="g-container"><Reveal><MotionText as="h2" step={38}>Every business has a story.<br />Let's understand yours.</MotionText><p className="g-perspectives__intro">Explore an engagement blueprint, not a made-up success story.</p></Reveal>
         <div className="blueprint-slide" key={current.slug} aria-live="polite"><div className="blueprint-slide__cover" aria-hidden="true"><MiniCover variant={story} /></div><div className="blueprint-slide__copy"><span className="g-stage-label">ILLUSTRATIVE BLUEPRINT / {current.sector.toUpperCase()}</span><h3>{current.title}</h3><p>{current.situation}</p><Link to={`/work/${current.slug}`} className="g-text-link">Explore this blueprint <Icon name="arrow" size={15} /></Link></div></div>
         <div className="blueprint-controls"><button type="button" onClick={() => setStory((value) => (value + BLUEPRINTS.length - 1) % BLUEPRINTS.length)} aria-label="Previous business blueprint"><Icon name="left" size={17} /></button><span>{String(story + 1).padStart(2, "0")} / {String(BLUEPRINTS.length).padStart(2, "0")}</span><button type="button" onClick={() => setStory((value) => (value + 1) % BLUEPRINTS.length)} aria-label="Next business blueprint"><Icon name="arrow" size={17} /></button></div>
