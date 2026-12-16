@@ -1,3 +1,4 @@
+import ReferenceDirection from "./pages/ReferenceDirection";
 import LinearDirection from "./pages/LinearDirection";
 import AthervaPreview from "./pages/AthervaPreview";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -44,6 +45,7 @@ import "./alerti/landing.css";
 import "./alerti/craft-reference.css";
 import "./alerti/playful-reference.css";
 import "./github-linear.css";
+import "./reference-theme.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
@@ -84,7 +86,8 @@ function SiteRoutes() {
         </Route>
         <Route element={<Layout />}>
           <Route path="atherva-preview" element={<AthervaPreview />} />
-          <Route index element={<AthervaPreview />} />
+          <Route index element={<ReferenceDirection />} />
+          <Route path="reference-direction" element={<ReferenceDirection />} />
           <Route path="linear-direction" element={<LinearDirection />} />
           <Route path="explore" element={<Home />} />
           <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
