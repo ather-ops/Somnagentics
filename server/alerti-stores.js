@@ -4,7 +4,7 @@ import { getAlertiWorkspaceId, isAlertiSameOrigin } from "./alerti-auth.js";
 import { verifyShopifyStorefront } from "./alerti-store-verification.js";
 import { discoverAndSaveProducts } from "./alerti-catalogue.js";
 import { cleanPublicStorefrontUrl } from "./alerti-url-guard.js";
-import { createAlertiEmailSender, isValidReportEmail } from "./alerti-email.js";
+import { alertiSenderWarning, createAlertiEmailSender, isValidReportEmail } from "./alerti-email.js";
 
 // Kept as a named export here because existing callers/tests import it from
 // this module. The validation itself lives with the shared email delivery code.
@@ -117,12 +117,14 @@ export function createStoresHandler({
   verifyFn = verifyShopifyStorefront,
   discoverFn = discoverAndSaveProducts,
   sendEmailFn,
+  getSenderWarning = alertiSenderWarning,
 } = {}) {
   const deps = {
     getPoolFn,
     verifyFn,
     discoverFn,
     sendEmail: sendEmailFn || createAlertiEmailSender({ fetchFn }),
+    getSenderWarning,
   };
   return (req, res) => handleRequest(req, res, deps);
 }
@@ -170,6 +172,7 @@ async function handleRequest(req, res, deps) {
         report_email: workspace.rows[0]?.report_email || "",
         daily_report_time: workspace.rows[0]?.daily_report_time || "08:00",
         report_timezone: workspace.rows[0]?.report_timezone || "Asia/Kolkata",
+        email_sender_warning: deps.getSenderWarning(),
       });
     }
 
@@ -300,6 +303,7 @@ async function handleRequest(req, res, deps) {
         total_count: 1,
         email_sent: emailResult.sent,
         email_message: emailResult.message,
+        email_sender_warning: deps.getSenderWarning(),
         message: verifiedCount === 1
           ? "Competitor verified as an accessible Shopify store."
           : "Competitor could not be verified. Review the verification result below.",
@@ -417,6 +421,7 @@ async function handleRequest(req, res, deps) {
         verified_count: verifiedCount,
         email_sent: email.sent,
         email_message: email.message,
+        email_sender_warning: deps.getSenderWarning(),
         message: `${verifiedCount} of ${verifiedStores.length} competitor stores verified.`,
       });
     }

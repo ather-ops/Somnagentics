@@ -40,6 +40,25 @@ function environmentConfig() {
   };
 }
 
+/**
+ * A safe, non-secret description of a sender that cannot reach arbitrary
+ * recipients. Surfaced in the workspace so "the API said accepted but nobody
+ * got an email" is explained without reading server logs.
+ */
+export function alertiSenderWarning(getConfig = environmentConfig) {
+  const config = getConfig() || {};
+  const apiKey = typeof config.apiKey === "string" ? config.apiKey.trim() : "";
+  const from = typeof config.from === "string" ? config.from.trim() : "";
+  if (!apiKey || !from) {
+    return "Email delivery is not configured. Set RESEND_API_KEY and ALERTI_FROM_EMAIL in Vercel Production, then redeploy. No emails can be sent until this is done.";
+  }
+  const fromDomain = (from.match(/@([A-Za-z0-9.-]+)/) || [, ""])[1].toLowerCase();
+  if (fromDomain.endsWith("resend.dev")) {
+    return "This workspace uses Resend's test sender (onboarding@resend.dev). It can ONLY deliver to the email address registered on your Resend account — every other recipient is refused. To email your team or customers, add and verify a sending domain in Resend, set ALERTI_FROM_EMAIL to an address on that domain in Vercel Production, then redeploy.";
+  }
+  return "";
+}
+
 function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }

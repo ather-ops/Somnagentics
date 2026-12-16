@@ -20,6 +20,7 @@ export default function StoresPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [noticeIsError, setNoticeIsError] = useState(false);
+  const [senderWarning, setSenderWarning] = useState("");
 
   const loadStores = useCallback(async () => {
     setLoading(true); setError("");
@@ -30,6 +31,7 @@ export default function StoresPage() {
       setStores(Array.isArray(payload.stores) ? payload.stores : []);
       setReportEmail(typeof payload.report_email === "string" ? payload.report_email : "");
       setDailyReportTime(typeof payload.daily_report_time === "string" ? payload.daily_report_time.slice(0, 5) : "08:00");
+      setSenderWarning(typeof payload.email_sender_warning === "string" ? payload.email_sender_warning : "");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to load competitor stores.");
     } finally { setLoading(false); }
@@ -71,6 +73,7 @@ export default function StoresPage() {
         : ` Confirmation email was not confirmed: ${emailText}.`;
       setNotice(`${payload.message || verificationMessage}${emailMessage}`);
       setNoticeIsError(payload.email_sent !== true || payload.verified_count !== 1);
+      if (typeof payload.email_sender_warning === "string") setSenderWarning(payload.email_sender_warning);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to set up this competitor.");
     } finally { setSettingUp(false); }
@@ -170,6 +173,7 @@ export default function StoresPage() {
       </form>
     </div>
     {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
+    {senderWarning && <div className="alerti-stores-message is-error" role="alert"><strong>Email delivery blocked:</strong> {senderWarning}</div>}
     {notice && <div className={noticeIsError ? "alerti-stores-message is-error" : "alerti-stores-message"} role={noticeIsError ? "alert" : "status"}>{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{loading || error ? "Verification status unavailable." : `${verifiedCount} of ${stores.length} stores verified.`}</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : error && stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="info" size={25} /><h3>Couldn’t load competitors</h3><p>Check your connection and try refresh. Your list may still be available in your workspace.</p></div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :

@@ -85,7 +85,10 @@ export default function ReportHistoryPage() {
               <div className="alerti-report-copy">{report.report_text}</div>
             </details> :
             report.status === "failed" ?
-              <p className="alerti-report-note">This report could not be delivered. The system can retry it automatically.</p> :
+              <>
+                <p className="alerti-report-note">This report could not be delivered. The system can retry it automatically.</p>
+                {report.error_code && <p className="alerti-report-note">Failure reason: <strong>{report.error_code}</strong>. A <code>provider_rejected_403</code> code means Resend refused the sender or recipient — verify the ALERTI_FROM_EMAIL domain in Resend.</p>}
+              </> :
               <p className="alerti-report-note">Your intelligence report is being prepared.</p>}
         </article>)}
       </div>}

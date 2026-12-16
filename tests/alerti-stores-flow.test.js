@@ -352,3 +352,24 @@ test("idempotency keys do not expose the recipient and change when the recipient
     } finally { pool.restore(); }
   });
 });
+
+
+test("the setup response exposes a non-secret sender warning to the workspace", async () => {
+  await withEnvironment(async () => {
+    const pool = installPool();
+    const email = emailFetch();
+    const handler = createStoresHandler({
+      getPoolFn: () => globalThis.__alertiStoresPool,
+      verifyFn: async () => verifiedShopify,
+      fetchFn: email.fetchFn,
+      getSenderWarning: () => "Resend's test sender can only email your Resend account address.",
+    });
+    try {
+      const res = response();
+      await handler(request(setupBody()), res);
+      assert.equal(res.statusCode, 200);
+      assert.match(res.body.email_sender_warning, /test sender/i);
+      assert.ok(!JSON.stringify(res.body).includes("test-resend-key"));
+    } finally { pool.restore(); }
+  });
+});
