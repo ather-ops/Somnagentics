@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createAlertiEmailSender, isValidReportEmail } from "../server/alerti-email.js";
+import { alertiSenderWarning, createAlertiEmailSender, isValidReportEmail } from "../server/alerti-email.js";
 
 const config = { apiKey: "test-resend-key", from: "  Alerti <reports@example.com>  " };
 const message = {
@@ -210,4 +210,22 @@ test("a network failure is retried once and still never reported as sent", async
   assert.equal(calls, 2);
   assert.ok(lines.some(line => line.includes("stage=provider_request") && line.includes("attempt=2")));
   assert.ok(lines.every(line => !line.includes("socket failure")));
+});
+
+
+test("the sender warning explains why other recipients never receive mail", () => {
+  assert.match(
+    alertiSenderWarning(() => ({ apiKey: "re_key", from: "Alerti <onboarding@resend.dev>" })),
+    /test sender.*ONLY deliver/i
+  );
+  assert.match(
+    alertiSenderWarning(() => ({ apiKey: "", from: "Alerti <alerts@example.com>" })),
+    /not configured/i
+  );
+  assert.equal(
+    alertiSenderWarning(() => ({ apiKey: "re_key", from: "Alerti <alerts@verified.example.com>" })),
+    ""
+  );
+  const warning = alertiSenderWarning(() => ({ apiKey: "re_secret_key_123", from: "Alerti <alerts@verified.example.com>" }));
+  assert.ok(!warning.includes("re_secret_key_123"));
 });
