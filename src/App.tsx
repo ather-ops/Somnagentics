@@ -1,3 +1,4 @@
+import AthervaPreview from "./pages/AthervaPreview";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import EdgeTouch from "./components/EdgeTouch";
@@ -23,7 +24,7 @@ import "./alerti/reports.css";
 import "./alerti/recipients.css";
 import "./alerti/dashboard.css";
 import "./alerti/workspace-theme.css";
-import Home, { MarketifySection } from "./pages/Home";
+import { MarketifySection } from "./pages/Home";
 import { ProductDetails } from "./pages/Products";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
 import { Platform, WorkIndex, WorkDetail } from "./pages/Platform";
@@ -80,7 +81,8 @@ function SiteRoutes() {
           <Route path="settings" element={<AtlasSettingsPage />} />
         </Route>
         <Route element={<Layout />}>
-          <Route index element={<Home />} />
+          <Route path="atherva-preview" element={<AthervaPreview />} />
+          <Route index element={<AthervaPreview />} />
           <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
           <Route path="services" element={<ServicesIndex />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
