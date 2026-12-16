@@ -43,6 +43,7 @@ import "./alerti/topic-pages.css";
 import "./alerti/landing.css";
 import "./alerti/craft-reference.css";
 import "./alerti/playful-reference.css";
+import "./github-linear.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
@@ -83,7 +84,7 @@ function SiteRoutes() {
         </Route>
         <Route element={<Layout />}>
           <Route path="atherva-preview" element={<AthervaPreview />} />
-          <Route index element={<LinearDirection />} />
+          <Route index element={<AthervaPreview />} />
           <Route path="linear-direction" element={<LinearDirection />} />
           <Route path="explore" element={<Home />} />
           <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />

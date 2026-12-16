@@ -6,7 +6,7 @@ export default function Brand({ light = false, markOnly = false }: { light?: boo
         <path d="m15 5 10 5v15L15 5Z" fill="currentColor" opacity=".65" />
         <path d="m15 15 10 10H15V15Z" fill="currentColor" />
       </svg>
-      {!markOnly && <span>atherva<span className="brand__domain">&nbsp;automations</span></span>}
+      {!markOnly && <span>Atherva<span className="brand__domain"> Automations</span></span>}
     </span>
   );
 }

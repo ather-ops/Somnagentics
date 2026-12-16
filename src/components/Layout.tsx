@@ -5,6 +5,7 @@ import Alyxa from "./Alyxa";
 import Marketify from "./Marketify";
 import { Icon, type IconName } from "./Icon";
 import { COMPANY, SERVICES } from "../lib/site";
+import { RepoBar, SiteConnector, SitePageTrail, SiteThemeToggle, useSiteTheme } from "./SiteChrome";
 
 const PRIMARY = [
   { label: "Services", to: "/services" },
@@ -32,6 +33,7 @@ const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
     title: "Explore",
     links: [
       { label: "Platform demo", to: "/platform" },
+      { label: "Linear direction", to: "/linear-direction" },
       { label: "Project presentations", to: "/?demo=cafe-sales" },
       { label: "Engagement blueprints", to: "/work" },
       { label: "Insights", to: "/insights" },
@@ -76,10 +78,8 @@ function ScrollToTop() {
 }
 
 export default function Layout() {
-  useEffect(() => {
-    document.documentElement.dataset.theme = "light";
-    try { localStorage.removeItem("atherva-theme"); } catch { /* storage is optional */ }
-  }, []);
+  // The site theme is user-controlled now (light by default, persisted).
+  useSiteTheme();
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [alyxaOpen, setAlyxaOpen] = useState(false);
@@ -174,6 +174,7 @@ export default function Layout() {
           </nav>
 
           <div className="masthead-actions">
+            <SiteThemeToggle />
             <button type="button" className="masthead-assistant" onClick={openAlyxa}>
               <Icon name="bot" size={16} /> Ask Alyxa
             </button>
@@ -208,6 +209,9 @@ export default function Layout() {
           )}
         </header>
 
+        <RepoBar />
+        <SiteConnector />
+
         <Marketify />
         <AlertiIntro />
 
@@ -215,8 +219,10 @@ export default function Layout() {
           <Outlet context={{ openAlyxa }} />
         </main>
 
+        <SitePageTrail />
+
         <footer className="site-footer">
-          <div className="footer-wordmark" aria-hidden="true">atherva automations</div>
+          <div className="footer-wordmark" aria-hidden="true">Atherva Automations</div>
           <div className="footer-top footer-top--wide">
             <div className="footer-brand">
               <Link to="/" aria-label={`Back to ${COMPANY.name} home`}><Brand light /></Link>
