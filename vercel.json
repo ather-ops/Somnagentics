@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/atlas", "destination": "/api/atlas.js" },
+    { "source": "/api/atlas/:path*", "destination": "/api/atlas.js?route=:path*" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

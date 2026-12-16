@@ -2,6 +2,8 @@
 
 Status: Phase 0 audit. This document is read-only with respect to product code. It records what exists, what is planned, and what a human must configure. Phase 1 adds only Atlas database files, pure Atlas logic, Atlas tests, and Atlas documentation.
 
+Later-run note: Phase 2 was started under a new user instruction, and a later temporary single-recipient test patch was added. This file remains the original Phase 0 audit and run plan. See `docs/atlas.md` for the current implementation status.
+
 ## Scope and constraints for this run
 
 - Run mode: Phase 0 and Phase 1 only. Phases 2 to 5 are not implemented in this run.
