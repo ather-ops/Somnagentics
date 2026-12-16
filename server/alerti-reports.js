@@ -281,8 +281,13 @@ async function deliverReport(client, req, sendEmail) {
     });
     if (!email.ok) {
       // Never mark a run sent unless the provider confirmed acceptance with a
-      // message id. The stable idempotency key makes a retry safe.
-      await markRunFailed(client, runId, email.reason);
+      // message id. The stable idempotency key makes a retry safe. Keep the
+      // provider status in the ledger so a rejected report is diagnosable
+      // from Supabase without exposing addresses or credentials.
+      const errorCode = Number.isInteger(email.status)
+        ? `${email.reason}_${email.status}` : email.reason;
+      console.error(`Alerti daily report delivery failed: stage=email reason=${email.reason}${Number.isInteger(email.status) ? ` status=${email.status}` : ""}`);
+      await markRunFailed(client, runId, errorCode);
       await client.query("COMMIT");
       const status = email.reason === "not_configured" ? 503 : 502;
       return { status, body: { error: `${email.message} The report can be retried.` } };
@@ -378,7 +383,12 @@ export function createReportsHandler({
       res.setHeader("Allow", "POST");
       return send(res, 405, { error: "Method not allowed." });
     }
-    if (!authorized(req, getSecret())) return send(res, 401, { error: "Unauthorized scheduler request." });
+    if (!authorized(req, getSecret())) {
+      // A missing/mismatched Vault bearer token silently stops every scheduled
+      // report. Make that configuration failure visible without logging secrets.
+      console.error("Alerti daily report request rejected: stage=auth reason=scheduler_secret_mismatch");
+      return send(res, 401, { error: "Unauthorized scheduler request." });
+    }
     if (!getDatabaseUrl()) return send(res, 503, { error: "Alerti storage is not configured." });
 
     let client;

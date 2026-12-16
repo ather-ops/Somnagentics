@@ -296,13 +296,18 @@ test("the scheduler secret is required for the run action", async () => {
     const pool = installPool();
     const email = emailFetch();
     const handler = makeHandler({ pool, email });
+    const previousError = console.error;
+    const logs = [];
+    console.error = (...args) => logs.push(args.join(" "));
     try {
       const res = response();
       await handler(request({ action: "run" }, "Bearer wrong-secret"), res);
       assert.equal(res.statusCode, 401);
       assert.equal(pool.calls.length, 0);
       assert.equal(email.calls.length, 0);
-    } finally { pool.restore(); }
+      assert.ok(logs.some(line => line.includes("reason=scheduler_secret_mismatch")));
+      assert.ok(logs.every(line => !line.includes("wrong-secret") && !line.includes(secret)));
+    } finally { console.error = previousError; pool.restore(); }
   });
 });
 
@@ -332,5 +337,31 @@ test("claim returns a stable workspace-local date and a grounded report context"
       assert.equal(res.body.report_email, undefined, "recipient is resolved server-side at delivery");
       assert.equal(email.calls.length, 0);
     } finally { pool.restore(); }
+  });
+});
+
+test("a provider rejection records the HTTP status in the report ledger", async () => {
+  await withEmailEnvironment({}, async () => {
+    const pool = installPool();
+    const email = emailFetch(() => ({
+      ok: false, status: 403,
+      text: async () => JSON.stringify({ name: "validation_error", message: "You can only send testing emails to your own email address (customer@example.com)." }),
+    }));
+    const handler = makeHandler({ pool, email });
+    const previousError = console.error;
+    console.error = () => {};
+    try {
+      const res = response();
+      await handler(request(), res);
+      assert.equal(res.statusCode, 502);
+      assert.match(res.body.error, /HTTP 403/);
+      assert.ok(!res.body.error.includes("customer@example.com"));
+      const failed = pool.calls.find(call => call.sql.includes("SET status = 'failed', error_code = $2"));
+      assert.equal(failed.params[1], "provider_rejected_403");
+      assert.ok(!pool.calls.some(call => call.sql.includes("SET status = 'sent'")));
+    } finally {
+      console.error = previousError;
+      pool.restore();
+    }
   });
 });

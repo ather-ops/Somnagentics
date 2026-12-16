@@ -120,3 +120,94 @@ test("missing sender configuration and invalid recipients stop before any provid
   });
   assert.equal(calls, 0);
 });
+
+test("a 403 rejection names the test-sender problem and never leaks the address", async () => {
+  const lines = await captureLogs(async () => {
+    let calls = 0;
+    const send = createAlertiEmailSender({
+      getConfig: () => ({ apiKey: "test-resend-key", from: "Alerti <onboarding@resend.dev>" }),
+      fetchFn: async () => {
+        calls += 1;
+        return {
+          ok: false, status: 403,
+          text: async () => JSON.stringify({
+            name: "validation_error",
+            message: "You can only send testing emails to your own email address (pirather8@gmail.com).",
+          }),
+        };
+      },
+      retryDelayMs: 0,
+    });
+    const result = await send(message);
+    assert.equal(result.ok, false);
+    assert.equal(result.status, 403);
+    assert.match(result.message, /HTTP 403/);
+    assert.match(result.message, /verify a sending domain/i);
+    assert.match(result.message, /Resend said/);
+    assert.ok(!result.message.includes("pirather8@gmail.com"));
+    assert.equal(calls, 1); // 403 is not a transient failure
+  });
+  assert.ok(lines.some(line => line.includes("stage=provider_response") && line.includes("provider_error=validation_error")));
+  assert.ok(lines.every(line => !line.includes("pirather8@gmail.com") && !line.includes("test-resend-key")));
+});
+
+test("a 422 rejection gives payload guidance and redacts provider error details", async () => {
+  const send = createAlertiEmailSender({
+    getConfig: () => config,
+    fetchFn: async () => ({
+      ok: false, status: 422,
+      text: async () => JSON.stringify({ name: "validation_error", message: "Invalid `from` field re_abcdefgh123456 for owner@example.org" }),
+    }),
+    retryDelayMs: 0,
+  });
+  const lines = await captureLogs(async () => {
+    const result = await send(message);
+    assert.equal(result.reason, "provider_rejected");
+    assert.match(result.message, /HTTP 422/);
+    assert.match(result.message, /rejected the message payload/i);
+    assert.ok(!result.message.includes("owner@example.org"));
+    assert.ok(!result.message.includes("re_abcdefgh123456"));
+  });
+  assert.ok(lines.every(line => !line.includes("owner@example.org") && !line.includes("re_abcdefgh123456")));
+});
+
+test("a transient provider error is retried once with the same idempotency key", async () => {
+  let calls = 0;
+  const keys = [];
+  const send = createAlertiEmailSender({
+    getConfig: () => config,
+    fetchFn: async (url, options) => {
+      calls += 1;
+      keys.push(options.headers["Idempotency-Key"]);
+      if (calls === 1) return { ok: false, status: 503, text: async () => JSON.stringify({ name: "application_error" }) };
+      return okResponse();
+    },
+    retryDelayMs: 0,
+  });
+  const lines = await captureLogs(async () => {
+    const result = await send(message);
+    assert.equal(result.ok, true);
+    assert.equal(result.providerMessageId, "resend-message-123");
+  });
+  assert.equal(calls, 2);
+  assert.deepEqual(keys, [message.idempotencyKey, message.idempotencyKey]);
+  assert.ok(lines.some(line => line.includes("status=503") && line.includes("attempt=1")));
+});
+
+test("a network failure is retried once and still never reported as sent", async () => {
+  let calls = 0;
+  const send = createAlertiEmailSender({
+    getConfig: () => config,
+    fetchFn: async () => { calls += 1; throw new Error("socket failure with private details"); },
+    retryDelayMs: 0,
+  });
+  const lines = await captureLogs(async () => {
+    const result = await send(message);
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "provider_unreachable");
+    assert.equal(result.providerMessageId, undefined);
+  });
+  assert.equal(calls, 2);
+  assert.ok(lines.some(line => line.includes("stage=provider_request") && line.includes("attempt=2")));
+  assert.ok(lines.every(line => !line.includes("socket failure")));
+});
