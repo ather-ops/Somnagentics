@@ -21,6 +21,7 @@ import {
   normalizeEmail,
   publicAtlasUrl,
   readAtlasCookie,
+  safeAtlasSecretEqual,
   signAtlasToken,
   validateConsent,
   verifyAtlasToken,
@@ -93,6 +94,16 @@ test("signed unsubscribe tokens verify purpose, secret, payload and integrity", 
   assert.throws(() => signAtlasToken({ purpose: "unsubscribe", userId: USER_ID }, "short"), /missing_atlas_token_secret/);
 });
 
+test("internal secret comparison is constant time and rejects short or missing secrets", () => {
+  const expected = "z".repeat(40);
+  assert.equal(safeAtlasSecretEqual(expected, expected), true);
+  assert.equal(safeAtlasSecretEqual(`${expected}x`, expected), false);
+  assert.equal(safeAtlasSecretEqual("short", expected), false);
+  assert.equal(safeAtlasSecretEqual(expected, "short"), false);
+  assert.equal(safeAtlasSecretEqual(undefined, expected), false);
+  assert.equal(safeAtlasSecretEqual(expected, undefined), false);
+});
+
 test("session cookies are HttpOnly and clear safely", () => {
   const token = newOpaqueAtlasToken();
   const cookie = atlasSessionCookie(token, 120, true);
@@ -141,6 +152,8 @@ test("environment config reads server-only values and Atlas model override", () 
     DATABASE_URL: "db",
     RATE_LIMIT_SECRET: "r".repeat(40),
     ATLAS_TOKEN_SECRET: "t".repeat(40),
+    ATLAS_SCHEDULER_SECRET: "s".repeat(40),
+    ATLAS_TEST_RECIPIENT: " Person@Example.COM ",
     RESEND_API_KEY: "resend",
     ATLAS_FROM_EMAIL: "Atlas <atlas@example.com>",
     ATLAS_PUBLIC_BASE_URL: "https://atlas.example",
@@ -153,6 +166,8 @@ test("environment config reads server-only values and Atlas model override", () 
   assert.equal(config.secureCookies, true);
   assert.equal(config.vercel, true);
   assert.equal(config.publicBaseUrl, "https://atlas.example");
+  assert.equal(config.schedulerSecret, "s".repeat(40));
+  assert.equal(config.testRecipient, "person@example.com");
   assert.equal(atlasEnvironmentConfig({ GROQ_MODEL: "alerti-model" }).groqModel, "alerti-model");
   assert.equal(atlasEnvironmentConfig({}).groqModel, "openai/gpt-oss-120b");
 });

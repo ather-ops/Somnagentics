@@ -28,11 +28,14 @@ import {
   normalizeEmail,
   publicAtlasUrl,
   readAtlasSessionToken,
+  safeAtlasSecretEqual,
   signAtlasToken,
   validateConsent,
   verifyAtlasToken,
 } from "./atlas-auth.js";
 import {
+  atlasUnsubscribeHeaders,
+  buildAtlasTestMessage,
   buildVerificationEmail,
   createAtlasEmailSender,
   escapeAtlasHtml,
@@ -102,6 +105,8 @@ function configurationCodes(env, needs) {
   if (needs.database && !env.databaseUrl) codes.push("database");
   if (needs.rateLimit && String(env.rateLimitSecret || "").length < 32) codes.push("rate_limit");
   if (needs.token && String(env.tokenSecret || "").length < 32) codes.push("token_secret");
+  if (needs.scheduler && String(env.schedulerSecret || "").length < 32) codes.push("scheduler_secret");
+  if (needs.testRecipient && !env.testRecipient) codes.push("test_recipient");
   if (needs.email && (!env.resendApiKey || !normalizeEmail(env.fromEmail))) codes.push("email");
   if (needs.baseUrl && !isValidAtlasBaseUrl(env.publicBaseUrl)) codes.push("base_url");
   return codes;
@@ -650,6 +655,57 @@ async function handleDelete(ctx, req, res, url, env) {
   }
 }
 
+async function handleTestMessage(ctx, req, res, url, env) {
+  if (!safeAtlasSecretEqual(req.headers?.["x-atlas-scheduler-secret"], env.schedulerSecret)) {
+    return jsonReply(res, 401, { error: "Unauthorized." });
+  }
+  const codes = configurationCodes(env, {
+    database: true, rateLimit: true, token: true, scheduler: true,
+    testRecipient: true, email: true, baseUrl: true,
+  });
+  if (codes.length) return configError(res, codes);
+  try {
+    const result = await withAtlasClient(ctx, env, client => withTransaction(client, async () => {
+      const limit = await consumeAtlasRateLimit(client, {
+        bucket: "atlas_test_message",
+        subject: "single_recipient",
+        secret: env.rateLimitSecret,
+        limit: 3,
+        windowMinutes: 60,
+      });
+      if (!limit.ok) return { limited: true };
+      const user = await store.findAtlasUserByEmail(client, env.testRecipient);
+      if (!user || !canReceiveAtlasDigest(user)) return { ineligible: true };
+      const token = signAtlasToken({ purpose: "unsubscribe", userId: user.id }, env.tokenSecret);
+      const inserted = await store.insertAtlasUnsubscribeToken(client, { userId: user.id, token });
+      if (!inserted) return { failed: true };
+      return { user, token };
+    }));
+    if (result.limited) return jsonReply(res, 429, { error: "Too many test messages. Please try again later." });
+    if (result.ineligible) return jsonReply(res, 409, { error: "The configured test recipient is not eligible to receive mail." });
+    if (result.failed) return jsonReply(res, 503, { error: "Atlas is temporarily unavailable." });
+    const unsubscribeUrl = publicAtlasUrl(env.publicBaseUrl, "/api/atlas/unsubscribe", { token: result.token });
+    const headers = atlasUnsubscribeHeaders(unsubscribeUrl);
+    const message = buildAtlasTestMessage(unsubscribeUrl);
+    if (!unsubscribeUrl || !headers["List-Unsubscribe"] || !message) return configError(res, ["https_base_url"]);
+    const idempotencyKey = `atlas-test-message-${result.user.id}-${new Date().toISOString().slice(0, 13)}`;
+    const sent = await ctx.sendEmail({
+      to: env.testRecipient,
+      subject: message.subject,
+      text: message.text,
+      headers,
+      idempotencyKey,
+    });
+    if (!sent?.ok) {
+      return jsonReply(res, sent?.reason === "not_configured" ? 503 : 502, { error: "We could not send the test message. Please try again later." });
+    }
+    return jsonReply(res, 202, { ok: true, message: "A test message was sent to the configured recipient." });
+  } catch (error) {
+    safeStorageLog("test_message", error);
+    return jsonReply(res, 503, { error: "Atlas is temporarily unavailable." });
+  }
+}
+
 export function createAtlasHandler(options = {}) {
   const fetchFn = options.fetchFn || ((...args) => fetch(...args));
   const ctx = {
@@ -692,6 +748,7 @@ export function createAtlasHandler(options = {}) {
     "/unsubscribe": { GET: handleUnsubscribePage, POST: handleUnsubscribePost },
     "/export": { GET: handleExport },
     "/account/delete": { POST: handleDelete },
+    "/internal/test-message": { POST: handleTestMessage },
   };
   return async function atlasHandler(req, res) {
     setSecurityHeaders(res);

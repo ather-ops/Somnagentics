@@ -4,7 +4,7 @@ Atlas is an AI job discovery and alert product. This document describes the back
 
 ## Current status
 
-Phase 2 is implemented on this branch. Phase 1 added the Atlas database foundation, pure deterministic core logic, configuration seeds, and tests. Phase 2 adds:
+Phase 2 is implemented on this branch, with one later temporary single-recipient delivery test patch. Phase 1 added the Atlas database foundation, pure deterministic core logic, configuration seeds, and tests. Phase 2 adds:
 
 - One consolidated Vercel function at `api/atlas.js`, routed by additive `/api/atlas` rewrites in `vercel.json`.
 - A local development route in `server/dev-api.js` for the same handler.
@@ -16,7 +16,9 @@ Phase 2 is implemented on this branch. Phase 1 added the Atlas database foundati
 - Data export and account deletion scoped to the server-derived session user.
 - Database-backed rate limits, isolation tests, endpoint validation tests, and migration/hygiene tests.
 
-Not implemented yet: job-source refresh, live matching against a populated job index, digest delivery, six-hour job emails, Supabase Cron, test digests, frontend wiring, the advanced setup conversation, and production cutover. A verification email is sent only when an eligible user explicitly requests a sign-in link and email delivery is configured. No job digest is sent by Phase 2.
+The temporary test patch adds `POST /internal/test-message`. It sends one plain-text message to the single address in `ATLAS_TEST_RECIPIENT`, using a timing-safe internal secret, the verified Atlas user row for that address, a rate limit, a stable provider idempotency key, a working signed unsubscribe link, and `List-Unsubscribe` headers. It does not send a job digest, does not create a schedule, and does not send to any other address. This patch is for delivery testing only; it is not a production-ready multi-user digest system.
+
+Not implemented yet: job-source refresh, live matching against a populated job index, digest delivery, six-hour job emails, Supabase Cron, test digests, frontend wiring, the advanced setup conversation, and production cutover. A verification email is sent only when an eligible user explicitly requests a sign-in link and email delivery is configured. The single-recipient test message is sent only through the protected internal endpoint. No job digest is sent by Phase 2 or by the test patch.
 
 The source workflow export was not supplied in the earlier run. The shipped core follows the written task brief. Exact parity against every Code node remains open and must be completed before production cutover. Phase 2 identity and profile work does not depend on that export.
 
@@ -28,21 +30,21 @@ Implemented modules:
 
 - `server/atlas-config.js`: weights, thresholds, vocabularies, scam patterns, trusted ATS hosts, and board-list shape.
 - `server/atlas-core.js`: normalization, deduplication, verification, hard filters, scoring, selection, fallback explanations, explanation parsing, and structured-profile validation.
-- `server/atlas-auth.js`: email normalization, consent, opaque and signed tokens, hashes, cookies, same-origin checks, rate-limit subjects, public URL construction, digest eligibility, and session lookup.
-- `server/atlas-email.js`: Resend transport, stable idempotency keys, verification message construction, HTML escaping, and unsubscribe headers for later digest mail.
+- `server/atlas-auth.js`: email normalization, consent, opaque and signed tokens, hashes, cookies, same-origin checks, timing-safe secret comparison, rate-limit subjects, public URL construction, digest eligibility, and session lookup.
+- `server/atlas-email.js`: Resend transport, stable idempotency keys, verification and single-recipient test message construction, HTML escaping, and unsubscribe headers.
 - `server/atlas-profile.js`: PDF and multipart validation, text extraction, deterministic resume facts, strict JSON schema, Groq request construction, model-output grounding, and fallback handling.
 - `server/atlas-store.js`: parameterized PostgreSQL access for users, tokens, sessions, profiles, unsubscribe state, export, and deletion.
 - `server/atlas-http.js`: one request dispatcher with per-route validation, configuration gates, rate limits, and safe errors.
 - `api/atlas.js`: the single Vercel function entrypoint.
 - `server/atlas-jobs.js`, `server/atlas-matching.js`, `server/atlas-explain.js`, `server/atlas-digest.js`: planned Phase 3 modules.
 
-All queries that touch user data are scoped by the server-derived authenticated user id. No endpoint accepts a client-supplied user id as authority. Internal and browser endpoints have no CORS headers. Protected internal endpoints remain Phase 3.
+Authenticated user endpoints are scoped by the server-derived session user id. The internal single-recipient test endpoint uses an operator-configured verified user row and never accepts a client user id or recipient. No endpoint accepts a client-supplied user id as authority. Internal and browser endpoints have no CORS headers. One protected internal test endpoint exists; production cron endpoints remain Phase 3.
 
 ## Configuration
 
 `server/atlas-config.js` holds safe defaults. `db/016_atlas_config.sql` seeds the same values as JSONB rows in `public.atlas_config`. Tests compare the two sources for drift. Changing a weight, threshold, vocabulary, scam pattern, trusted host, or board list does not require a code edit after the database is loaded.
 
-The default timezone is `Asia/Kolkata`. The default digest cadence is every 6 hours at `00:00`, `06:00`, `12:00`, and `18:00`. Phase 3 will create and schedule per-user slots with DST-correct IANA time math. Phase 2 does not create send slots or claim that a digest is scheduled.
+The default timezone is `Asia/Kolkata`. The default digest cadence is every 6 hours at `00:00`, `06:00`, `12:00`, and `18:00`. Phase 3 will create and schedule per-user slots with DST-correct IANA time math. Phase 2 and the test patch do not create send slots or claim that a digest is scheduled.
 
 Board lists are intentionally empty. Add only approved Greenhouse and Lever tokens after reviewing each source's terms and rate limits. Do not invent tokens.
 
@@ -60,9 +62,9 @@ Double opt-in works as follows:
 2. A single-use 15-minute opaque token is hashed into `public.atlas_email_tokens` with the consent version in count-only metadata. A plain-text verification email is sent through Resend with a stable idempotency key.
 3. `GET /auth/verify` consumes the token, verifies the address, records `email_verified_at` and `consent_at`, and creates a 14-day hashed session in an HttpOnly cookie.
 4. `POST /profile/confirm` requires another explicit confirmation and current consent before a reviewed profile is saved.
-5. `canReceiveAtlasDigest` requires a verified address, active status, current consent, and no unsubscribe or deletion timestamp. Phase 3 must call this again immediately before provider delivery.
+5. `canReceiveAtlasDigest` requires a verified address, active status, current consent, and no unsubscribe or deletion timestamp. Phase 3 and the single-recipient test endpoint call this before provider delivery.
 
-Unverified addresses receive only the requested verification link, never job digests. Unsubscribed and deleted addresses are suppressed at sign-in request time and excluded by the digest gate. Unsubscribe remains effective until the user explicitly opts in again.
+Unverified addresses receive only the requested verification link, never job digests or test messages. Unsubscribed and deleted addresses are suppressed at sign-in request time and excluded by the delivery gate. Unsubscribe remains effective until the user explicitly opts in again.
 
 ## Endpoints
 
@@ -85,6 +87,7 @@ All paths are same-origin under `/api/atlas` and dispatch through `api/atlas.js`
 | `POST /unsubscribe` | Verifies and consumes a signed token, then records unsubscribe. Supports one-click POST links. |
 | `GET /export` | Returns the authenticated user's own data without token hashes or raw resume text. |
 | `POST /account/delete` | Deletes user-owned rows, scrubs the account email, and clears the cookie after exact confirmation. |
+| `POST /internal/test-message` | Temporary protected endpoint that sends one plain-text test message to the single configured recipient. No client body, recipient, or user id is accepted. |
 
 Consistent error shape: `{ "error": "Safe message." }` with no stack traces, tokens, bulk email addresses, resume text, provider payloads, or raw database errors. `GET /unsubscribe` and `POST /unsubscribe` return a minimal HTML response because they are used from email clients.
 
@@ -100,7 +103,7 @@ The resume endpoint returns a draft for user review. The user-reviewed confirm e
 
 ## Environment variables
 
-All variables are listed in `.env.example`. Phase 2 adds no new variable names.
+All variables are listed in `.env.example`. The temporary single-recipient test patch adds `ATLAS_TEST_RECIPIENT` and uses the existing `ATLAS_SCHEDULER_SECRET`.
 
 | Variable | Visibility | Purpose |
 | --- | --- | --- |
@@ -109,14 +112,15 @@ All variables are listed in `.env.example`. Phase 2 adds no new variable names.
 | `GROQ_API_KEY` | Server only | Existing Groq API key. Optional for deterministic resume fallback. |
 | `GROQ_MODEL` | Server only | Existing Alerti model setting. |
 | `RESEND_API_KEY` | Server only | Existing Resend API key. |
-| `ATLAS_SCHEDULER_SECRET` | Server only | Reserved for Phase 3 protected internal endpoints and Supabase Vault. |
+| `ATLAS_SCHEDULER_SECRET` | Server only | Timing-safe secret for the temporary internal test endpoint; reserved for Phase 3 cron and Supabase Vault. |
 | `ATLAS_TOKEN_SECRET` | Server only | Independent random 32 character or longer secret for HMAC unsubscribe tokens. |
 | `ATLAS_FROM_EMAIL` | Server only | Verified Resend sender address. |
-| `ATLAS_PUBLIC_BASE_URL` | Server only | HTTPS production base URL used for verification, redirect, and unsubscribe links. |
+| `ATLAS_PUBLIC_BASE_URL` | Server only | HTTPS production base URL used for verification, redirect, test, and unsubscribe links. |
+| `ATLAS_TEST_RECIPIENT` | Server only | Temporary single address for the one-recipient test. Leave blank in production. |
 | `ATLAS_GROQ_MODEL` | Server only | Optional Atlas model override. Use a Groq model that supports strict JSON-schema output. |
 | `VITE_ATLAS_API_URL` | Browser visible | Same-origin API base for Phase 4. Leave unset while the frontend remains a preview. |
 
-Never place a server secret behind a `VITE_` prefix. Never commit real values. Logs contain stage names, safe categories, and counts only.
+Never place a server secret behind a `VITE_` prefix. Never commit real values or personal addresses. Logs contain stage names, safe categories, and counts only.
 
 ## Human setup
 
@@ -125,10 +129,12 @@ Never place a server secret behind a `VITE_` prefix. Never commit real values. L
 1. Confirm the project plan is Hobby or Pro and record the deployment's actual function count and duration limits. This phase adds one function, bringing the repository to nine.
 2. Confirm the Vercel Node runtime is Node 22 or newer. `unpdf` was tested in this workspace on Node 22.22.3.
 3. Add the server-only environment variables from `.env.example` to the appropriate Vercel environments. Redeploy after changing them.
-4. Verify the sender domain in Resend and set `ATLAS_FROM_EMAIL`. Sending domain was supplied as `NONE` in the original run, so verification email cannot go live until a human completes this.
+4. Verify the sender domain in Resend and set `ATLAS_FROM_EMAIL`. The current single-recipient test assumes `RESEND_API_KEY` and a verified sender are already configured in Vercel; repeat this step for new environments.
 5. Set `ATLAS_PUBLIC_BASE_URL` to the HTTPS production origin, with no path, query, fragment, userinfo, or non-default port. Email links are never derived from an untrusted `Host` header.
-6. Leave `VITE_ATLAS_API_URL` unset until Phase 4 wires the frontend. Do not expose server secrets with a `VITE_` prefix.
-7. Confirm the two Atlas rewrites appear before the SPA catch-all and that existing Alerti API functions still resolve.
+6. Set `ATLAS_SCHEDULER_SECRET` to a random value of at least 32 characters and keep it out of URLs, logs, and browser-visible settings.
+7. Set `ATLAS_TEST_RECIPIENT` to the one address that should receive the temporary test message. Leave it blank in production.
+8. Leave `VITE_ATLAS_API_URL` unset until Phase 4 wires the frontend. Do not expose server secrets with a `VITE_` prefix.
+9. Confirm the two Atlas rewrites appear before the SPA catch-all and that existing Alerti API functions still resolve.
 
 ### Supabase
 
@@ -149,6 +155,20 @@ Never place a server secret behind a `VITE_` prefix. Never commit real values. L
 6. Configure retention, backup, and deletion policies for personal data before enabling public sign-up.
 7. Review and approve the consent text and version before enabling sign-up.
 
+### Single-recipient test message
+
+1. Set `ATLAS_TEST_RECIPIENT` to your own address in Vercel and redeploy.
+2. Make that address an eligible Atlas user: request a sign-in link with `POST /auth/request-link`, then click the verification link. The resulting row must have `email_verified_at`, `consent_at`, `status = 'active'`, and the current consent version. If the address was unsubscribed, call `POST /auth/consent` from a verified session first.
+3. Call the protected endpoint with the secret in a header, never in a URL:
+
+   ```sh
+   curl -i -X POST https://YOUR-DOMAIN/api/atlas/internal/test-message \
+     -H "X-Atlas-Scheduler-Secret: $ATLAS_SCHEDULER_SECRET"
+   ```
+
+4. Check that address only. The message is plain text, says no job search or six-hour digest schedule is running, and includes a signed unsubscribe link plus `List-Unsubscribe` and `List-Unsubscribe-Post` headers. A generic 202 response does not reveal the recipient or token.
+5. The endpoint is rate limited to three attempts per hour and uses an hourly provider idempotency key. Unset `ATLAS_TEST_RECIPIENT` or remove this endpoint before the production-ready multi-user build.
+
 ### Cron
 
 Phase 3 will add a Supabase Cron migration following the Alerti pattern:
@@ -157,18 +177,19 @@ Phase 3 will add a Supabase Cron migration following the Alerti pattern:
 - Every 6 hours: call `POST /api/atlas/internal/refresh-jobs` with the Vault secret.
 - Both endpoints will be POST only, have no CORS, compare the secret in constant time, and perform bounded work.
 
-No Atlas cron job is created by Phase 2. No six-hour job email is sent by Phase 2.
+No Atlas cron job is created by Phase 2 or the test patch. No six-hour job email is sent by Phase 2 or the test patch.
 
 ## Security notes
 
 - Raw magic-link, session, and unsubscribe tokens are never stored in PostgreSQL; SHA-256 hashes are. Signed unsubscribe tokens also require an HMAC check with `ATLAS_TOKEN_SECRET`.
 - Session cookies are `HttpOnly`, `SameSite=Lax`, path-scoped, and `Secure` in production. No CORS headers are set.
-- Every user-data query uses the authenticated user id from the session. Client payload fields such as `user_id` are ignored.
+- Every authenticated user-data query uses the session user id. Client payload fields such as `user_id` are ignored.
+- The internal test endpoint compares `ATLAS_SCHEDULER_SECRET` in constant time, is POST only, has no CORS, ignores the request body, and uses only the operator-configured recipient and its verified user row.
 - Rate limits store HMAC subject hashes and count-only windows, never raw IP addresses or email addresses.
 - Export omits session and email-token hashes. Deletion removes profiles, slots, applications, digest items, digests, sessions, and email tokens, then replaces the account email with an opaque invalid address.
 - `GET /unsubscribe` has no side effects. `POST /unsubscribe` consumes the token in a transaction and is safe for one-click email clients.
-- Every future digest must include a working signed unsubscribe link plus `List-Unsubscribe` and `List-Unsubscribe-Post` headers. Helpers exist in `server/atlas-email.js`; Phase 3 must use them.
-- HTML email in later phases must escape all user and job content and use only HTTPS links. The Phase 2 verification email is plain text and contains no user-generated content.
+- Every future digest must include a working signed unsubscribe link plus `List-Unsubscribe` and `List-Unsubscribe-Post` headers. The temporary single-recipient test message already does this; helpers exist in `server/atlas-email.js`.
+- HTML email in later phases must escape all user and job content and use only HTTPS links. The Phase 2 verification email and the test message are plain text and contain no user-generated content.
 - Job-board requests in Phase 3 must use the fixed host allowlist, timeouts, response size caps, a User-Agent, and bounded batch size.
 - Structured model output is never passed to a URL fetch, shell, SQL, or arbitrary tool.
 - Atlas never applies to jobs on a user's behalf.
@@ -187,20 +208,23 @@ curl -i -X POST https://YOUR-DOMAIN/api/atlas/auth/request-link \
 
 The first request should return JSON with `"phase":2`. The second request requires the same-origin header, a verified Resend sender, a valid public base URL, database access, and a rate-limit secret. It returns a generic 202 response; the single-use link arrives only in the email. Do not test with a real resume or personal data until retention and deletion policies are approved. The Atlas frontend remains a preview and does not call these endpoints until Phase 4.
 
+For the one-recipient test, see the exact `curl` command in the setup section above. Keep the scheduler secret in a header and never put it in a URL.
+
 ## Runbook
 
-Phase 2 has no live scheduler or digest provider calls. For sign-in and profile incidents:
+Phase 2 and the test patch have no live scheduler or digest provider calls. For sign-in, profile, and test-message incidents:
 
 1. Check Vercel function logs for safe stage and category codes only. Do not inspect raw request bodies.
-2. For configuration failures, confirm `DATABASE_URL`, `RATE_LIMIT_SECRET`, `ATLAS_TOKEN_SECRET`, `RESEND_API_KEY`, `ATLAS_FROM_EMAIL`, and `ATLAS_PUBLIC_BASE_URL` in the correct Vercel environment, then redeploy.
-3. For provider failures, confirm the Resend sender domain and message-id response. A failed sign-in email is never marked successful.
+2. For configuration failures, confirm `DATABASE_URL`, `RATE_LIMIT_SECRET`, `ATLAS_TOKEN_SECRET`, `ATLAS_SCHEDULER_SECRET`, `ATLAS_TEST_RECIPIENT`, `RESEND_API_KEY`, `ATLAS_FROM_EMAIL`, and `ATLAS_PUBLIC_BASE_URL` in the correct Vercel environment, then redeploy.
+3. For provider failures, confirm the Resend sender domain and message-id response. A failed sign-in or test message is never marked successful.
 4. For database failures, confirm migrations 013 through 017 were applied in order and that the server role has the expected grants.
 5. For repeated rate-limit responses, wait for the one-hour window or adjust the documented limits in code and tests after review.
-6. Record incidents with ids, counts, stages, and safe categories only.
+6. For an ineligible test recipient, verify that the address is verified, active, consented to the current version, and not unsubscribed or deleted.
+7. Record incidents with ids, counts, stages, and safe categories only.
 
 ## Rollback
 
-Phase 2 adds new Atlas files and makes small additive changes to `vercel.json`, `server/dev-api.js`, `package.json`, `package-lock.json`, `.env.example`, and this document. Before migration 017 is applied, rollback is a normal revert of the Phase 2 commit and redeploy. After migration 017 is applied, export any data that must be retained, then have an authorized administrator remove the `metadata` column and `public.atlas_consent_texts` table. Remove the remaining Atlas tables in reverse dependency order only if a full rollback is intended. Do not remove Alerti tables. Because no Atlas cron exists yet, no scheduled work needs to be paused.
+Phase 2 adds new Atlas files and makes small additive changes to `vercel.json`, `server/dev-api.js`, `package.json`, `package-lock.json`, `.env.example`, and this document. The later test patch adds one internal endpoint, one environment variable, tests, and documentation; it adds no migration. Before migration 017 is applied, rollback is a normal revert of the relevant commits and redeploy. After migration 017 is applied, export any data that must be retained, then have an authorized administrator remove the `metadata` column and `public.atlas_consent_texts` table. Remove the remaining Atlas tables in reverse dependency order only if a full rollback is intended. Do not remove Alerti tables. Because no Atlas cron exists yet, no scheduled work needs to be paused. Unsetting `ATLAS_TEST_RECIPIENT` disables the single-recipient test endpoint with a safe configuration error.
 
 ## Testing
 
@@ -212,6 +236,6 @@ npm test
 npm run build
 ```
 
-Baseline before Phase 2, after syncing the branch with `main`: 158 tests, 158 passing, and `tsc --noEmit` exit 0. Phase 2 adds 44 tests. After Phase 2: `node --test tests/atlas-*.test.js` has 87 tests with 87 passing; `npm test` has 202 tests with 202 passing and zero failures; `./node_modules/.bin/tsc --noEmit` exits 0; `npm run build` exits 0; `git diff --check` exits 0. Atlas adds zero new failures.
+Baseline before Phase 2, after syncing the branch with `main`: 158 tests, 158 passing, and `tsc --noEmit` exit 0. Phase 2 added 44 tests and ended at 202 full-suite tests and 87 Atlas tests. The temporary single-recipient test patch adds 10 tests. After this patch: `node --test tests/atlas-*.test.js` has 97 tests with 97 passing; `npm test` has 212 tests with 212 passing and zero failures; `./node_modules/.bin/tsc --noEmit` exits 0; `npm run build` exits 0; `git diff --check` exits 0. Atlas adds zero new failures.
 
 The migrations were not applied to a live Supabase database in this sandbox because `DATABASE_URL` is not configured there and `psql` is not installed. A human must apply them as part of the setup checklist.

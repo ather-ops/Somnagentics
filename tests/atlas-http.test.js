@@ -13,6 +13,8 @@ function makeEnv(overrides = {}) {
     databaseUrl: "db-url",
     rateLimitSecret: "r".repeat(40),
     tokenSecret: SECRET,
+    schedulerSecret: "i".repeat(40),
+    testRecipient: "a@example.com",
     resendApiKey: "test-resend-key",
     fromEmail: "atlas@example.com",
     publicBaseUrl: "https://atlas.example",
@@ -839,4 +841,112 @@ test("logout revokes the session and clears the cookie", async () => {
   assert.ok(session.revoked_at);
   const after = await call(handler, { url: "/api/atlas/session", cookie: token });
   assert.equal(after.statusCode, 401);
+});
+
+test("single-recipient test message sends only to the configured verified recipient", async () => {
+  const schedulerSecret = "i".repeat(40);
+  const { handler, state } = createHarness({ users: [makeUser({ id: USER_A })] });
+  const res = await call(handler, {
+    method: "POST",
+    url: "/api/atlas/internal/test-message",
+    sameOrigin: false,
+    headers: { "x-atlas-scheduler-secret": schedulerSecret },
+    body: { to: "attacker@example.com", user_id: USER_B },
+  });
+  assert.equal(res.statusCode, 202);
+  assert.equal(json(res).ok, true);
+  assert.equal(JSON.stringify(json(res)).includes("a@example.com"), false);
+  assert.equal(JSON.stringify(json(res)).includes("token"), false);
+  assert.equal(state.emails.length, 1);
+  const email = state.emails[0];
+  assert.equal(email.to, "a@example.com");
+  assert.equal(email.subject, "Atlas single-recipient test message");
+  assert.match(email.text, /No job search, matching, or six-hour digest schedule is running/);
+  assert.match(email.headers["List-Unsubscribe"], /^<https:\/\/atlas\.example\/api\/atlas\/unsubscribe\?token=/);
+  assert.equal(email.headers["List-Unsubscribe-Post"], "List-Unsubscribe=One-Click");
+  assert.match(email.idempotencyKey, /^atlas-test-message-[0-9a-f-]+-\d{4}-\d{2}-\d{2}T\d{2}$/);
+  assert.equal(state.emailTokens.size, 1);
+  assert.equal(res.headers["access-control-allow-origin"], undefined);
+  const rateQuery = state.queries.find(query => query.sql.includes("INSERT INTO public.atlas_rate_limits"));
+  assert.match(rateQuery.params[1], /^[0-9a-f]{64}$/);
+  assert.equal(rateQuery.params[1].includes("a@example.com"), false);
+});
+
+test("test message endpoint rejects wrong secret, wrong method and missing recipient config", async () => {
+  const schedulerSecret = "i".repeat(40);
+  const wrong = createHarness({ users: [makeUser({ id: USER_A })] });
+  const unauthorized = await call(wrong.handler, {
+    method: "POST",
+    url: "/api/atlas/internal/test-message",
+    sameOrigin: false,
+    headers: { "x-atlas-scheduler-secret": "wrong" },
+  });
+  assert.equal(unauthorized.statusCode, 401);
+  assert.equal(wrong.state.emails.length, 0);
+  assert.equal(wrong.state.queries.length, 0);
+  const wrongMethod = await call(wrong.handler, {
+    method: "GET",
+    url: "/api/atlas/internal/test-message",
+    sameOrigin: false,
+    headers: { "x-atlas-scheduler-secret": schedulerSecret },
+  });
+  assert.equal(wrongMethod.statusCode, 405);
+  assert.equal(wrongMethod.headers.allow, "POST");
+  const missing = createHarness({ users: [makeUser({ id: USER_A })], env: { testRecipient: null } });
+  const notConfigured = await call(missing.handler, {
+    method: "POST",
+    url: "/api/atlas/internal/test-message",
+    sameOrigin: false,
+    headers: { "x-atlas-scheduler-secret": schedulerSecret },
+  });
+  assert.equal(notConfigured.statusCode, 503);
+  assert.equal(missing.state.emails.length, 0);
+  assert.equal(missing.state.queries.length, 0);
+});
+
+test("test message endpoint refuses unverified, unsubscribed and deleted recipients", async () => {
+  const schedulerSecret = "i".repeat(40);
+  const cases = [
+    makeUser({ id: USER_A, email_verified_at: null }),
+    makeUser({ id: USER_A, status: "unsubscribed", unsubscribed_at: new Date(), consent_at: null }),
+    makeUser({ id: USER_A, status: "deleted", deleted_at: new Date() }),
+  ];
+  for (const user of cases) {
+    const { handler, state } = createHarness({ users: [user] });
+    const res = await call(handler, {
+      method: "POST",
+      url: "/api/atlas/internal/test-message",
+      sameOrigin: false,
+      headers: { "x-atlas-scheduler-secret": schedulerSecret },
+    });
+    assert.equal(res.statusCode, 409);
+    assert.equal(state.emails.length, 0);
+    assert.equal(state.emailTokens.size, 0);
+  }
+});
+
+test("test message rate limit and provider failure never report success", async () => {
+  const schedulerSecret = "i".repeat(40);
+  const limited = createHarness({ users: [makeUser({ id: USER_A })], rateLimitCount: 4 });
+  const limitedRes = await call(limited.handler, {
+    method: "POST",
+    url: "/api/atlas/internal/test-message",
+    sameOrigin: false,
+    headers: { "x-atlas-scheduler-secret": schedulerSecret },
+  });
+  assert.equal(limitedRes.statusCode, 429);
+  assert.equal(limited.state.emails.length, 0);
+  assert.equal(limited.state.emailTokens.size, 0);
+  const failed = createHarness({
+    users: [makeUser({ id: USER_A })],
+    sendEmail: async () => ({ ok: false, reason: "provider_rejected" }),
+  });
+  const failedRes = await call(failed.handler, {
+    method: "POST",
+    url: "/api/atlas/internal/test-message",
+    sameOrigin: false,
+    headers: { "x-atlas-scheduler-secret": schedulerSecret },
+  });
+  assert.equal(failedRes.statusCode, 502);
+  assert.match(json(failedRes).error, /could not send/);
 });

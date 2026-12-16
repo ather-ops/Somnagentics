@@ -98,6 +98,14 @@ export function verifyAtlasToken(token, secret, purpose) {
   }
 }
 
+export function safeAtlasSecretEqual(provided, expected) {
+  if (typeof provided !== "string" || typeof expected !== "string" || expected.length < 32) return false;
+  const suppliedBuffer = Buffer.from(provided, "utf8");
+  const expectedBuffer = Buffer.from(expected, "utf8");
+  return suppliedBuffer.length === expectedBuffer.length &&
+    timingSafeEqual(suppliedBuffer, expectedBuffer);
+}
+
 export function readAtlasCookie(header, name = ATLAS_SESSION_COOKIE) {
   for (const part of String(header || "").split(";")) {
     const separator = part.indexOf("=");
@@ -157,6 +165,8 @@ export function atlasEnvironmentConfig(env = process.env) {
     databaseUrl: read("DATABASE_URL"),
     rateLimitSecret: read("RATE_LIMIT_SECRET"),
     tokenSecret: read("ATLAS_TOKEN_SECRET"),
+    schedulerSecret: read("ATLAS_SCHEDULER_SECRET"),
+    testRecipient: normalizeEmail(read("ATLAS_TEST_RECIPIENT")),
     resendApiKey: read("RESEND_API_KEY"),
     fromEmail: read("ATLAS_FROM_EMAIL"),
     publicBaseUrl: read("ATLAS_PUBLIC_BASE_URL"),

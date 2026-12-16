@@ -60,6 +60,23 @@ export function buildVerificationEmail(link) {
   };
 }
 
+export function buildAtlasTestMessage(unsubscribeUrl) {
+  const safe = safeHttpsLink(unsubscribeUrl);
+  if (!safe) return null;
+  const text = [
+    "This is a one-recipient Atlas delivery test.",
+    "No job search, matching, or six-hour digest schedule is running.",
+    "",
+    `Unsubscribe: ${safe}`,
+    "",
+    "If you did not expect this message, use the unsubscribe link.",
+  ].join("\n");
+  return {
+    subject: "Atlas single-recipient test message",
+    text,
+  };
+}
+
 function safeLog(stage, reason, status) {
   const parts = [`stage=${stage}`];
   if (Number.isInteger(status)) parts.push(`status=${status}`);
