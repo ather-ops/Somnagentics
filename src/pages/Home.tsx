@@ -145,7 +145,7 @@ function ContactChannels({ onAsk }: { onAsk: () => void }) {
   );
 }
 
-export default function Home() {
+export default function Home({ embedded = false }: { embedded?: boolean } = {}) {
   const { hash } = useLocation();
   useEffect(() => {
     if (!hash) return;
@@ -176,7 +176,7 @@ export default function Home() {
 
   return <>
     <section className="g-hero" aria-labelledby="g-hero-title">
-      <div className="g-hero__visual" aria-hidden="true"><img src="/images/sky-garden.svg" width="1200" height="1040" fetchPriority="high" alt="" /><div className="g-hero__art-title">The art<br />of growing.</div></div>
+      {!embedded && <div className="g-hero__visual" aria-hidden="true"><img src="/images/sky-garden.svg" width="1200" height="1040" fetchPriority="high" alt="" /><div className="g-hero__art-title">The art<br />of growing.</div></div>}
       <div className="g-container g-hero__inner">
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
@@ -252,7 +252,7 @@ export default function Home() {
 
       <div className="g-process__row g-process__row--reverse">
         <Reveal className="g-process__copy"><span className="g-stage-label g-stage-label--orange"><Icon name="chart" size={13} />UNDERSTAND</span><MotionText as="h2" step={36}>A clearer view,<br />in every direction.</MotionText><p>Not just more charts. The right ones, with the story behind them.</p><ul><li><Icon name="chart" size={17} />Explore trends, customers and performance</li><li><Icon name="document" size={17} />Get findings explained in plain English</li><li><Icon name="shield" size={17} />Know the limits as well as the opportunities</li></ul><Link to="/platform" className="button button-orange">See the dashboard <Icon name="arrow" size={14} /></Link></Reveal>
-        <Reveal className="g-process__visual g-process__visual--report"><div className="report-period" role="group" aria-label="Sample report period">{["This month", "This quarter"].map((label, index) => <button key={label} aria-pressed={period === index} type="button" onClick={() => setPeriod(index)}>{label}</button>)}</div><ReportPreview period={period} /></Reveal>
+        <Reveal className="g-process__visual g-process__visual--report"><div className="report-period" role="group" aria-label="Sample report period">{["This month", "This quarter"].map((label, index) => <button key={label} aria-pressed={period === index} type="button" onClick={() => setPeriod(index)}>{label}</button>)}</div><ReportPreview period={period} abstract={embedded} /></Reveal>
       </div>
 
       <div className="g-process__row">

@@ -23,11 +23,11 @@ export function LineChart({ period = 0 }: { period?: number }) {
   </svg>;
 }
 
-export function ReportPreview({ period = 0 }: { period?: number }) {
+export function ReportPreview({ period = 0, abstract = false }: { period?: number; abstract?: boolean }) {
   const [failed, setFailed] = useState(false);
   return <div className="report-preview">
     <div className="report-preview__cover">
-      <img src={failed ? gardenArt : "https://images.pexels.com/photos/33737110/pexels-photo-33737110.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"} width="1200" height="627" loading="lazy" decoding="async" onError={() => setFailed(true)} alt="Pink cosmos flowers reaching toward a clear blue sky" />
+      {abstract ? <span className="report-preview__abstract" aria-hidden="true" /> : <img src={failed ? gardenArt : "https://images.pexels.com/photos/33737110/pexels-photo-33737110.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200"} width="1200" height="627" loading="lazy" decoding="async" onError={() => setFailed(true)} alt="Pink cosmos flowers reaching toward a clear blue sky" />}
       <div><small>YOUR BUSINESS / A CLEARER PICTURE</small><strong>The shape<br />of growth.</strong><span>Illustrative report</span></div>
     </div>
     <div className="report-preview__body"><div><span>Revenue overview</span><strong>{period ? "$138,720" : "$48,210"}<small>Sample data</small></strong></div><LineChart period={period} /><div className="report-preview__axis"><span>Beginning of period</span><span>Today</span></div></div>
