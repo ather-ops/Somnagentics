@@ -229,3 +229,106 @@ test("the sender warning explains why other recipients never receive mail", () =
   const warning = alertiSenderWarning(() => ({ apiKey: "re_secret_key_123", from: "Alerti <alerts@verified.example.com>" }));
   assert.ok(!warning.includes("re_secret_key_123"));
 });
+
+test("Brevo sends to any recipient without a verified domain, with a UUID idempotency key", async () => {
+  let request;
+  const send = createAlertiEmailSender({
+    getConfig: () => ({ provider: "brevo", brevoApiKey: "xkeysib-secretkey123", from: "Alerti <pirather8@gmail.com>" }),
+    fetchFn: async (url, options) => {
+      request = { url, options };
+      return { ok: true, status: 201, json: async () => ({ messageId: "brevo-message-77" }) };
+    },
+  });
+  const result = await send(message);
+  assert.equal(result.ok, true);
+  assert.equal(result.providerMessageId, "brevo-message-77");
+  assert.equal(request.url, "https://api.brevo.com/v3/smtp/email");
+  assert.equal(request.options.headers["api-key"], "xkeysib-secretkey123");
+  assert.equal(request.options.headers["Idempotency-Key"], undefined);
+  const body = JSON.parse(request.options.body);
+  assert.deepEqual(body.sender, { name: "Alerti", email: "pirather8@gmail.com" });
+  assert.deepEqual(body.to, [{ email: "customer@example.com" }]);
+  assert.equal(body.subject, message.subject);
+  assert.equal(body.textContent, message.text);
+  assert.match(body.headers.idempotencyKey, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-a[0-9a-f]{3}-[0-9a-f]{12}$/);
+});
+
+test("the same Brevo message always produces the same idempotency key", async () => {
+  const keys = [];
+  const send = createAlertiEmailSender({
+    getConfig: () => ({ provider: "brevo", brevoApiKey: "xkeysib-secretkey123", from: "alerts@example.com" }),
+    fetchFn: async (url, options) => {
+      keys.push(JSON.parse(options.body).headers.idempotencyKey);
+      return { ok: true, status: 201, json: async () => ({ messageId: "brevo-1" }) };
+    },
+  });
+  await send(message);
+  await send(message);
+  assert.equal(keys[0], keys[1]);
+  const changed = createAlertiEmailSender({
+    getConfig: () => ({ provider: "brevo", brevoApiKey: "xkeysib-secretkey123", from: "alerts@example.com" }),
+    fetchFn: async (url, options) => {
+      keys.push(JSON.parse(options.body).headers.idempotencyKey);
+      return { ok: true, status: 201, json: async () => ({ messageId: "brevo-2" }) };
+    },
+  });
+  await changed({ ...message, idempotencyKey: "another-logical-email" });
+  assert.notEqual(keys[0], keys[2]);
+});
+
+test("a Brevo duplicate response is treated as already sent, not a failure", async () => {
+  let calls = 0;
+  const send = createAlertiEmailSender({
+    getConfig: () => ({ provider: "brevo", brevoApiKey: "xkeysib-secretkey123", from: "alerts@example.com" }),
+    fetchFn: async () => {
+      calls += 1;
+      return { ok: false, status: 400, text: async () => JSON.stringify({ code: "duplicate_parameter", message: "Duplicate" }) };
+    },
+    retryDelayMs: 0,
+  });
+  const lines = await captureLogs(async () => {
+    const result = await send(message);
+    assert.equal(result.ok, true);
+    assert.match(result.message, /already sent/i);
+  });
+  assert.equal(calls, 1);
+  assert.ok(lines.every(line => !line.includes("xkeysib-secretkey123") && !line.includes("customer@example.com")));
+});
+
+test("Brevo auth errors give actionable, secret-free guidance", async () => {
+  const send = createAlertiEmailSender({
+    getConfig: () => ({ provider: "brevo", brevoApiKey: "xkeysib-secretkey123", from: "alerts@example.com" }),
+    fetchFn: async () => ({ ok: false, status: 401, text: async () => JSON.stringify({ code: "unauthorized", message: "Key not found for owner@example.org" }) }),
+    retryDelayMs: 0,
+  });
+  const lines = await captureLogs(async () => {
+    const result = await send(message);
+    assert.equal(result.ok, false);
+    assert.equal(result.status, 401);
+    assert.match(result.message, /BREVO_API_KEY/);
+    assert.ok(!result.message.includes("owner@example.org"));
+    assert.ok(!result.message.includes("xkeysib-secretkey123"));
+  });
+  assert.ok(lines.every(line => !line.includes("xkeysib-secretkey123") && !line.includes("owner@example.org")));
+});
+
+test("a Brevo sender must be one valid address and no request is made without it", async () => {
+  let calls = 0;
+  const send = createAlertiEmailSender({
+    getConfig: () => ({ provider: "brevo", brevoApiKey: "xkeysib-secretkey123", from: "not-an-address" }),
+    fetchFn: async () => { calls += 1; return okResponse(); },
+  });
+  await captureLogs(async () => {
+    const result = await send(message);
+    assert.equal(result.ok, false);
+    assert.equal(result.reason, "invalid_message");
+  });
+  assert.equal(calls, 0);
+});
+
+test("the no-domain option is explained in the workspace warning", () => {
+  assert.equal(alertiSenderWarning(() => ({ provider: "brevo", brevoApiKey: "xkeysib-abc", from: "alerts@example.com" })), "");
+  assert.match(alertiSenderWarning(() => ({ provider: "brevo", brevoApiKey: "", from: "alerts@example.com" })), /BREVO_API_KEY/);
+  assert.match(alertiSenderWarning(() => ({ provider: "brevo", brevoApiKey: "xkeysib-abc", from: "pirather8@gmail.com" })), /spam/i);
+  assert.match(alertiSenderWarning(() => ({ apiKey: "re_abc", from: "Alerti <onboarding@resend.dev>" })), /ALERTI_EMAIL_PROVIDER=brevo/);
+});
