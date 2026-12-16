@@ -14,7 +14,7 @@ function readInitial(): Theme {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     if (saved === "light" || saved === "dark") return saved;
   } catch { /* Storage can be unavailable in private browsing. */ }
-  return "light"; // Keep the white theme as the default.
+  return "dark"; // Match the dark reference design; white remains one click away.
 }
 
 let current: Theme = readInitial();
@@ -26,7 +26,7 @@ function apply(theme: Theme) {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0d1117" : "#ffffff");
+      ?.setAttribute("content", theme === "dark" ? "#1e1c1a" : "#f9f9f8");
   }
   try { window.localStorage.setItem(STORAGE_KEY, theme); } catch { /* Ignore. */ }
   listeners.forEach(listener => listener(theme));
@@ -130,6 +130,7 @@ const STAGES = [
 
 const PAGES = [
   { label: "Home", to: "/", tone: "blue" },
+  { label: "Reference", to: "/reference-direction", tone: "green" },
   { label: "Linear", to: "/linear-direction", tone: "purple" },
   { label: "Services", to: "/services", tone: "green" },
   { label: "Platform", to: "/platform", tone: "green" },

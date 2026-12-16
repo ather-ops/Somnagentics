@@ -33,6 +33,7 @@ const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
     title: "Explore",
     links: [
       { label: "Platform demo", to: "/platform" },
+      { label: "Reference direction", to: "/reference-direction" },
       { label: "Linear direction", to: "/linear-direction" },
       { label: "Project presentations", to: "/?demo=cafe-sales" },
       { label: "Engagement blueprints", to: "/work" },
