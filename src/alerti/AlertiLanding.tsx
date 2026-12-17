@@ -3,7 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import { Icon } from "../components/Icon";
 import { ALERTI_TOPICS } from "./topics";
 import { useScrollMotion, useParallax } from "../components/Motion";
-import Wordmark from "./Wordmark";
 import AlertiTools from "./AlertiTools";
 import FeatureIllustration from "./FeatureIllustration";
 
@@ -16,7 +15,7 @@ const STATS = [
 
 const QUOTE = {
   body: "Alerti helps merchants explore a simple question: what changed while I was away? Its beta workspace brings catalog information together in one place.",
-  name: "Atherva Automations",
+  name: "Somnagentics",
   role: "Product team · live beta",
 };
 
@@ -92,7 +91,7 @@ const FAQ = [
 
 const FOOTER_GROUPS = [
   { title: "Product", links: [["The vision", "#alerti-features"], ["How it works", "#alerti-how"], ["Workspace", "/alerti/app"], ["Competitors", "/alerti/app/stores"]] },
-  { title: "Company", links: [["Atherva", "/"], ["Contact", "/contact"], ["Privacy", "/privacy"]] },
+  { title: "Company", links: [["Somnagentics", "/"], ["Contact", "/contact"], ["Privacy", "/privacy"]] },
 ];
 
 export default function AlertiLanding() {
@@ -118,8 +117,7 @@ export default function AlertiLanding() {
       {/* nav */}
       <header className="al-nav">
         <Link className="al-brand" to="/alerti">
-          <img className="al-logo-mark" src="/images/alerti/alerti-mark.png" alt="" />
-          <Wordmark round={false} />
+          <img className="al-brand__logo" src="/images/branding/alerti-logo.png" alt="alerti" />
         </Link>
         <nav className="al-nav__links" aria-label="Alerti">
           <a href="#alerti-features">Features</a>
@@ -145,7 +143,7 @@ export default function AlertiLanding() {
         <span className="al-hero__note" data-motion="fade" data-delay="230">Workspace availability depends on configuration</span>
         <div className="al-craft-window" aria-label="Illustration of the Alerti workspace using example content">
           <div className="al-craft-window__top"><div className="al-craft-dots"><i /><i /><i /></div><span>YOUR ALERTI WORKSPACE</span><small>ILLUSTRATIVE PREVIEW</small></div>
-          <div className="al-craft-window__body"><aside><b><img src="/images/alerti/alerti-mark.png" alt="" /> alerti</b><span className="is-selected">◫ &nbsp; Overview</span><span>▧ &nbsp; Stores</span><span>◈ &nbsp; Products</span><span>◷ &nbsp; Reports</span><span>○ &nbsp; Settings</span></aside>
+          <div className="al-craft-window__body"><aside><b><img src="/images/branding/alerti-mark.png" alt="" /> alerti</b><span className="is-selected">◫ &nbsp; Overview</span><span>▧ &nbsp; Stores</span><span>◈ &nbsp; Products</span><span>◷ &nbsp; Reports</span><span>○ &nbsp; Settings</span></aside>
             <div className="al-craft-window__main"><div className="al-craft-window__heading"><div><small>YOUR WORKSPACE</small><strong>A little more in the know.</strong><p>Keep your catalog view clear and considered.</p></div><span>Example data</span></div>
               <div className="al-craft-window__cards"><div><small>STOREFRONTS</small><strong>All in one place</strong><span>Public catalogs</span></div><div><small>PRODUCTS</small><strong>Details that matter</strong><span>Explore changes</span></div><div><small>REPORTS</small><strong>See the bigger picture</strong><span>Readable summaries</span></div></div>
               <div className="al-craft-window__activity"><b>Recent activity</b><span>Sample content shown for illustration</span><i /><i /></div>
@@ -322,8 +320,8 @@ export default function AlertiLanding() {
       <footer className="al-footer">
         <div className="al-footer__top">
           <div className="al-footer__brand">
-            <Link className="al-brand" to="/alerti" aria-label="Alerti home"><img className="al-logo-mark" src="/images/alerti/alerti-mark.png" alt="" /><Wordmark round={false} /></Link>
-            <p>Alerti is live in beta by Atherva Automations. Workspace features, monitoring and delivery depend on configuration and availability.</p>
+            <Link className="al-brand" to="/alerti" aria-label="Alerti home"><img className="al-brand__logo" src="/images/branding/alerti-logo.png" alt="alerti" /></Link>
+            <p>Alerti is live in beta by Somnagentics. Workspace features, monitoring and delivery depend on configuration and availability.</p>
           </div>
           {FOOTER_GROUPS.map((group) => (
             <div key={group.title} className="al-footer__group">
@@ -335,7 +333,7 @@ export default function AlertiLanding() {
           ))}
         </div>
         <div className="al-footer__legal">
-          <span>© {new Date().getFullYear()} Atherva Automations</span>
+          <span>© {new Date().getFullYear()} Somnagentics</span>
           <span>Live beta</span>
         </div>
       </footer>

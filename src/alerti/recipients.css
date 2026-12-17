@@ -5,23 +5,23 @@
 .alerti-recipients-heading p{margin:0;color:#75817b;font-size:14px}
 .alerti-recipient-state{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce4df;border-radius:999px;padding:9px 12px;color:#64736b;font-size:11px;white-space:nowrap}
 .alerti-recipient-state i{width:7px;height:7px;border-radius:50%;background:#aab4ae}
-.alerti-recipient-state.is-set i{background:#31956a}
-.alerti-recipient-card{max-width:760px;padding:26px;border:1px solid #e0e7e2;border-radius:18px;background:#fff;box-shadow:0 12px 40px #1a30240a}
+.alerti-recipient-state.is-set i{background:#453195}
+.alerti-recipient-card{max-width:760px;padding:26px;border:1px solid #e0e7e2;border-radius:18px;background:#fff;box-shadow:0 12px 40px #1e1a300a}
 .alerti-recipient-card__intro{display:flex;align-items:flex-start;gap:14px;margin-bottom:26px}
-.alerti-recipient-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:#edf4ef;color:#527b62}
+.alerti-recipient-icon{display:grid;place-items:center;width:42px;height:42px;flex:none;border-radius:12px;background:#eeedf4;color:#527b62}
 .alerti-recipient-card h2{margin:1px 0 7px;font-size:18px;color:#26382e}
 .alerti-recipient-card__intro p{max-width:570px;margin:0;color:#75817b;font-size:13px;line-height:1.65}
 .alerti-recipient-form label{display:block;margin-bottom:8px;color:#33443a;font-size:12px;font-weight:650}
 .alerti-recipient-form__row{display:flex;gap:10px}
-.alerti-recipient-form input{flex:1;min-width:0;border:1px solid #dce4df;border-radius:10px;padding:13px 14px;color:#24372d;background:#fff;font:inherit;font-size:14px;outline:none}
+.alerti-recipient-form input{flex:1;min-width:0;border:1px solid #dce4df;border-radius:10px;padding:13px 14px;color:#282437;background:#fff;font:inherit;font-size:14px;outline:none}
 .alerti-recipient-form input:focus{border-color:#83a995;box-shadow:0 0 0 3px #83a99522}
-.alerti-recipient-form button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border:0;border-radius:10px;padding:0 17px;background:#1d3328;color:#fff;font:inherit;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
+.alerti-recipient-form button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;border:0;border-radius:10px;padding:0 17px;background:#211d33;color:#fff;font:inherit;font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
 .alerti-recipient-form button:disabled{opacity:.5;cursor:not-allowed}
 .alerti-recipient-form small{display:block;margin-top:10px;color:#89938e;font-size:11px;line-height:1.55}
 .alerti-recipient-loading{padding:20px 0;color:#75817b;font-size:13px}
-.alerti-recipient-message{display:flex;align-items:center;gap:8px;margin-top:17px;padding:12px 14px;border-radius:10px;background:#edf4ef;color:#365b45;font-size:12px;line-height:1.5}
+.alerti-recipient-message{display:flex;align-items:center;gap:8px;margin-top:17px;padding:12px 14px;border-radius:10px;background:#eeedf4;color:#3d365b;font-size:12px;line-height:1.5}
 .alerti-recipient-message.is-error{background:#fff0ee;color:#a13c32}
-.alerti-recipient-info{display:flex;align-items:flex-start;gap:12px;max-width:760px;margin-top:20px;padding:17px 19px;border:1px solid #e3ebe5;border-radius:13px;background:#fbfdfb;color:#527b62}
+.alerti-recipient-info{display:flex;align-items:flex-start;gap:12px;max-width:760px;margin-top:20px;padding:17px 19px;border:1px solid #e3ebe5;border-radius:13px;background:#fbfbfd;color:#527b62}
 .alerti-recipient-info strong{display:block;color:#34483b;font-size:12px}
 .alerti-recipient-info p{margin:5px 0 0;color:#78867d;font-size:11px;line-height:1.6}
 .alerti-recipient-limit{max-width:760px;margin-top:15px;color:#929c96;font-size:10px;line-height:1.6}

@@ -12,13 +12,13 @@
 .marketify-art { position: relative; overflow: hidden; padding: 32px; display: flex; flex-direction: column; background: radial-gradient(circle at 12% 85%,#2c3678,transparent 44%),#111b3b; color: white; }
 .marketify-art__brand { display: flex; align-items: center; gap: 9px; letter-spacing: .11em; font-size: 13px; font-weight: 800; }.marketify-art__brand > span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: #476de9; }.marketify-art__brand small { font-size: 7px; color: #a9b9e2; letter-spacing: .1em; }
 .marketify-art__visual { position: relative; height: 240px; margin: 30px -15px 18px; }.marketify-art__visual img { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; opacity: .9; }.marketify-art__float { position: absolute; display: flex; align-items: center; gap: 6px; padding: 8px 10px; color: #e6eeff; background: #233b76e8; border: 1px solid #8faeff70; border-radius: 9px; font-size: 8px; font-weight: 700; letter-spacing: .08em; box-shadow: 0 8px 20px #060d27aa; animation: marketify-float 4s ease-in-out infinite; }.marketify-art__float--a { top: 35px; right: 5px; }.marketify-art__float--b { bottom: 15px; left: 8px; animation-delay: -2s; }
-.marketify-art h2 { font-size: clamp(27px,3vw,37px); line-height: 1.15; letter-spacing: -.05em; }.marketify-art h2 em { font-style: normal; color: #aab6ff; }.marketify-art > p { margin-top: 16px; color: #bac8e8; font-size: 12px; line-height: 1.8; }.marketify-art__footer { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 25px; color: #9eacd3; font-size: 8px; font-weight: 700; letter-spacing: .1em; }.marketify-art__footer > span:first-child { width: 7px; height: 7px; background: #91d6bd; border-radius: 50%; }
+.marketify-art h2 { font-size: clamp(27px,3vw,37px); line-height: 1.15; letter-spacing: -.05em; }.marketify-art h2 em { font-style: normal; color: #aab6ff; }.marketify-art > p { margin-top: 16px; color: #bac8e8; font-size: 12px; line-height: 1.8; }.marketify-art__footer { display: flex; align-items: center; gap: 7px; margin-top: auto; padding-top: 25px; color: #9eacd3; font-size: 8px; font-weight: 700; letter-spacing: .1em; }.marketify-art__footer > span:first-child { width: 7px; height: 7px; background: #9f91d6; border-radius: 50%; }
 .marketify-form-wrap { padding: 38px 40px 36px; min-width: 0; background: #fff; color: #1b2848; }.marketify-form__heading > span { color: #6279cd; font-size: 9px; font-weight: 800; letter-spacing: .12em; }.marketify-form__heading h2 { font-size: 30px; letter-spacing: -.05em; margin-top: 9px; }.marketify-form__heading h2 span { color: #6e65e8; }.marketify-form__heading p { margin-top: 8px; color: #73809c; font-size: 12px; line-height: 1.7; }
 .marketify-form { display: grid; gap: 14px; margin-top: 22px; }.marketify-form__section { display: flex; gap: 9px; align-items: center; color: #8b99b5; font-size: 9px; letter-spacing: .1em; }.marketify-form__section span { color: #675fe2; font-weight: 800; }.marketify-form__section i { flex: 1; height: 1px; background: #e6ebf5; }.marketify-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .marketify-form label, .marketify-features legend { display: block; font-size: 11px; font-weight: 700; color: #374660; }.marketify-form label b, .marketify-features legend b { color: #7565e5; }.marketify-form label small { font-size: 9px; color: #99a4b8; font-weight: 400; }.marketify-form input:not([type="checkbox"]), .marketify-form select, .marketify-form textarea { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid #d9e2ef; border-radius: 8px; background: #fbfcff; color: #273650; font-size: 12px; line-height: 1.5; }.marketify-form textarea { resize: vertical; }.marketify-form input:focus, .marketify-form select:focus, .marketify-form textarea:focus { outline: 2px solid #889cff; outline-offset: 1px; }.marketify-form input::placeholder, .marketify-form textarea::placeholder { color: #a1adc0; }
 .marketify-features { padding: 0; margin: 0; border: 0; }.marketify-features > p { margin-top: 3px; color: #96a2b5; font-size: 10px; }.marketify-features > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }.marketify-features label { position: relative; padding: 7px 10px; border: 1px solid #dce5f3; border-radius: 999px; color: #64748e; font-size: 10px; font-weight: 600; cursor: pointer; }.marketify-features label.is-selected { color: #4f51bc; border-color: #a4aaf2; background: #eff0ff; }.marketify-features input { position: absolute; opacity: 0; }.marketify-features label:has(input:focus-visible) { outline: 2px solid #889cff; outline-offset: 2px; }
 .marketify-consent { display: flex !important; gap: 9px; align-items: start; color: #6a7891 !important; font-size: 10px !important; font-weight: 400 !important; line-height: 1.7; }.marketify-consent input { margin: 3px 0 0; accent-color: #655ee5; flex-shrink: 0; }.marketify-consent a { color: #4d66c9; text-decoration: underline; }.marketify-submit { width: 100%; border: 0; min-height: 44px; }.marketify-submit:disabled { opacity: .65; cursor: wait; }.marketify-form__fine { display: flex; justify-content: center; align-items: center; gap: 5px; color: #909eb2; font-size: 10px; }.marketify-error { padding: 10px; border: 1px solid #f4b9b9; border-radius: 8px; background: #fff1f1; color: #a52828; font-size: 11px; line-height: 1.6; }
-.marketify-success { min-height: 450px; display: flex; flex-direction: column; align-items: start; justify-content: center; }.marketify-success > span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #2d9272; background: #e5f8f0; }.marketify-success h2 { margin-top: 20px; font-size: 27px; letter-spacing: -.04em; }.marketify-success p { margin: 14px 0 24px; color: #72819c; font-size: 13px; line-height: 1.8; }
+.marketify-success { min-height: 450px; display: flex; flex-direction: column; align-items: start; justify-content: center; }.marketify-success > span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; color: #412d92; background: #e9e5f8; }.marketify-success h2 { margin-top: 20px; font-size: 27px; letter-spacing: -.04em; }.marketify-success p { margin: 14px 0 24px; color: #72819c; font-size: 13px; line-height: 1.8; }
 /* Multicolour travelling edge for Alyxa; preserve the existing launcher layout. */
 .alyxa-launcher { isolation: isolate; border: 2px solid transparent !important; background: linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--alyxa-angle),#3069f1,#a170ff,#ffb6a2,#3069f1) border-box !important; animation: alyxa-edge 5s linear infinite; }
 @property --alyxa-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
@@ -52,50 +52,50 @@
 @media (max-width: 700px) { .marketify-scroll { max-height: calc(100dvh - 26px); border-radius: 13px; } }
 
 /* Marketify's own visual identity: white space, a black M mark and vivid campaign tags. */
-.marketify-banner { background: #f5f7f3; color: #141914; border-color: #dce7dc; box-shadow: 0 12px 30px #142c1510; }
+.marketify-banner { background: #f4f3f7; color: #141914; border-color: #dce7dc; box-shadow: 0 12px 30px #19142c10; }
 .marketify-banner__icon { padding: 0; overflow: hidden; border: 0; background: #000; box-shadow: none; }
 .marketify-banner__icon img { width: 100%; height: 100%; object-fit: cover; }
-.marketify-banner__copy span { color: #378443; }
+.marketify-banner__copy span { color: #463784; }
 .marketify-banner__copy p { color: #626e63; }
-.marketify-banner__cta, .marketify-submit { background: #139e30; box-shadow: 0 6px 18px #139e3030; color: #fff; }
-.marketify-banner__cta:hover, .marketify-submit:hover { background: #0d8125; box-shadow: 0 8px 22px #139e3040; }
+.marketify-banner__cta, .marketify-submit { background: #361f92; box-shadow: 0 6px 18px #361f9230; color: #fff; }
+.marketify-banner__cta:hover, .marketify-submit:hover { background: #2b1975; box-shadow: 0 8px 22px #361f9240; }
 .marketify-banner__dismiss { background: #e4ebe2; color: #445346; }
-.marketify-banner__dismiss:hover { background: #d5e3d3; }
-.marketify-modal { background: linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--marketify-angle, 0deg), #15a736, #ffc442, #ff927b, #6298f3, #15a736) border-box; box-shadow: 0 24px 100px #030a1a70, 0 0 25px #6dcf8a55; }
+.marketify-banner__dismiss:hover { background: #d6d3e3; }
+.marketify-modal { background: linear-gradient(#fff,#fff) padding-box, conic-gradient(from var(--marketify-angle, 0deg), #39219b, #ffc442, #ff927b, #6298f3, #39219b) border-box; box-shadow: 0 24px 100px #030a1a70, 0 0 25px #816dcf55; }
 .marketify-art { background: linear-gradient(160deg,#fff 55%,#eff2ee); color: #161b17; border-right: 1px solid #e8eee7; }
 .marketify-art__brand { color: #111; }
 .marketify-art__brand img { display: block; width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
 .marketify-art__brand > span:not(.brand) { color: #151b16; }
 .marketify-art__brand small { color: #718077; }
 .marketify-art__intro { margin-top: 70px; text-align: center; }
-.marketify-art__intro > span { color: #398443; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
+.marketify-art__intro > span { color: #483984; font-size: 9px; font-weight: 800; letter-spacing: .13em; }
 .marketify-art__intro h2 { margin-top: 14px; font-size: clamp(30px,3vw,42px); }
-.marketify-art__intro h2 em { color: #139e30; }
+.marketify-art__intro h2 em { color: #361f92; }
 .marketify-art__intro p { margin: 14px auto 0; max-width: 300px; color: #6a756a; font-size: 12px; line-height: 1.7; }
 .marketify-art__visual { height: auto; min-height: 220px; margin: 30px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.marketify-art__visual span { display: block; margin: -3px 0; padding: 4px 18px; border-radius: 12px; color: #202321; font-size: clamp(20px, 2.7vw, 30px); font-weight: 800; letter-spacing: -.06em; line-height: 1.15; box-shadow: 0 3px 9px #1b2a1b1a; }
-.marketify-art__visual span:nth-child(1) { background: #ffc945; transform: rotate(-8deg); }.marketify-art__visual span:nth-child(2) { background: #fa825f; transform: rotate(5deg); }.marketify-art__visual span:nth-child(3) { background: #f2a7b2; transform: rotate(-3deg); }.marketify-art__visual span:nth-child(4) { background: #aada83; transform: rotate(3deg); }.marketify-art__visual span:nth-child(5) { background: #6896ea; transform: rotate(-4deg); }.marketify-art__visual span:nth-child(6) { background: #48c2e2; transform: rotate(4deg); }
+.marketify-art__visual span { display: block; margin: -3px 0; padding: 4px 18px; border-radius: 12px; color: #202321; font-size: clamp(20px, 2.7vw, 30px); font-weight: 800; letter-spacing: -.06em; line-height: 1.15; box-shadow: 0 3px 9px #1e1b2a1a; }
+.marketify-art__visual span:nth-child(1) { background: #ffc945; transform: rotate(-8deg); }.marketify-art__visual span:nth-child(2) { background: #fa825f; transform: rotate(5deg); }.marketify-art__visual span:nth-child(3) { background: #f2a7b2; transform: rotate(-3deg); }.marketify-art__visual span:nth-child(4) { background: #9483da; transform: rotate(3deg); }.marketify-art__visual span:nth-child(5) { background: #6896ea; transform: rotate(-4deg); }.marketify-art__visual span:nth-child(6) { background: #48c2e2; transform: rotate(4deg); }
 .marketify-art__footer { color: #778578; }
-.marketify-art__footer > span:first-child { background: #18a63a; }
-.marketify-form__heading > span, .marketify-form__section span, .marketify-form__heading h2 span, .marketify-form label b, .marketify-features legend b { color: #168d31; }
-.marketify-features label.is-selected { color: #14732b; border-color: #87c893; background: #eaf7ec; }
-.marketify-form input:focus, .marketify-form select:focus, .marketify-form textarea:focus, .marketify-features label:has(input:focus-visible) { outline-color: #42a954; }
-.marketify-consent input { accent-color: #168d31; }
-.marketify-consent a { color: #147e2c; }
-.marketify-modal__close { color: #3e4c40; background: #edf2eb; }
-@media (max-width: 700px) { .marketify-art { padding: 24px; border-right: 0; border-bottom: 1px solid #e8eee7; }.marketify-art__intro { margin-top: 24px; }.marketify-art__intro h2 { font-size: 29px; }.marketify-art__visual { height: auto; min-height: 160px; margin: 24px 0 14px; }.marketify-art__visual span { font-size: 21px; }.marketify-modal__close { color: #3e4c40; background: #edf2eb; } }
+.marketify-art__footer > span:first-child { background: #3a219d; }
+.marketify-form__heading > span, .marketify-form__section span, .marketify-form__heading h2 span, .marketify-form label b, .marketify-features legend b { color: #321d86; }
+.marketify-features label.is-selected { color: #29186f; border-color: #9487c8; background: #edeaf7; }
+.marketify-form input:focus, .marketify-form select:focus, .marketify-form textarea:focus, .marketify-features label:has(input:focus-visible) { outline-color: #5742a9; }
+.marketify-consent input { accent-color: #321d86; }
+.marketify-consent a { color: #2d1a78; }
+.marketify-modal__close { color: #3e4c40; background: #ecebf2; }
+@media (max-width: 700px) { .marketify-art { padding: 24px; border-right: 0; border-bottom: 1px solid #e8eee7; }.marketify-art__intro { margin-top: 24px; }.marketify-art__intro h2 { font-size: 29px; }.marketify-art__visual { height: auto; min-height: 160px; margin: 24px 0 14px; }.marketify-art__visual span { font-size: 21px; }.marketify-modal__close { color: #3e4c40; background: #ecebf2; } }
 
 .marketify-story { padding: 105px 24px; background: #f5f6f2; color: #151b17; }
 .marketify-story__inner { max-width: 1200px; margin: auto; }
 .marketify-story__hero { display: grid; grid-template-columns: 1.4fr .6fr; align-items: center; gap: 60px; }
-.marketify-story__eyebrow, .marketify-story__intro > span, .marketify-story__workflow > div > span, .marketify-story__details span { color: #168a32; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
-.marketify-story__eyebrow i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #21b341; }
+.marketify-story__eyebrow, .marketify-story__intro > span, .marketify-story__workflow > div > span, .marketify-story__details span { color: #311c84; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.marketify-story__eyebrow i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #4125af; }
 .marketify-story__hero h2 { margin: 20px 0; font-size: clamp(38px, 6vw, 70px); line-height: 1.04; letter-spacing: -.065em; }
-.marketify-story__hero h2 span { color: #17a238; }
+.marketify-story__hero h2 span { color: #382099; }
 .marketify-story__hero p, .marketify-story__intro p, .marketify-story__workflow p, .marketify-story__details p { color: #59665b; font-size: 15px; line-height: 1.8; }
 .marketify-story__hero p { max-width: 650px; }
-.marketify-story__hero button { display: inline-flex; gap: 12px; align-items: center; margin-top: 26px; padding: 14px 20px; background: #159e32; color: white; border-radius: 8px; font-weight: 700; font-size: 13px; }
-.marketify-story__hero button:hover { background: #087c23; }
+.marketify-story__hero button { display: inline-flex; gap: 12px; align-items: center; margin-top: 26px; padding: 14px 20px; background: #371f94; color: white; border-radius: 8px; font-weight: 700; font-size: 13px; }
+.marketify-story__hero button:hover { background: #28176d; }
 .marketify-story__mark { justify-self: end; text-align: center; font-size: 14px; font-weight: 800; letter-spacing: .13em; }
 .marketify-story__mark img { display: block; width: min(280px, 100%); border-radius: 28px; margin-bottom: 16px; }
 .marketify-story__mark small { font-size: 8px; letter-spacing: .12em; color: #708072; }
@@ -103,19 +103,19 @@
 .marketify-story__intro h3, .marketify-story__workflow h3 { margin: 12px 0 16px; font-size: clamp(30px,4vw,46px); line-height: 1.1; letter-spacing: -.05em; }
 .marketify-story__agents { margin-top: 30px; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
 .marketify-story__agents article { background: white; border: 1px solid #e4eae2; border-radius: 14px; padding: 25px; min-height: 170px; }
-.marketify-story__agents article > span { color: #22a242; font-size: 11px; font-weight: 800; }.marketify-story__agents h4 { margin: 18px 0 8px; font-size: 17px; letter-spacing: -.03em; }.marketify-story__agents p { color: #69756a; font-size: 13px; line-height: 1.7; }
-.marketify-story__workflow { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin: 90px 0; padding: 40px; background: #e9f3e8; border-radius: 20px; }
-.marketify-story__steps { display: flex; flex-wrap: wrap; gap: 8px; }.marketify-story__steps span { padding: 10px 14px; border-radius: 8px; background: white; font-weight: 700; font-size: 12px; }.marketify-story__steps small { margin-right: 7px; color: #25943d; }
+.marketify-story__agents article > span { color: #3c22a2; font-size: 11px; font-weight: 800; }.marketify-story__agents h4 { margin: 18px 0 8px; font-size: 17px; letter-spacing: -.03em; }.marketify-story__agents p { color: #69756a; font-size: 13px; line-height: 1.7; }
+.marketify-story__workflow { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; margin: 90px 0; padding: 40px; background: #eae8f3; border-radius: 20px; }
+.marketify-story__steps { display: flex; flex-wrap: wrap; gap: 8px; }.marketify-story__steps span { padding: 10px 14px; border-radius: 8px; background: white; font-weight: 700; font-size: 12px; }.marketify-story__steps small { margin-right: 7px; color: #3b2594; }
 .marketify-story__details { display: grid; grid-template-columns: repeat(3,1fr); gap: 36px; }.marketify-story__details h3 { margin: 12px 0; font-size: 21px; letter-spacing: -.04em; }.marketify-story__details p { font-size: 13px; }.marketify-story__note { margin-top: 45px; padding-top: 18px; border-top: 1px solid #dce4da; color: #667268; font-size: 12px; line-height: 1.7; }
 @media (max-width: 700px) { .marketify-story { padding: 70px 20px; }.marketify-story__hero { grid-template-columns: 1fr; gap: 30px; }.marketify-story__mark { justify-self: start; display: flex; align-items: center; gap: 15px; text-align: left; }.marketify-story__mark img { width: 90px; border-radius: 16px; margin: 0; }.marketify-story__intro { margin-top: 65px; }.marketify-story__agents, .marketify-story__details { grid-template-columns: 1fr; }.marketify-story__agents article { min-height: 0; }.marketify-story__workflow { margin: 60px 0; padding: 25px; grid-template-columns: 1fr; gap: 24px; } }
 /* Supplied neon M artwork: retain the whole mark in each brand placement. */
-.marketify-banner__icon img, .marketify-art__brand img, .marketify-story__mark img { object-fit: contain; background: #071006; }
+.marketify-banner__icon img, .marketify-art__brand img, .marketify-story__mark img { object-fit: contain; background: #080610; }
 .marketify-banner__icon { overflow: visible; background: transparent; }
 .marketify-banner__icon img, .marketify-art__brand img, .marketify-story__mark img { background: transparent; object-fit: contain; }
 /* Celebration is rendered only after the server confirms the request was saved. */
 .marketify-success { position: relative; isolation: isolate; overflow: hidden; }
 .marketify-celebration { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.marketify-celebration i { position: absolute; top: 8%; left: calc(8% + var(--piece) * 4.8%); display: block; width: 7px; height: 12px; color: #73c879; background: #8ed9a0; border-radius: 2px; opacity: 0; animation: marketify-celebrate 2.4s calc(var(--piece) * .07s) ease-out forwards; }
+.marketify-celebration i { position: absolute; top: 8%; left: calc(8% + var(--piece) * 4.8%); display: block; width: 7px; height: 12px; color: #8473c8; background: #9d8ed9; border-radius: 2px; opacity: 0; animation: marketify-celebrate 2.4s calc(var(--piece) * .07s) ease-out forwards; }
 .marketify-celebration i:nth-child(3n) { width: auto; height: auto; background: none; font-size: 21px; color: #efbf4c; }.marketify-celebration i:nth-child(3n + 1) { background: #8daef2; }.marketify-celebration i:nth-child(4n) { background: #e7a9c4; }
 @keyframes marketify-celebrate { 0% { opacity: 0; transform: translateY(-40px) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(380px) rotate(330deg); } }
 @media (prefers-reduced-motion: reduce) { .marketify-celebration i { animation: none; } }

@@ -14,7 +14,7 @@
 .alerti-products-empty>svg{color:#83a995}
 .alerti-products-empty h2{margin:2px 0;color:#34443b;font-size:19px}
 .alerti-products-empty p{max-width:490px;margin:0;font-size:13px;line-height:1.65}
-.alerti-products-empty>a{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:#315e46;font-size:13px;font-weight:650;text-decoration:none}
+.alerti-products-empty>a{display:inline-flex;align-items:center;gap:7px;margin-top:8px;color:#3a315e;font-size:13px;font-weight:650;text-decoration:none}
 .alerti-products-blocked{display:grid;gap:5px;max-width:620px;margin-top:16px;padding:13px 15px;border:1px solid #f0dfc8;border-radius:11px;background:#fff9f0;color:#805c2d;text-align:left}
 .alerti-products-blocked strong{font-size:12px}
 .alerti-products-blocked span{font-size:12px;line-height:1.55}
@@ -43,12 +43,12 @@
 .alerti-product-detail__identity h2{margin:6px 0;font-size:19px;letter-spacing:-.025em}
 .alerti-product-detail__identity a{display:inline-flex;align-items:center;gap:5px;color:#6c8876;font-size:11px;text-decoration:none}
 .alerti-stock-pill{padding:6px 9px;border:1px solid #e2e8e3;border-radius:999px;color:#738078;font-size:10px;white-space:nowrap}
-.alerti-stock-pill.is-in{border-color:#d5e8da;background:#f1f8f2;color:#477452}
+.alerti-stock-pill.is-in{border-color:#d9d5e8;background:#f2f1f8;color:#504774}
 .alerti-stock-pill.is-out{border-color:#f0d9d6;background:#fff5f3;color:#a45b52}
 .alerti-product-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0}
 .alerti-product-metrics article strong{font-size:23px;letter-spacing:-.04em}
 .alerti-product-metrics article small{color:#89938e;font-size:10px;line-height:1.5}
-.alerti-product-metrics article strong.is-down{color:#368258}
+.alerti-product-metrics article strong.is-down{color:#453682}
 .alerti-product-metrics article strong.is-up{color:#b36b43}
 .alerti-price-panel{border:1px solid #e7ece8;border-radius:13px;padding:16px 15px 12px}
 .alerti-price-panel__heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
@@ -56,13 +56,13 @@
 .alerti-price-panel__heading p{margin:0;color:#8a958f;font-size:10px}
 .alerti-range-tabs{display:flex;gap:3px;padding:3px;border-radius:8px;background:#f1f4f1}
 .alerti-range-tabs button{border:0;border-radius:6px;padding:7px 9px;background:transparent;color:#77847b;font:inherit;font-size:10px;cursor:pointer;white-space:nowrap}
-.alerti-range-tabs button.is-active{background:#fff;color:#315e46;box-shadow:0 1px 3px #1b30220d}
+.alerti-range-tabs button.is-active{background:#fff;color:#3a315e;box-shadow:0 1px 3px #1f1b300d}
 .alerti-price-chart{width:100%;overflow:hidden}
 .alerti-price-chart svg{display:block;width:100%;height:auto;min-height:190px;overflow:visible}
 .alerti-chart-grid{stroke:#edf1ee;stroke-width:1}
 .alerti-chart-label{fill:#8b9690;font-size:10px}
-.alerti-chart-line{fill:none;stroke:#5f9270;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.alerti-chart-point{fill:#fff;stroke:#5f9270;stroke-width:2}
+.alerti-chart-line{fill:none;stroke:#695f92;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.alerti-chart-point{fill:#fff;stroke:#695f92;stroke-width:2}
 .alerti-price-chart__empty,.alerti-price-loading{display:grid;justify-items:center;gap:7px;min-height:190px;align-content:center;color:#78857d;font-size:12px;text-align:center}
 .alerti-price-chart__empty svg{color:#9aaa9f}
 .alerti-price-chart__empty strong{font-size:21px;color:#405448}
@@ -78,5 +78,5 @@
 .alerti-price-chart__legend span{display:inline-flex;align-items:center;gap:6px}
 .alerti-price-chart__legend i{width:8px;height:8px;border-radius:50%;display:inline-block}
 .alerti-price-chart__legend i.is-down{background:#dc5555}
-.alerti-price-chart__legend i.is-up{background:#239968}
+.alerti-price-chart__legend i.is-up{background:#3b2399}
 @media(max-width:620px){.alerti-price-chart__legend{justify-content:center}.alerti-price-panel__heading{flex-direction:column}.alerti-range-tabs{max-width:100%;overflow-x:auto}}

@@ -10,7 +10,7 @@ export function About() {
       <PageHero
         eyebrow="COMPANY"
         title={<>A small team with a<br />narrow, useful promise.</>}
-        lead="The Atherva Automations team exists because most small businesses sit on data they cannot use, and cannot justify hiring someone full-time to fix that."
+        lead="The Somnagentics team exists because most small businesses sit on data they cannot use, and cannot justify hiring someone full-time to fix that."
         meta={[{ label: "Founded", value: COMPANY.founded }, { label: "Based", value: COMPANY.hq }, { label: "Focus", value: "Owner-managed businesses" }]}
       />
 

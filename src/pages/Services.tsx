@@ -25,7 +25,7 @@ export function ServicesIndex() {
 
       <Band>
         <table className="pg-table">
-          <caption className="sr-only">Comparison of Atherva Automations services and their availability</caption>
+          <caption className="sr-only">Comparison of Somnagentics services and their availability</caption>
           <thead>
             <tr><th scope="col">Service</th><th scope="col">What it answers</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Link</span></th></tr>
           </thead>

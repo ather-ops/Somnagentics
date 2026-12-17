@@ -16,15 +16,15 @@ function useNow(ms = 30_000) {
 
 function Shell() {
   const { unread, profile, profileSaved } = useAtlas();
-  useEffect(() => { document.title = "Atlas workspace | Atherva Automations"; }, []);
+  useEffect(() => { document.title = "Rolevity workspace | Somnagentics"; }, []);
   return (
     <div className="atlas-app">
       <AtlasMotion />
       <aside className="atw-side">
-        <Link to="/atlas" className="at-brand" aria-label="Back to Atlas"><AtlasMark /><span>atlas</span></Link>
-        <small className="atw-side__by">by Atherva Automations</small>
+        <Link to="/rolevity" className="at-brand" aria-label="Back to Rolevity"><AtlasMark /><span>rolevity</span></Link>
+        <small className="atw-side__by">by Somnagentics</small>
         <div className="atw-side__state"><i />{atlasConnected ? "Connected" : "Preview workspace"}</div>
-        <nav className="atw-nav" aria-label="Atlas workspace">
+        <nav className="atw-nav" aria-label="Rolevity workspace">
           {NAV_ITEMS.map(item => (
             <NavLink key={item.to} to={item.to} end={"end" in item ? item.end : false} className={({ isActive }) => (isActive ? "is-active" : "")}>
               <Icon name={item.icon as IconName} size={17} />
@@ -35,7 +35,7 @@ function Shell() {
         </nav>
         <div className="atw-side__foot">
           <p>{profileSaved ? `Preview profile: ${profile.name || "preview user"}` : "No profile yet. Start with the setup agent."}</p>
-          <Link to="/atlas">Back to Atlas</Link>
+          <Link to="/rolevity">Back to Rolevity</Link>
         </div>
       </aside>
       <main className="atw-main"><Outlet /></main>
@@ -67,7 +67,7 @@ export function OverviewPage() {
   const applied = Object.values(stages).filter(s => s !== "Saved").length;
   return (
     <section className="atw-page">
-      <Head kicker="Overview" title={profileSaved && profile.name ? `Hello, ${profile.name.split(" ")[0]}` : "Welcome to Atlas"} lead="Explore illustrative matches, alerts and a sample digest schedule." right={<span className={`atw-pill ${paused ? "" : "is-live"}`}><i />{paused ? "Digests paused" : "Digest schedule preview"}</span>} />
+      <Head kicker="Overview" title={profileSaved && profile.name ? `Hello, ${profile.name.split(" ")[0]}` : "Welcome to Rolevity"} lead="Explore illustrative matches, alerts and a sample digest schedule." right={<span className={`atw-pill ${paused ? "" : "is-live"}`}><i />{paused ? "Digests paused" : "Digest schedule preview"}</span>} />
       <PreviewNotice />
       <div className="atw-tiles">
         <article className="atw-tile atw-tile--pink"><span>New matches</span><strong>{matches.length}</strong><small>{strong} strong</small></article>
@@ -77,7 +77,7 @@ export function OverviewPage() {
       </div>
       <div className="atw-grid2">
         <article className="atw-card">
-          <div className="atw-card__head"><h2>Top matches</h2><Link to="/atlas/app/matches">View all</Link></div>
+          <div className="atw-card__head"><h2>Top matches</h2><Link to="/rolevity/app/matches">View all</Link></div>
           {matches.slice(0, 4).map(j => <MiniJob key={j.id} job={j} />)}
         </article>
         <div className="atw-stack">
@@ -85,10 +85,10 @@ export function OverviewPage() {
             <div className="atw-card__head"><h2>Profile</h2><span>{completeness} percent</span></div>
             <div className="atw-progress" role="progressbar" aria-valuenow={completeness} aria-valuemin={0} aria-valuemax={100} aria-label="Profile completeness"><u style={{ width: `${completeness}%` }} /></div>
             <p className="atw-muted">{completeness >= 100 ? "Your profile is complete." : "Add sample details to explore the interface. Matches are not calculated from them."}</p>
-            <Link to="/atlas/app/agent" className="atw-btn atw-btn--dark">{profileSaved ? "Update with the agent" : "Start setup"}</Link>
+            <Link to="/rolevity/app/agent" className="atw-btn atw-btn--dark">{profileSaved ? "Update with the agent" : "Start setup"}</Link>
           </article>
           <article className="atw-card">
-            <div className="atw-card__head"><h2>Recent alerts</h2><Link to="/atlas/app/alerts">All alerts</Link></div>
+            <div className="atw-card__head"><h2>Recent alerts</h2><Link to="/rolevity/app/alerts">All alerts</Link></div>
             {alerts.slice(0, 3).map(a => <div key={a.id} className="atw-line"><i className={`atw-kind atw-kind--${a.kind}`} /><div><strong>{a.title}</strong><small>{a.time}</small></div></div>)}
           </article>
         </div>
@@ -185,9 +185,9 @@ export function ApplicationsPage() {
   };
   return (
     <section className="atw-page">
-      <Head kicker="Applications" title="Application tracker" lead="Atlas never applies for you. Record what you do and move it along." />
+      <Head kicker="Applications" title="Application tracker" lead="Rolevity never applies for you. Record what you do and move it along." />
       <PreviewNotice />
-      {tracked.length === 0 && <div className="atw-empty"><Icon name="document" size={22} /><p>Nothing tracked yet. Save a job from Matches to start.</p><Link to="/atlas/app/matches" className="atw-btn atw-btn--dark">Browse matches</Link></div>}
+      {tracked.length === 0 && <div className="atw-empty"><Icon name="document" size={22} /><p>Nothing tracked yet. Save a job from Matches to start.</p><Link to="/rolevity/app/matches" className="atw-btn atw-btn--dark">Browse matches</Link></div>}
       <div className="atw-kanban">
         {STAGES.map(stage => (
           <div key={stage} className="atw-kcol">
@@ -262,9 +262,9 @@ export function ProfilePage() {
   const { profile, setProfile, completeness, profileSaved } = useAtlas();
   return (
     <section className="atw-page">
-      <Head kicker="Profile" title="Your career profile" lead="Review and edit what Atlas uses to match jobs for you." right={<span className="atw-pill"><i />{completeness} percent complete</span>} />
+      <Head kicker="Profile" title="Your career profile" lead="Review and edit what Rolevity uses to match jobs for you." right={<span className="atw-pill"><i />{completeness} percent complete</span>} />
       <PreviewNotice />
-      {!profileSaved && <div className="atw-notice"><Icon name="bot" size={18} /><p>No profile yet. <Link to="/atlas/app/agent">Let the setup agent fill this in</Link>, or edit the fields directly.</p></div>}
+      {!profileSaved && <div className="atw-notice"><Icon name="bot" size={18} /><p>No profile yet. <Link to="/rolevity/app/agent">Let the setup agent fill this in</Link>, or edit the fields directly.</p></div>}
       <div className="atw-card atw-form">
         <label className="atw-field"><span>Full name</span><input value={profile.name} onChange={e => setProfile({ name: e.target.value })} maxLength={80} /></label>
         <label className="atw-field"><span>Email for digests</span><input type="email" value={profile.email} onChange={e => setProfile({ email: e.target.value })} maxLength={254} /></label>
@@ -294,7 +294,7 @@ export function SettingsPage() {
   const { prefs, setPref, resetPreview } = useAtlas();
   return (
     <section className="atw-page">
-      <Head kicker="Settings" title="Notifications and data" lead="Choose what Atlas emails you and manage your data." />
+      <Head kicker="Settings" title="Notifications and data" lead="Choose what Rolevity emails you and manage your data." />
       <PreviewNotice />
       <div className="atw-grid2">
         <article className="atw-card">
@@ -305,7 +305,7 @@ export function SettingsPage() {
         </article>
         <article className="atw-card">
           <div className="atw-card__head"><h2>Connections</h2></div>
-          <div className="atw-line"><i className={`atw-kind ${atlasConnected ? "atw-kind--match" : "atw-kind--system"}`} /><div><strong>Atlas service</strong><small>{atlasConnected ? "Connected" : "Not connected in preview"}</small></div></div>
+          <div className="atw-line"><i className={`atw-kind ${atlasConnected ? "atw-kind--match" : "atw-kind--system"}`} /><div><strong>Rolevity service</strong><small>{atlasConnected ? "Connected" : "Not connected in preview"}</small></div></div>
           <div className="atw-line"><i className="atw-kind atw-kind--system" /><div><strong>Email delivery</strong><small>Not connected in preview</small></div></div>
           <p className="atw-muted">Integrations are shown as connected only after the authorization succeeds.</p>
         </article>

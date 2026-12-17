@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────────────
-   Global reference skin: one graphite/green system for every Atherva page,
+   Global reference skin: one graphite/violet system for the Atherva site,
    card, section, dialog and assistant surface. Loaded after the landing-page
    stylesheet so it wins over every earlier blue/white card treatment.
    ───────────────────────────────────────────────────────────────────── */
@@ -8,7 +8,7 @@
 
 :root,
 :root[data-theme="dark"] {
-  --ref-blue: #4fb79a;          /* teal, not the old blue card accent */
+  --ref-blue: #644fb7;          /* teal, not the old blue card accent */
   --ref-card-bg: #262421;
   --ref-card-bg-2: #211f1d;
   --ref-card-fg: #f4f4f1;
@@ -44,7 +44,7 @@
   --gh-pink: var(--ref-pink);
   --gh-red: var(--ref-orange);
   --gh-shadow: 0 10px 30px rgba(0, 0, 0, .12);
-  --gh-shadow-hover: 0 16px 38px rgba(0, 78, 35, .22);
+  --gh-shadow-hover: 0 16px 38px rgba(24, 14, 64, .22);
   --navy: var(--ref-fg);
   --blue: var(--ref-blue);
   --muted: var(--ref-muted);
@@ -57,28 +57,28 @@
   --face: var(--ref-canvas);
 }
 
-/* Green-dominant accent tones across every card family. */
+/* Violet-led accent tones across the main site card families. */
 .ref-tone--growth { --tone: var(--ref-growth) !important; }
 .ref-tone--verdant { --tone: var(--ref-verdant) !important; }
 .ref-tone--forest { --tone: var(--ref-forest) !important; }
-.ref-tone--blue { --tone: #59bfa0 !important; }
-.ref-tone--purple { --tone: #8bbf8a !important; }
+.ref-tone--blue { --tone: #6d59bf !important; }
+.ref-tone--purple { --tone: #958abf !important; }
 .ref-tone--pink { --tone: #d3a0c2 !important; }
 .ref-tone--orange { --tone: #d9a35c !important; }
 
-html, body, .site-frame { background: var(--ref-canvas) !important; color: var(--ref-fg) !important; }
-:root body { font-family: var(--ref-font) !important; }
-:root body :is(h1, h2, h3, h4) { font-family: var(--ref-font) !important; letter-spacing: -.045em; }
-:root body :is(p, small, li, label, time) { font-family: var(--ref-font); }
-:root body :is(input, select, textarea) { color-scheme: dark; }
+html, body:has(.site-frame), .site-frame { background: var(--ref-canvas) !important; color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) { font-family: var(--ref-font) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(h1, h2, h3, h4) { font-family: var(--ref-font) !important; letter-spacing: -.045em; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(p, small, li, label, time) { font-family: var(--ref-font); }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(input, select, textarea) { color-scheme: dark; }
 
 /* Fine Cartesian pinstripes on ordinary page sections. */
-:root body .site-frame:not(:has(.ref)) > main {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-frame:not(:has(.ref)) > main {
   background-image: repeating-linear-gradient(90deg, var(--ref-stripe) 0 1px, transparent 1px 7px) !important;
 }
 
-/* ── every card / panel / tile becomes a graphite card with a green edge ── */
-:root body :is(
+/* ── every card / panel / tile becomes a graphite card with a violet edge ── */
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .featured-project-detail,
   .g-trust__card, .g-trust__stat, .g-faq__item, .g-channel, .blueprint-slide,
   .pg-service-card, .pg-mini-card, .pg-spec, .pg-notice, .pg-band, .pg-band--raised,
@@ -110,7 +110,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   box-shadow: 0 10px 30px rgba(0, 0, 0, .12) !important;
   transition: transform .25s cubic-bezier(.22,1,.36,1), border-color .25s, box-shadow .25s !important;
 }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .g-trust__card, .g-channel,
   .pg-service-card, .pg-mini-card, .alerti-feature, .approach-step,
   .ap-service-card, .ap-product, .ld-card, .ld-product, .al-feature-tile,
@@ -119,9 +119,9 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 ):hover {
   transform: translateY(-3px) !important;
   border-color: var(--ref-growth) !important;
-  box-shadow: 0 16px 38px rgba(0, 78, 35, .22) !important;
+  box-shadow: 0 16px 38px rgba(24, 14, 64, .22) !important;
 }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .g-trust__card, .g-channel,
   .pg-service-card, .pg-mini-card, .alerti-feature, .approach-step,
   .ap-service-card, .ap-product, .ld-card, .ld-product, .al-feature-tile,
@@ -129,7 +129,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   .ref-usecase, .ref-tool, .gh-hero-card
 )[data-motion].is-in:hover { transform: translateY(-3px) !important; }
 
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .featured-project-detail,
   .g-trust__card, .g-trust__stat, .g-faq__item, .g-channel, .blueprint-slide,
   .pg-service-card, .pg-mini-card, .pg-spec, .pg-notice, .pg-band, .pg-band--raised,
@@ -151,7 +151,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   .project-download__choices button, .project-download__ready,
   .marketify-features label, .marketify-form__section
 ) :is(h1, h2, h3, h4, strong, b, legend) { color: var(--ref-card-fg) !important; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .featured-project-detail,
   .g-trust__card, .g-trust__stat, .g-faq__item, .g-channel, .blueprint-slide,
   .pg-service-card, .pg-mini-card, .pg-spec, .pg-notice, .pg-band, .pg-band--raised,
@@ -173,21 +173,21 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   .project-download__choices button, .project-download__ready,
   .marketify-features label, .marketify-form__section
 ) :is(p, small, span, li, label, time, summary) { color: var(--ref-card-muted) !important; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .g-trust__card, .g-channel,
   .pg-service-card, .pg-mini-card, .alerti-feature, .approach-step,
   .ap-service-card, .ap-product, .ld-card, .ld-product, .al-feature-tile,
   .awork-overview__card, .at-card, .atw-card, .atw-tile, .ref-proof__card,
   .ref-usecase, .ref-tool, .gh-hero-card
 ) :is(a, button) { color: var(--ref-growth) !important; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .capability-link, .demo-card, .featured-project, .g-trust__card, .g-channel,
   .pg-service-card, .pg-mini-card, .alerti-feature, .approach-step,
   .ap-service-card, .ap-product, .ld-card, .ld-product, .al-feature-tile,
   .awork-overview__card, .at-card, .atw-card, .atw-tile, .ref-proof__card,
   .ref-usecase, .ref-tool, .gh-hero-card
 ) svg { color: var(--ref-growth) !important; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome,
   .g-trial__form, .question-demo, .report-preview, .export-preview
 ) :is(input, select, textarea) {
@@ -196,35 +196,35 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   border: 1px solid var(--ref-card-border) !important;
   border-radius: 6px !important;
 }
-:root body :is(input, select, textarea)::placeholder { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(input, select, textarea)::placeholder { color: var(--ref-card-muted) !important; }
 
 /* Replace old blue/white top accents and card rails. */
-:root body .capability-link::before,
-:root body .demo-card::before,
-:root body .g-channel::before { background: var(--ref-growth) !important; height: 3px !important; }
-:root body .g-capabilities__grid > :nth-child(odd)::after,
-:root body .g-capabilities__grid > :nth-child(3)::after,
-:root body .g-capabilities__grid > :nth-child(-n+2)::before,
-:root body .g-capabilities__grid > :nth-child(2)::before,
-:root body .ap-service-card::after,
-:root body .ap-product::after,
-:root body .gh-connector__line,
-:root body .gh-pagetrail__line {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .capability-link::before,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .demo-card::before,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-channel::before { background: var(--ref-growth) !important; height: 3px !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities__grid > :nth-child(odd)::after,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities__grid > :nth-child(3)::after,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities__grid > :nth-child(-n+2)::before,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities__grid > :nth-child(2)::before,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ap-service-card::after,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ap-product::after,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-connector__line,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-pagetrail__line {
   background: linear-gradient(90deg, var(--ref-growth), var(--ref-verdant), var(--ref-forest), var(--ref-growth)) !important;
   background-size: 200% 100% !important;
   animation: ref-line-flow 4s linear infinite !important;
 }
 
 /* Green miniature covers, report art and preview surfaces. */
-:root body :is(.mini-cover, .mini-cover--1, .mini-cover--2, .mini-cover--3, .mini-cover--4, .mini-cover--5) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.mini-cover, .mini-cover--1, .mini-cover--2, .mini-cover--3, .mini-cover--4, .mini-cover--5) {
   background: linear-gradient(145deg, var(--ref-growth), var(--ref-verdant) 55%, var(--ref-forest)) !important;
   color: #fff !important;
 }
-:root body .mini-cover--1 { background: linear-gradient(145deg, #d6edc9, #7cc79b) !important; color: var(--ref-carbon) !important; }
-:root body .mini-cover--3 { background: linear-gradient(145deg, #79c9a4, #2b8a5c) !important; }
-:root body .mini-cover--4 { background: linear-gradient(145deg, #b6dfa8, #4f9d6e) !important; }
-:root body .mini-cover__art i { border-top-color: var(--ref-growth) !important; background: rgba(0, 78, 35, .35) !important; }
-:root body :is(.demo-card__art, .demo-card__art--1, .demo-card__art--2, .demo-card__art--3,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .mini-cover--1 { background: linear-gradient(145deg, #d0c9ed, #8b7cc7) !important; color: var(--ref-carbon) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .mini-cover--3 { background: linear-gradient(145deg, #8979c9, #3e2b8a) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .mini-cover--4 { background: linear-gradient(145deg, #b3a8df, #5f4f9d) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .mini-cover__art i { border-top-color: var(--ref-growth) !important; background: rgba(24, 14, 64, .35) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.demo-card__art, .demo-card__art--1, .demo-card__art--2, .demo-card__art--3,
   .report-preview__cover, .export-preview, .featured-project__placeholder,
   .featured-project__video, .featured-project-detail__preview,
   .g-process__visual, .g-hero__visual, .alerti__visual, .atlas-home__visual,
@@ -233,63 +233,63 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   .ap-product__art, .product-showcase__motion, .marketify-story__workflow,
   .blueprint-slide__cover, .report-preview__abstract, .g-galaxy, .g-final,
   .g-perspectives, .tool-wall, .execution, .marketify-story, .alerti) {
-  background: radial-gradient(ellipse at 60% 40%, rgba(171, 212, 158, .16), transparent 55%),
-              repeating-linear-gradient(90deg, rgba(171, 212, 158, .08) 0 40px, rgba(0, 78, 35, .08) 40px 80px),
+  background: radial-gradient(ellipse at 60% 40%, rgba(169, 158, 212, .16), transparent 55%),
+              repeating-linear-gradient(90deg, rgba(169, 158, 212, .08) 0 40px, rgba(24, 14, 64, .08) 40px 80px),
               var(--ref-carbon) !important;
-  background-image: radial-gradient(ellipse at 60% 40%, rgba(171, 212, 158, .16), transparent 55%),
-                    repeating-linear-gradient(90deg, rgba(171, 212, 158, .08) 0 40px, rgba(0, 78, 35, .08) 40px 80px) !important;
+  background-image: radial-gradient(ellipse at 60% 40%, rgba(169, 158, 212, .16), transparent 55%),
+                    repeating-linear-gradient(90deg, rgba(169, 158, 212, .08) 0 40px, rgba(24, 14, 64, .08) 40px 80px) !important;
   border-color: var(--ref-card-border) !important;
   color: var(--ref-card-fg) !important;
 }
-:root body .g-galaxy__orb, :root body .g-galaxy__orb--a, :root body .g-galaxy__orb--b { border-color: rgba(171, 212, 158, .35) !important; }
-:root body :is(.g-perspectives__wordmark, .footer-wordmark) { color: rgba(171, 212, 158, .12) !important; }
-:root body :is(.g-stage-label, .g-trial__badge, .tool-wall__head span, .at-chip, .atw-chipbox, .at-tag) {
-  background: rgba(171, 212, 158, .1) !important;
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy__orb, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy__orb--a, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy__orb--b { border-color: rgba(169, 158, 212, .35) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.g-perspectives__wordmark, .footer-wordmark) { color: rgba(169, 158, 212, .12) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.g-stage-label, .g-trial__badge, .tool-wall__head span, .at-chip, .atw-chipbox, .at-tag) {
+  background: rgba(169, 158, 212, .1) !important;
   border-color: var(--ref-card-border) !important;
   color: var(--ref-growth) !important;
 }
-:root body :is(.report-period button, .alerti-range-tabs button, .question-demo input, .g-trial__fields input, .g-trial__fields select) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.report-period button, .alerti-range-tabs button, .question-demo input, .g-trial__fields input, .g-trial__fields select) {
   background: var(--ref-card-bg-2) !important;
   border: 1px solid var(--ref-card-border) !important;
   color: var(--ref-card-fg) !important;
   border-radius: 6px !important;
 }
-:root body .report-period button[aria-pressed="true"] { background: var(--ref-verdant) !important; border-color: var(--ref-verdant) !important; color: #fff !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .report-period button[aria-pressed="true"] { background: var(--ref-verdant) !important; border-color: var(--ref-verdant) !important; color: #fff !important; }
 
 /* ── shared page chrome ───────────────────────────────────────────────── */
-:root body :is(.masthead, .gh-repobar, .gh-connector, .gh-pagetrail, .mega, .mobile-nav, .theme-toggle, .masthead-assistant) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.masthead, .gh-repobar, .gh-connector, .gh-pagetrail, .mega, .mobile-nav, .theme-toggle, .masthead-assistant) {
   background: var(--ref-canvas) !important;
   color: var(--ref-fg) !important;
   border-color: var(--ref-border) !important;
 }
-:root body .masthead { border-bottom: 1px solid var(--ref-border) !important; }
-:root body :is(.desktop-nav a, .nav-drop__trigger, .footer-column a, .footer-meta, .footer-news p, .footer-bottom) { color: var(--ref-muted) !important; }
-:root body .desktop-nav a.is-active::after { background: var(--ref-growth) !important; }
-:root body .site-footer {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .masthead { border-bottom: 1px solid var(--ref-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.desktop-nav a, .nav-drop__trigger, .footer-column a, .footer-meta, .footer-news p, .footer-bottom) { color: var(--ref-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .desktop-nav a.is-active::after { background: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-footer {
   background: var(--ref-carbon) !important;
   color: var(--ref-card-fg) !important;
   border-top: 1px solid var(--ref-card-border) !important;
 }
-:root body .site-footer :is(p, small, span, a, li) { color: var(--ref-card-muted) !important; }
-:root body .site-footer :is(.footer-column__title, .footer-wordmark, strong) { color: var(--ref-card-fg) !important; }
-:root body .footer-wordmark { color: rgba(171, 212, 158, .1) !important; }
-:root body :is(.footer-news__form input, .footer-news__done) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-footer :is(p, small, span, a, li) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-footer :is(.footer-column__title, .footer-wordmark, strong) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .footer-wordmark { color: rgba(169, 158, 212, .1) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.footer-news__form input, .footer-news__done) {
   background: var(--ref-card-bg-2) !important;
   border: 1px solid var(--ref-card-border) !important;
   color: var(--ref-card-fg) !important;
   border-radius: 6px !important;
 }
-:root body :is(.gh-repobar__badge, .gh-repobar__branch, .gh-repobar__lang, .gh-repobar__status, .gh-theme-toggle) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.gh-repobar__badge, .gh-repobar__branch, .gh-repobar__lang, .gh-repobar__status, .gh-theme-toggle) {
   background: var(--ref-panel-2) !important;
   border-color: var(--ref-border) !important;
   color: var(--ref-muted) !important;
 }
-:root body .gh-repobar__repo, :root body .gh-repobar__owner { color: var(--ref-verdant) !important; }
-:root body .gh-connector__dot, :root body .gh-pagetrail__dot { box-shadow: 0 0 0 3px var(--ref-canvas) !important; }
-:root body .gh-pagetrail a.is-active { color: var(--ref-fg) !important; }
-:root body .site-frame::before { background: linear-gradient(180deg, var(--ref-growth), var(--ref-verdant), var(--ref-forest), transparent) !important; opacity: .28 !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-repobar__repo, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-repobar__owner { color: var(--ref-verdant) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-connector__dot, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-pagetrail__dot { box-shadow: 0 0 0 3px var(--ref-canvas) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-pagetrail a.is-active { color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-frame::before { background: linear-gradient(180deg, var(--ref-growth), var(--ref-verdant), var(--ref-forest), transparent) !important; opacity: .28 !important; }
 
-:root body :is(.pg-hero, .pg-band, .pg-band--raised, .policy-page, .g-hero, .g-capabilities,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.pg-hero, .pg-band, .pg-band--raised, .policy-page, .g-hero, .g-capabilities,
   .g-demos, .g-breathing-room, .g-perspectives, .g-trust, .featured-projects,
   .g-faq, .g-channels, .g-process, .g-trial, .g-final, .g-galaxy,
   .product-showcase, .marketify-story, .tool-wall, .execution, .alerti, .atlas-home) {
@@ -297,28 +297,28 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   color: var(--ref-fg) !important;
   border-color: var(--ref-border) !important;
 }
-:root body :is(.pg-hero h1, .pg-band h2, .pg-band h3, .g-hero h1, .g-demos__head h2,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.pg-hero h1, .pg-band h2, .pg-band h3, .g-hero h1, .g-demos__head h2,
   .g-process__copy h2, .g-faq h2, .g-channels h2, .g-trust h2, .g-trial h2,
   .g-channels h3, .g-faq h2, .g-final h2, .product-showcase__heading h2,
   .alerti__head h2, .tool-wall h2, .execution h2, .marketify-story h2) { color: var(--ref-fg) !important; }
-:root body :is(.pg-hero > .pg-hero__inner > p, .pg-band p, .pg-check li, .g-hero__copy > p,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.pg-hero > .pg-hero__inner > p, .pg-band p, .pg-check li, .g-hero__copy > p,
   .g-demos__head p, .g-process__copy p, .g-process__copy li, .g-faq__intro p,
   .g-channels__intro, .g-trial__promise, .g-trial__includes li, .g-trial__terms,
   .g-channel__meta, .g-channel__template, .g-faq__answer p, .alerti__note,
   .tool-wall p, .execution p, .marketify-story p) { color: var(--ref-muted) !important; }
-:root body :is(.g-hero h1 em, .g-perspectives h2, .g-perspectives h3, .g-galaxy h2, .g-galaxy p) { color: var(--ref-fg) !important; }
-:root body .g-galaxy { color: var(--ref-card-fg) !important; }
-:root body .g-galaxy :is(p, small, span, li) { color: var(--ref-card-muted) !important; }
-:root body .g-galaxy__stat { background: var(--ref-card-bg) !important; border: 1px solid var(--ref-card-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.g-hero h1 em, .g-perspectives h2, .g-perspectives h3, .g-galaxy h2, .g-galaxy p) { color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy :is(p, small, span, li) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy__stat { background: var(--ref-card-bg) !important; border: 1px solid var(--ref-card-border) !important; }
 
 /* ── product app roots ───────────────────────────────────────────────── */
-:root body :is(.alerti-page, .alerti-topic-page, .alerti-dashboard-page, .awork,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.alerti-page, .alerti-topic-page, .alerti-dashboard-page, .awork,
   .atlas-page, .atlas-app) {
   background: var(--ref-canvas) !important;
   color: var(--ref-fg) !important;
   font-family: var(--ref-font) !important;
 }
-:root body .alerti-page {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page {
   --ink: var(--ref-fg) !important;
   --ink-2: #d5d2cb !important;
   --muted: var(--ref-muted) !important;
@@ -326,43 +326,43 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   --sand: var(--ref-card-bg) !important;
   --sand-2: var(--ref-card-bg-2) !important;
 }
-:root body .alerti-page :is(h1, h2, h3, h4) { color: var(--ref-fg) !important; font-family: var(--ref-font) !important; letter-spacing: -.045em; }
-:root body .alerti-page :is(p, small, span, li, label) { color: var(--ref-muted) !important; }
-:root body .alerti-page :is(.al-banner, .al-nav, .al-hero, .al-cta) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page :is(h1, h2, h3, h4) { color: var(--ref-fg) !important; font-family: var(--ref-font) !important; letter-spacing: -.045em; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page :is(p, small, span, li, label) { color: var(--ref-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page :is(.al-banner, .al-nav, .al-hero, .al-cta) {
   background: var(--ref-canvas) !important;
   color: var(--ref-fg) !important;
   border-color: var(--ref-border) !important;
 }
-:root body .alerti-page .al-hero {
-  background: radial-gradient(ellipse at 70% 20%, rgba(171, 212, 158, .18), transparent 55%),
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-hero {
+  background: radial-gradient(ellipse at 70% 20%, rgba(169, 158, 212, .18), transparent 55%),
               var(--ref-carbon) !important;
 }
-:root body .alerti-page .al-hero :is(h1, h1 em, p, .al-hero__note) { color: var(--ref-card-fg) !important; }
-:root body .alerti-page .al-hero h1 em { background: rgba(171, 212, 158, .18) !important; border-color: var(--ref-growth) !important; }
-:root body :is(.awork, .awork-sidebar, .atw-side) { background: var(--ref-carbon) !important; color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
-:root body :is(.awork-main, .atw-main) { background: var(--ref-canvas) !important; color: var(--ref-fg) !important; }
-:root body :is(.awork-nav a, .atw-nav a, .awork-sidebar__bottom, .atw-side__by, .atw-side__foot) { color: var(--ref-card-muted) !important; }
-:root body :is(.awork-nav a.is-active, .atw-nav a.is-active) { color: var(--ref-growth) !important; background: rgba(171, 212, 158, .08) !important; }
-:root body :is(.awork, .atw-main) :is(h1, h2, h3, h4, strong, b) { color: var(--ref-fg) !important; }
-:root body :is(.awork, .atw-main) :is(p, small, span, li, label, time) { color: var(--ref-muted) !important; }
-:root body .atlas-page, :root body .atlas-app {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-hero :is(h1, h1 em, p, .al-hero__note) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-hero h1 em { background: rgba(169, 158, 212, .18) !important; border-color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.awork, .awork-sidebar, .atw-side) { background: var(--ref-carbon) !important; color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.awork-main, .atw-main) { background: var(--ref-canvas) !important; color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.awork-nav a, .atw-nav a, .awork-sidebar__bottom, .atw-side__by, .atw-side__foot) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.awork-nav a.is-active, .atw-nav a.is-active) { color: var(--ref-growth) !important; background: rgba(169, 158, 212, .08) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.awork, .atw-main) :is(h1, h2, h3, h4, strong, b) { color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.awork, .atw-main) :is(p, small, span, li, label, time) { color: var(--ref-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .atlas-page, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .atlas-app {
   --at-cream: var(--ref-canvas) !important;
   --at-ink: var(--ref-fg) !important;
   --at-muted: var(--ref-muted) !important;
   --at-line: var(--ref-border) !important;
   --at-yellow: var(--ref-growth) !important;
   --at-orange: var(--ref-orange) !important;
-  --at-blue: #59bfa0 !important;
-  --at-purple: #8bbf8a !important;
+  --at-blue: #6d59bf !important;
+  --at-purple: #958abf !important;
   --at-pink: #d3a0c2 !important;
   --at-soft-yellow: var(--ref-card-bg) !important;
   --at-soft-blue: var(--ref-card-bg) !important;
   --at-soft-green: var(--ref-card-bg) !important;
   --at-soft-purple: var(--ref-card-bg) !important;
 }
-:root body .atlas-page :is(h1, h2, h3, h4), :root body .atlas-app :is(h1, h2, h3, h4) { color: var(--ref-fg) !important; }
-:root body .atlas-page :is(p, small, span, li, label), :root body .atlas-app :is(p, small, span, li, label) { color: var(--ref-muted) !important; }
-:root body :is(.atw-tile, .atw-tile--pink, .atw-tile--yellow, .atw-tile--blue, .atw-tile--green,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .atlas-page :is(h1, h2, h3, h4), :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .atlas-app :is(h1, h2, h3, h4) { color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .atlas-page :is(p, small, span, li, label), :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .atlas-app :is(p, small, span, li, label) { color: var(--ref-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.atw-tile, .atw-tile--pink, .atw-tile--yellow, .atw-tile--blue, .atw-tile--green,
   .atlas-feature-card, .atlas-feature-card--blue, .atlas-feature-card--green,
   .atlas-feature-card--pink, .atlas-feature-card--yellow,
   .ap-service-card--blue, .ap-service-card--violet, .ap-service-card--pink,
@@ -374,16 +374,16 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 }
 
 /* ── buttons: no blue or white cards/buttons; green reference actions ── */
-:root body :is(.button-primary, .button-orange, .button-pink, .ap-primary, .ld-button,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.button-primary, .button-orange, .button-pink, .ap-primary, .ld-button,
   .at-btn--dark, .atw-btn--dark, .al-solid, .alerti__cta, .marketify-submit,
   .alerti-home__cta, .awork-overview__actions a:first-child) {
   background: var(--ref-verdant) !important;
   color: #fff !important;
   border: 1px solid var(--ref-verdant) !important;
   border-radius: 8px !important;
-  box-shadow: 0 8px 24px rgba(0, 78, 35, .18) !important;
+  box-shadow: 0 8px 24px rgba(24, 14, 64, .18) !important;
 }
-:root body :is(.button-outline, .button-white, .ap-secondary, .ld-link, .at-btn--line,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.button-outline, .button-white, .ap-secondary, .ld-link, .at-btn--line,
   .atw-btn--line, .al-soft, .alerti__contact, .g-channel__copy,
   .project-download__choices button, .footer-news__form button) {
   background: var(--ref-card-bg) !important;
@@ -391,17 +391,17 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   border: 1px solid var(--ref-card-border) !important;
   border-radius: 8px !important;
 }
-:root body :is(.button-primary, .button-orange, .button-pink, .ap-primary, .ld-button,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.button-primary, .button-orange, .button-pink, .ap-primary, .ld-button,
   .at-btn--dark, .atw-btn--dark, .al-solid, .alerti__cta, .marketify-submit,
   .button-outline, .button-white, .ap-secondary, .at-btn--line, .atw-btn--line):hover {
   border-color: var(--ref-growth) !important;
   transform: translateY(-2px);
 }
-:root body :is(.button-primary, .button-orange, .button-pink, .ap-primary, .ld-button,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.button-primary, .button-orange, .button-pink, .ap-primary, .ld-button,
   .at-btn--dark, .atw-btn--dark, .al-solid, .alerti__cta, .marketify-submit) :is(span, svg) { color: #fff !important; }
 
 /* ── dialogs, popups and Alyxa ───────────────────────────────────────── */
-:root body :is(dialog.site-modal, dialog.marketify-modal, dialog.alerti-popup, .alyxa-panel, .alyxa-welcome) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(dialog.site-modal, dialog.marketify-modal, dialog.alerti-popup, .alyxa-panel, .alyxa-welcome) {
   background: var(--ref-card-bg) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
@@ -409,99 +409,99 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   box-shadow: 0 24px 80px rgba(0, 0, 0, .45) !important;
   animation: ref-dialog-in .28s cubic-bezier(.22,1,.36,1) both !important;
 }
-:root body dialog::backdrop { background: rgba(15, 14, 13, .72) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
-:root body :is(.modal-close, .marketify-modal__close, .alerti-popup__close, .alyxa-welcome__close) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) dialog::backdrop { background: rgba(15, 14, 13, .72) !important; -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.modal-close, .marketify-modal__close, .alerti-popup__close, .alyxa-welcome__close) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
 }
-:root body :is(.site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome) :is(h2, h3, strong, label, legend) { color: var(--ref-card-fg) !important; }
-:root body :is(.site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome) :is(p, small, span, li, .modal-intro, .marketify-form__fine) { color: var(--ref-card-muted) !important; }
-:root body :is(.site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome) a { color: var(--ref-growth) !important; }
-:root body :is(.marketify-art, .marketify-form-wrap, .marketify-success, .project-download, .alerti-popup) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome) :is(h2, h3, strong, label, legend) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome) :is(p, small, span, li, .modal-intro, .marketify-form__fine) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.site-modal, .marketify-modal, .alerti-popup, .alyxa-panel, .alyxa-welcome) a { color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.marketify-art, .marketify-form-wrap, .marketify-success, .project-download, .alerti-popup) {
   background: var(--ref-card-bg) !important;
   color: var(--ref-card-fg) !important;
 }
-:root body :is(.marketify-form input, .marketify-form select, .marketify-form textarea) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.marketify-form input, .marketify-form select, .marketify-form textarea) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border-color: var(--ref-card-border) !important;
 }
-:root body :is(.marketify-features label, .marketify-form__section, .project-download__ready, .project-download__choices button) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.marketify-features label, .marketify-form__section, .project-download__ready, .project-download__choices button) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border-color: var(--ref-card-border) !important;
 }
 
 /* Linear-style Alyxa launcher with live animated edge lighting. */
-:root body .alyxa-launcher.alyxa-launcher {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher.alyxa-launcher {
   position: fixed !important; z-index: 45 !important; right: 22px !important; bottom: 22px !important;
   display: inline-flex !important; align-items: center !important; gap: 10px !important;
   min-height: 46px !important; padding: 6px 12px 6px 7px !important;
   border: 2px solid transparent !important; border-radius: 8px !important;
   background: linear-gradient(var(--ref-card-bg), var(--ref-card-bg)) padding-box,
-              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #59bfa0, #7cc79b, #b6dfa8, var(--ref-growth)) border-box !important;
+              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #6d59bf, #8b7cc7, #b3a8df, var(--ref-growth)) border-box !important;
   color: var(--ref-card-fg) !important;
-  box-shadow: 0 10px 30px rgba(0, 78, 35, .22), 0 0 18px rgba(171, 212, 158, .12) !important;
+  box-shadow: 0 10px 30px rgba(24, 14, 64, .22), 0 0 18px rgba(169, 158, 212, .12) !important;
   animation: ref-edge-spin 6s linear infinite, ref-launcher-glow 3.4s ease-in-out infinite !important;
   transition: transform .2s ease !important;
 }
-:root body .alyxa-launcher.alyxa-launcher:hover { transform: translateY(-3px) !important; }
-:root body .alyxa-launcher__simple-icon {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher.alyxa-launcher:hover { transform: translateY(-3px) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__simple-icon {
   width: 32px !important; height: 32px !important; border-radius: 6px !important;
-  background: radial-gradient(circle at 30% 25%, #d9f2c9, var(--ref-verdant)) !important;
+  background: radial-gradient(circle at 30% 25%, #d1c9f2, var(--ref-verdant)) !important;
   box-shadow: inset 0 1px 2px rgba(255,255,255,.35) !important;
   color: var(--ref-carbon) !important;
 }
-:root body .alyxa-launcher__simple-icon img { filter: hue-rotate(-100deg) saturate(.8) brightness(1.12) !important; }
-:root body .alyxa-launcher__copy { display: flex !important; flex-direction: column !important; text-align: left !important; }
-:root body .alyxa-launcher__copy strong { color: var(--ref-card-fg) !important; font: 700 11px var(--ref-mono) !important; letter-spacing: .02em; }
-:root body .alyxa-launcher__copy span { color: var(--ref-card-muted) !important; font: 500 8.5px var(--ref-mono) !important; letter-spacing: .06em; }
-:root body .alyxa-launcher__dot { width: 7px !important; height: 7px !important; background: var(--ref-growth) !important; border-radius: 50% !important; animation: ref-dot-pulse 1.8s ease-in-out infinite !important; }
-:root body .alyxa-panel.alyxa-panel {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__simple-icon img { filter: hue-rotate(-100deg) saturate(.8) brightness(1.12) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__copy { display: flex !important; flex-direction: column !important; text-align: left !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__copy strong { color: var(--ref-card-fg) !important; font: 700 11px var(--ref-mono) !important; letter-spacing: .02em; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__copy span { color: var(--ref-card-muted) !important; font: 500 8.5px var(--ref-mono) !important; letter-spacing: .06em; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__dot { width: 7px !important; height: 7px !important; background: var(--ref-growth) !important; border-radius: 50% !important; animation: ref-dot-pulse 1.8s ease-in-out infinite !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel {
   border: 2px solid transparent !important;
   background: linear-gradient(var(--ref-card-bg), var(--ref-card-bg)) padding-box,
-              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #59bfa0, #7cc79b, var(--ref-growth)) border-box !important;
+              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #6d59bf, #8b7cc7, var(--ref-growth)) border-box !important;
   animation: ref-edge-spin 8s linear infinite !important;
 }
-:root body .alyxa-panel.alyxa-panel :is(.alyxa-header, .alyxa-disclosure, .alyxa-suggest-label, .alyxa-questions, .alyxa-composer, .alyxa-handoff, .alyxa-feed) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel :is(.alyxa-header, .alyxa-disclosure, .alyxa-suggest-label, .alyxa-questions, .alyxa-composer, .alyxa-handoff, .alyxa-feed) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border-color: var(--ref-card-border) !important;
 }
-:root body .alyxa-panel.alyxa-panel :is(.alyxa-message--alyxa, .alyxa-typing) { background: var(--ref-card-bg) !important; color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
-:root body .alyxa-panel.alyxa-panel .alyxa-message--you { background: var(--ref-verdant) !important; color: #fff !important; }
-:root body .alyxa-panel.alyxa-panel :is(.alyxa-questions button, .alyxa-composer input, .alyxa-local-note) { color: var(--ref-card-fg) !important; }
-:root body .alyxa-panel.alyxa-panel .alyxa-composer > button { background: var(--ref-verdant) !important; }
-:root body .alyxa-welcome.alyxa-welcome { border-left: 3px solid var(--ref-growth) !important; animation: ref-welcome-in .35s ease both, ref-welcome-glow 3s ease-in-out infinite .35s !important; }
-:root body .alyxa-welcome__content button { background: var(--ref-verdant) !important; color: #fff !important; border-radius: 999px !important; }
-:root body .ref-hero-popup { animation: ref-popup-in .55s cubic-bezier(.22,1,.36,1) both !important; }
-:root body .ref-hero-popup__chips > * { cursor: pointer; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel :is(.alyxa-message--alyxa, .alyxa-typing) { background: var(--ref-card-bg) !important; color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-message--you { background: var(--ref-verdant) !important; color: #fff !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel :is(.alyxa-questions button, .alyxa-composer input, .alyxa-local-note) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-composer > button { background: var(--ref-verdant) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-welcome.alyxa-welcome { border-left: 3px solid var(--ref-growth) !important; animation: ref-welcome-in .35s ease both, ref-welcome-glow 3s ease-in-out infinite .35s !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-welcome__content button { background: var(--ref-verdant) !important; color: #fff !important; border-radius: 999px !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup { animation: ref-popup-in .55s cubic-bezier(.22,1,.36,1) both !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup__chips > * { cursor: pointer; }
 
 /* ── card fixes ───────────────────────────────────────────────────────── */
-:root body .ref-nav { position: relative !important; }
-:root body .ref-media__quote { overflow: auto !important; }
-:root body .ref-story { overflow: hidden !important; }
-:root body .ref-hero-popup__chips > * { cursor: pointer; }
-:root body .ref-usecases__grid { border-bottom: 1px solid var(--ref-border) !important; }
-:root body .ref-usecase:nth-last-child(-n+2) { border-bottom: 0 !important; }
-:root body .ref-proof__card::before, :root body .ref-usecase::before { animation: ref-bar-glow 3s ease-in-out infinite !important; }
-:root body .ref-section { animation: ref-stripe-drift 30s linear infinite !important; }
-:root body .ref-section__eyebrow i { animation: ref-dot-pulse 2.4s ease-in-out infinite !important; }
-:root body .ref-hero__banner::after { animation: ref-noise-shift 8s steps(4) infinite !important; }
-:root body .ref-restored :is(button, .button, a) { color: var(--ref-growth) !important; }
-:root body .ref-restored :is(.button-primary, .button-orange, .button-pink, .button-white, .alerti__cta, .atlas-home__btn, .marketify-story__hero button) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-nav { position: relative !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-media__quote { overflow: auto !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-story { overflow: hidden !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup__chips > * { cursor: pointer; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecases__grid { border-bottom: 1px solid var(--ref-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecase:nth-last-child(-n+2) { border-bottom: 0 !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-proof__card::before, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecase::before { animation: ref-bar-glow 3s ease-in-out infinite !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-section { animation: ref-stripe-drift 30s linear infinite !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-section__eyebrow i { animation: ref-dot-pulse 2.4s ease-in-out infinite !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero__banner::after { animation: ref-noise-shift 8s steps(4) infinite !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(button, .button, a) { color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(.button-primary, .button-orange, .button-pink, .button-white, .alerti__cta, .atlas-home__btn, .marketify-story__hero button) {
   background: var(--ref-verdant) !important; color: #fff !important; border-color: var(--ref-verdant) !important;
 }
-:root body .ref-restored .button-outline { background: var(--ref-card-bg) !important; color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
-:root body .ref-restored :is(.g-hero, .g-capabilities, .g-demos, .g-breathing-room, .g-perspectives,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored .button-outline { background: var(--ref-card-bg) !important; color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(.g-hero, .g-capabilities, .g-demos, .g-breathing-room, .g-perspectives,
   .g-trust, .featured-projects, .g-faq, .g-channels, .g-process, .g-trial, .g-final,
   .g-galaxy, .tool-wall, .execution, .product-showcase, .marketify-story, .alerti, .atlas-home) {
   background: var(--ref-canvas) !important; color: var(--ref-fg) !important; border-color: var(--ref-border) !important;
 }
-:root body .ref-restored :is(h1, h2, h3, h4, strong, b) { color: var(--ref-fg) !important; }
-:root body .ref-restored :is(p, small, span, li, label, time, summary) { color: var(--ref-muted) !important; }
-:root body .ref-restored :is(.capability-link, .demo-card, .g-trust__card, .g-channel, .g-faq__item,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(h1, h2, h3, h4, strong, b) { color: var(--ref-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(p, small, span, li, label, time, summary) { color: var(--ref-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(.capability-link, .demo-card, .g-trust__card, .g-channel, .g-faq__item,
   .question-demo, .report-preview, .export-preview, .blueprint-slide, .g-trial__form,
   .alerti-feature, .approach-step, .atlas-home__card, .marketify-story__agents article,
   .marketify-story__details > div, .product-showcase__details article, .g-final) {
@@ -509,41 +509,41 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   border: 1px solid var(--ref-card-border) !important; border-left: 3px solid var(--ref-growth) !important;
   border-radius: 8px !important; box-shadow: none !important;
 }
-:root body .ref-restored :is(.g-hero__visual, .gh-hero-card, .g-hero__art-title) { display: none !important; }
-:root body .ref-restored .g-hero__copy { width: 100% !important; text-align: center !important; }
-:root body .ref-restored .g-hero h1 em { color: var(--ref-growth) !important; }
-:root body .ref-restored .g-capabilities__grid > :nth-child(odd)::after,
-:root body .ref-restored .g-capabilities__grid > :nth-child(3)::after { background: var(--ref-growth) !important; }
-:root body .ref-restored :is(.g-perspectives__wordmark, .footer-wordmark) { color: rgba(171, 212, 158, .12) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(.g-hero__visual, .gh-hero-card, .g-hero__art-title) { display: none !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored .g-hero__copy { width: 100% !important; text-align: center !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored .g-hero h1 em { color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored .g-capabilities__grid > :nth-child(odd)::after,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored .g-capabilities__grid > :nth-child(3)::after { background: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-restored :is(.g-perspectives__wordmark, .footer-wordmark) { color: rgba(169, 158, 212, .12) !important; }
 
 /* Responsive connector fixes. */
 @media (max-width: 1050px) {
-  :root body .ap-service-card::after { display: none !important; }
-  :root body .ap-service-card:nth-child(odd)::after { display: block !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ap-service-card::after { display: none !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ap-service-card:nth-child(odd)::after { display: block !important; }
 }
 @media (max-width: 900px) {
-  :root body .g-capabilities__grid > :nth-child(-n+2)::before { display: none !important; }
-  :root body .g-capabilities__grid > *:not(:last-child)::after {
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities__grid > :nth-child(-n+2)::before { display: none !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities__grid > *:not(:last-child)::after {
     top: auto !important; right: auto !important; bottom: -18px !important; left: 50% !important;
     width: 2px !important; height: 18px !important;
   }
 }
 @media (max-width: 800px) {
-  :root body .ap-service-card:not(:last-child)::after,
-  :root body .ap-product:not(:last-child)::after {
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ap-service-card:not(:last-child)::after,
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ap-product:not(:last-child)::after {
     display: block !important; top: auto !important; right: auto !important; bottom: -18px !important;
     left: 50% !important; width: 2px !important; height: 18px !important;
     background: var(--tone, var(--ref-growth)) !important;
   }
-  :root body .ref-proof__card { min-height: 0 !important; }
-  :root body .ref-usecase:nth-child(odd) { border-right: 0 !important; }
-  :root body .ref-usecase:nth-last-child(2) { border-bottom: 1px solid var(--ref-border) !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-proof__card { min-height: 0 !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecase:nth-child(odd) { border-right: 0 !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecase:nth-last-child(2) { border-bottom: 1px solid var(--ref-border) !important; }
 }
 @media (max-width: 760px) {
-  :root body .ref-nav > nav.is-open { position: absolute !important; z-index: 20 !important; left: 0 !important; right: 0 !important; top: 64px !important; }
-  :root body .alyxa-launcher__copy { display: none !important; }
-  :root body .alyxa-launcher.alyxa-launcher { padding: 6px !important; }
-  :root body .alyxa-launcher__dot { display: none !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-nav > nav.is-open { position: absolute !important; z-index: 20 !important; left: 0 !important; right: 0 !important; top: 64px !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__copy { display: none !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher.alyxa-launcher { padding: 6px !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__dot { display: none !important; }
 }
 
 /* ── keyframes ───────────────────────────────────────────────────────── */
@@ -551,20 +551,20 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 @keyframes ref-line-flow { to { background-position: 200% 0; } }
 @keyframes ref-stripe-drift { to { background-position: 7px 0; } }
 @keyframes ref-noise-shift { 0% { background-position: 0 0; } 100% { background-position: 16px 16px; } }
-@keyframes ref-dot-pulse { 0%, 100% { opacity: .55; box-shadow: 0 0 0 0 rgba(171, 212, 158, .35); } 50% { opacity: 1; box-shadow: 0 0 0 5px rgba(171, 212, 158, 0); } }
-@keyframes ref-bar-glow { 0%, 100% { opacity: .72; } 50% { opacity: 1; box-shadow: 0 0 12px rgba(171, 212, 158, .35); } }
-@keyframes ref-launcher-glow { 0%, 100% { box-shadow: 0 10px 30px rgba(0, 78, 35, .18), 0 0 12px rgba(171, 212, 158, .08); } 50% { box-shadow: 0 12px 36px rgba(0, 78, 35, .32), 0 0 22px rgba(171, 212, 158, .22); } }
-@keyframes ref-welcome-glow { 0%, 100% { box-shadow: 0 14px 42px rgba(0,0,0,.28); } 50% { box-shadow: 0 14px 42px rgba(0,0,0,.28), 0 0 18px rgba(171, 212, 158, .18); } }
+@keyframes ref-dot-pulse { 0%, 100% { opacity: .55; box-shadow: 0 0 0 0 rgba(169, 158, 212, .35); } 50% { opacity: 1; box-shadow: 0 0 0 5px rgba(169, 158, 212, 0); } }
+@keyframes ref-bar-glow { 0%, 100% { opacity: .72; } 50% { opacity: 1; box-shadow: 0 0 12px rgba(169, 158, 212, .35); } }
+@keyframes ref-launcher-glow { 0%, 100% { box-shadow: 0 10px 30px rgba(24, 14, 64, .18), 0 0 12px rgba(169, 158, 212, .08); } 50% { box-shadow: 0 12px 36px rgba(24, 14, 64, .32), 0 0 22px rgba(169, 158, 212, .22); } }
+@keyframes ref-welcome-glow { 0%, 100% { box-shadow: 0 14px 42px rgba(0,0,0,.28); } 50% { box-shadow: 0 14px 42px rgba(0,0,0,.28), 0 0 18px rgba(169, 158, 212, .18); } }
 @keyframes ref-popup-in { from { opacity: 0; transform: translate(-50%, -46%) scale(.98); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
 @keyframes ref-dialog-in { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes ref-welcome-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 /* Opacity-only route animation: a transform on this wrapper would create a
    containing block and break every fixed Alyxa / welcome surface inside it. */
 @keyframes ref-route-in { from { opacity: 0; } to { opacity: 1; } }
-:root body .route-enter { animation: ref-route-in .4s ease both !important; transform: none !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .route-enter { animation: ref-route-in .4s ease both !important; transform: none !important; }
 
 /* ── remaining product cards, inner surfaces and controls ───────────── */
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-tier, .pg-cred, .pg-role, .pg-contact__form, .pg-table, .pg-table thead,
   .pg-status, .pg-stats, .pg-value > span, .pg-deliverables__n,
   .pg-mini-steps span, .pg-filters button, .pg-cta__inner, .pg-takeaways,
@@ -616,7 +616,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   box-shadow: none !important;
   transition: transform .22s ease, border-color .22s ease !important;
 }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-tier, .pg-cred, .pg-role, .pg-contact__form, .pg-table,
   .pg-cta__inner, .pg-takeaways, .pg-sitemap, .question-demo__form,
   .report-preview__body, .export-preview__file, .marketify-wrap,
@@ -637,7 +637,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   .at-jobcard, .at-panelcard, .at-chatmock, .atw-chat,
   .atw-summary, .atw-compose, .atw-chipbox, .ld-mobile-menu nav
 ) :is(h1, h2, h3, h4, strong, b, legend) { color: var(--ref-card-fg) !important; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-tier, .pg-cred, .pg-role, .pg-contact__form, .pg-table,
   .pg-cta__inner, .pg-takeaways, .pg-sitemap, .question-demo__form,
   .report-preview__body, .export-preview__file, .marketify-wrap,
@@ -658,7 +658,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   .at-jobcard, .at-panelcard, .at-chatmock, .atw-chat,
   .atw-summary, .atw-compose, .atw-chipbox, .ld-mobile-menu nav
 ) :is(p, small, span, li, label, time, summary) { color: var(--ref-card-muted) !important; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-tier, .pg-cred, .pg-role, .pg-contact__form, .pg-table,
   .pg-cta__inner, .pg-takeaways, .pg-sitemap, .question-demo__form,
   .marketify-wrap, .marketify-art, .marketify-form-wrap, .marketify-success,
@@ -671,7 +671,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 ) :is(a, button) { color: var(--ref-growth) !important; }
 
 /* Nested controls use a second graphite tone instead of a nested white card. */
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-table thead, .pg-status, .pg-stats, .pg-value > span,
   .pg-deliverables__n, .pg-mini-steps span, .pg-pill-grid span,
   .question-demo__form, .report-preview__body, .export-preview__file,
@@ -699,15 +699,15 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 }
 
 /* Every text field follows the dark reference language, in both themes. */
-:root body :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
   border-radius: 6px !important;
 }
-:root body :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--ref-growth) !important; }
-:root body ::placeholder { color: var(--ref-card-muted) !important; opacity: 1; }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(input[type="checkbox"], input[type="radio"], input[type="range"]) { accent-color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) ::placeholder { color: var(--ref-card-muted) !important; opacity: 1; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-filters button.is-active, .marketify-features label.is-selected,
   .report-period button[aria-pressed="true"],
   .project-download__choices button[aria-pressed="true"],
@@ -720,41 +720,41 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 }
 
 /* The landing popup, chart and its chips are dark floating reference panels. */
-:root body :is(.ref-hero-popup, .ref-popup-reopen) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.ref-hero-popup, .ref-popup-reopen) {
   background: var(--ref-card-bg) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
   border-left: 3px solid var(--ref-growth) !important;
   box-shadow: 0 28px 80px rgba(0, 0, 0, .45) !important;
 }
-:root body .ref-hero-popup :is(h2, strong) { color: var(--ref-card-fg) !important; }
-:root body .ref-hero-popup :is(p, span, small) { color: var(--ref-card-muted) !important; }
-:root body .ref-hero-popup__chips > * {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup :is(h2, strong) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup :is(p, span, small) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup__chips > * {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border-color: var(--ref-card-border) !important;
   transition: transform .2s ease, border-color .2s ease !important;
 }
-:root body .ref-hero-popup__chips > *:hover { border-color: var(--ref-growth) !important; transform: translateY(-2px); }
-:root body .ref-hero-popup__play { background: var(--ref-verdant) !important; color: #fff !important; }
-:root body .ref-hero-popup__top button { color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
-:root body .ref-usecase__icon, :root body .ref-usecase__play {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup__chips > *:hover { border-color: var(--ref-growth) !important; transform: translateY(-2px); }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup__play { background: var(--ref-verdant) !important; color: #fff !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-hero-popup__top button { color: var(--ref-card-fg) !important; border-color: var(--ref-card-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecase__icon, :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-usecase__play {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-growth) !important;
   border-color: var(--ref-card-border) !important;
 }
-:root body .ref-chart {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-chart {
   background: var(--ref-card-bg) !important;
   border: 1px solid var(--ref-card-border) !important;
   border-left: 3px solid var(--ref-growth) !important;
 }
-:root body :is(.ref-chart__label, .ref-chart__axis) { color: var(--ref-card-muted) !important; }
-:root body .ref-chart__grid { stroke: var(--ref-card-border) !important; }
-:root body .ref-chart__slow { stroke: var(--ref-card-muted) !important; }
-:root body .ref-chart__fast { stroke: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.ref-chart__label, .ref-chart__axis) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-chart__grid { stroke: var(--ref-card-border) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-chart__slow { stroke: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .ref-chart__fast { stroke: var(--ref-growth) !important; }
 
 /* Decorative blue/violet product art becomes striped growth-green graphite. */
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .ap-visual__beam, .ap-rail, .ap-rail--blue, .ap-rail--green,
   .ld-hero-art, .ld-approach__visual, .g-galaxy__orb--a, .g-galaxy__orb--b
 ) {
@@ -762,73 +762,73 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   background-size: 200% 100% !important;
   animation: ref-line-flow 5s linear infinite !important;
 }
-:root body :is(.ap-visual__core, .ap-product__mini div, .at-split__panel--blue, .at-split__panel--purple) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.ap-visual__core, .ap-product__mini div, .at-split__panel--blue, .at-split__panel--purple) {
   background: var(--ref-card-bg-2) !important;
   border-color: var(--ref-card-border) !important;
   color: var(--ref-card-fg) !important;
 }
 
 /* Linear-direction blue gradients and message edges become green. */
-:root body:has(.ld) .alyxa-panel.alyxa-panel,
-:root body .alyxa-panel.alyxa-panel {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)):has(.ld) .alyxa-panel.alyxa-panel,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel {
   border: 2px solid transparent !important;
   background: linear-gradient(var(--ref-card-bg), var(--ref-card-bg)) padding-box,
-              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #59bfa0, #7cc79b, var(--ref-growth)) border-box !important;
+              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #6d59bf, #8b7cc7, var(--ref-growth)) border-box !important;
   animation: ref-edge-spin 8s linear infinite !important;
 }
-:root body .alyxa-panel.alyxa-panel .alyxa-message--fresh,
-:root body:has(.ld) .alyxa-panel.alyxa-panel .alyxa-message--fresh {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-message--fresh,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)):has(.ld) .alyxa-panel.alyxa-panel .alyxa-message--fresh {
   background: var(--ref-card-bg-2) !important;
   border: 1px solid var(--ref-growth) !important;
   color: var(--ref-card-fg) !important;
-  box-shadow: 0 0 14px rgba(171, 212, 158, .18) !important;
+  box-shadow: 0 0 14px rgba(169, 158, 212, .18) !important;
   animation: none !important;
 }
-:root body .alyxa-launcher.alyxa-launcher,
-:root body:has(.ld) .alyxa-launcher.alyxa-launcher,
-:root body:has(.ref) .alyxa-launcher.alyxa-launcher {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher.alyxa-launcher,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)):has(.ld) .alyxa-launcher.alyxa-launcher,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)):has(.ref) .alyxa-launcher.alyxa-launcher {
   background: linear-gradient(var(--ref-card-bg), var(--ref-card-bg)) padding-box,
-              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #59bfa0, #7cc79b, #b6dfa8, var(--ref-growth)) border-box !important;
+              conic-gradient(from var(--ref-edge-angle), var(--ref-growth), var(--ref-verdant), var(--ref-forest), #6d59bf, #8b7cc7, #b3a8df, var(--ref-growth)) border-box !important;
   border: 2px solid transparent !important;
   color: var(--ref-card-fg) !important;
   border-radius: 8px !important;
-  box-shadow: 0 10px 30px rgba(0, 78, 35, .22), 0 0 18px rgba(171, 212, 158, .12) !important;
+  box-shadow: 0 10px 30px rgba(24, 14, 64, .22), 0 0 18px rgba(169, 158, 212, .12) !important;
   animation: ref-edge-spin 6s linear infinite, ref-launcher-glow 3.4s ease-in-out infinite !important;
 }
-:root body .alyxa-launcher__copy strong,
-:root body .alyxa-launcher__copy span,
-:root body .alyxa-launcher__dot { color: var(--ref-card-fg) !important; }
-:root body .alyxa-launcher__dot { background: var(--ref-growth) !important; }
-:root body .alyxa-welcome.alyxa-welcome,
-:root body .alyxa-welcome__content button { background: var(--ref-card-bg) !important; color: var(--ref-card-fg) !important; }
-:root body .alyxa-welcome__content button { background: var(--ref-verdant) !important; color: #fff !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__copy strong,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__copy span,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__dot { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__dot { background: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-welcome.alyxa-welcome,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-welcome__content button { background: var(--ref-card-bg) !important; color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-welcome__content button { background: var(--ref-verdant) !important; color: #fff !important; }
 
 /* Repository activity card: graphite instead of navy, green activity cells. */
-:root body :is(.gh-hero-card__head, .gh-hero-card__branch) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.gh-hero-card__head, .gh-hero-card__branch) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-muted) !important;
   border-color: var(--ref-card-border) !important;
 }
-:root body :is(.gh-hero-card__graph i.is-blue, .gh-hero-card__graph i.is-purple,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.gh-hero-card__graph i.is-blue, .gh-hero-card__graph i.is-purple,
   .gh-hero-card__graph i.is-orange, .gh-hero-card__legend i.is-blue,
   .gh-hero-card__legend i.is-purple, .gh-hero-card__legend i.is-orange,
   .gh-hero-card__files i.is-blue, .gh-hero-card__files i.is-purple) {
   background: var(--ref-verdant) !important;
   opacity: .72 !important;
 }
-:root body .gh-hero-card__graph i.is-green,
-:root body .gh-hero-card__legend i.is-green,
-:root body .gh-hero-card__files i.is-green { background: var(--ref-growth) !important; }
-:root body .gh-hero-card__files > div { color: var(--ref-card-fg) !important; }
-:root body .gh-hero-card__files > div > span { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-hero-card__graph i.is-green,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-hero-card__legend i.is-green,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-hero-card__files i.is-green { background: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-hero-card__files > div { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .gh-hero-card__files > div > span { color: var(--ref-card-muted) !important; }
 
 /* The blue editorial intro becomes a dark, green-striped reference dialog. */
-:root body dialog.alerti-intro,
-:root body .alerti-intro,
-:root body dialog.alerti-popup {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) dialog.alerti-intro,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) dialog.alerti-popup {
   background: var(--ref-card-bg) !important;
-  background-image: radial-gradient(ellipse at 75% 110%, rgba(171, 212, 158, .18), transparent 48%),
-                    repeating-linear-gradient(90deg, rgba(171, 212, 158, .06) 0 40px, rgba(0, 78, 35, .06) 40px 80px) !important;
+  background-image: radial-gradient(ellipse at 75% 110%, rgba(169, 158, 212, .18), transparent 48%),
+                    repeating-linear-gradient(90deg, rgba(169, 158, 212, .06) 0 40px, rgba(24, 14, 64, .06) 40px 80px) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
   border-left: 3px solid var(--ref-growth) !important;
@@ -836,30 +836,30 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   box-shadow: 0 24px 80px rgba(0, 0, 0, .45) !important;
   animation: ref-dialog-in .3s cubic-bezier(.22,1,.36,1) both !important;
 }
-:root body .alerti-intro::backdrop,
-:root body dialog.alerti-popup::backdrop {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro::backdrop,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) dialog.alerti-popup::backdrop {
   background: rgba(15, 14, 13, .72) !important;
   -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
 }
-:root body .alerti-intro::before {
-  background: repeating-linear-gradient(90deg, rgba(171, 212, 158, .05) 0 1px, transparent 1px 7px) !important;
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro::before {
+  background: repeating-linear-gradient(90deg, rgba(169, 158, 212, .05) 0 1px, transparent 1px 7px) !important;
   opacity: 1 !important;
 }
-:root body .alerti-intro__art i {
-  border-color: rgba(171, 212, 158, .32) !important;
-  background: linear-gradient(155deg, rgba(171, 212, 158, .12), rgba(48, 157, 75, .28) 52%, rgba(0, 78, 35, .4)) !important;
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro__art i {
+  border-color: rgba(169, 158, 212, .32) !important;
+  background: linear-gradient(155deg, rgba(169, 158, 212, .12), rgba(70, 48, 157, .28) 52%, rgba(24, 14, 64, .4)) !important;
   animation: ref-art-drift 7s ease-in-out infinite alternate !important;
 }
-:root body .alerti-intro__close {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro__close {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
 }
-:root body .alerti-intro :is(.alerti-intro__brand, .alerti-intro__eyebrow, h2, p, small, span) { color: var(--ref-card-fg) !important; }
-:root body .alerti-intro :is(.alerti-intro__brand span, .alerti-intro__content p, .alerti-intro__eyebrow) { color: var(--ref-card-muted) !important; }
-:root body .alerti-intro h2 span { color: var(--ref-growth) !important; }
-:root body .alerti-intro__link {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro :is(.alerti-intro__brand, .alerti-intro__eyebrow, h2, p, small, span) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro :is(.alerti-intro__brand span, .alerti-intro__content p, .alerti-intro__eyebrow) { color: var(--ref-card-muted) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro h2 span { color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-intro__link {
   background: var(--ref-verdant) !important;
   color: #fff !important;
   border: 1px solid var(--ref-verdant) !important;
@@ -868,7 +868,7 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 @keyframes ref-art-drift { to { transform: translateY(18px); } }
 
 /* Remove the remaining white/blue section washes. */
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .pg-hero, .pg-band, .pg-band--raised, .policy-page, .g-hero,
   .g-capabilities, .g-demos, .g-breathing-room, .g-perspectives,
   .g-trust, .featured-projects, .g-faq, .g-channels, .g-process,
@@ -877,23 +877,23 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
 ) {
   background-image: repeating-linear-gradient(90deg, var(--ref-stripe) 0 1px, transparent 1px 7px) !important;
 }
-:root body .g-capabilities {
-  background-image: radial-gradient(circle, rgba(171, 212, 158, .18) 1.2px, transparent 1.6px),
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-capabilities {
+  background-image: radial-gradient(circle, rgba(169, 158, 212, .18) 1.2px, transparent 1.6px),
                     repeating-linear-gradient(90deg, var(--ref-stripe) 0 1px, transparent 1px 7px) !important;
   background-size: 13px 13px, auto !important;
 }
-:root body .g-galaxy {
-  background-image: radial-gradient(ellipse at 60% 40%, rgba(171, 212, 158, .16), transparent 55%),
-                    repeating-linear-gradient(90deg, rgba(171, 212, 158, .08) 0 40px, rgba(0, 78, 35, .08) 40px 80px) !important;
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .g-galaxy {
+  background-image: radial-gradient(ellipse at 60% 40%, rgba(169, 158, 212, .16), transparent 55%),
+                    repeating-linear-gradient(90deg, rgba(169, 158, 212, .08) 0 40px, rgba(24, 14, 64, .08) 40px 80px) !important;
 }
-:root body .capabilities-dots {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .capabilities-dots {
   background-color: var(--ref-canvas) !important;
-  background-image: radial-gradient(circle, rgba(171, 212, 158, .38) 1.3px, transparent 1.7px) !important;
+  background-image: radial-gradient(circle, rgba(169, 158, 212, .38) 1.3px, transparent 1.7px) !important;
   background-size: 9px 9px !important;
 }
 
 /* Light inner surfaces inside Alerti and Atlas product illustrations. */
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .al-generate, .al-generate__form input, .al-deploy__side,
   .al-deploy__code, .al-deploy__side span.is-on,
   .al-craft-window__body aside, .al-craft-window__body aside .is-selected,
@@ -911,87 +911,87 @@ html, body, .site-frame { background: var(--ref-canvas) !important; color: var(-
   border-left: 0 !important;
   box-shadow: none !important;
 }
-:root body :is(
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(
   .al-generate, .al-deploy__side, .al-craft-window__body aside,
   .al-chat__row, .at-window__side, .at-banner, .at-mini__row,
   .at-how li, .at-bubble--agent, .g-process__visual li
 ) :is(h1, h2, h3, h4, strong, b, p, small, span, li, label, time) {
   color: var(--ref-card-fg) !important;
 }
-:root body .al-chat__field i,
-:root body .al-craft-window__body aside .is-selected,
-:root body .al-deploy__side span.is-on {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .al-chat__field i,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .al-craft-window__body aside .is-selected,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .al-deploy__side span.is-on {
   background: var(--ref-verdant) !important;
   color: #fff !important;
 }
-:root body .at-hl { color: var(--ref-growth) !important; }
-:root body .alerti-page .al-hero__decor--two,
-:root body .alerti-page .al-hero__decor--four {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .at-hl { color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-hero__decor--two,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-hero__decor--four {
   background: var(--ref-growth) !important;
   border-color: var(--ref-forest) !important;
   color: var(--ref-carbon) !important;
 }
-:root body .alerti-page .al-orbs i:nth-child(1),
-:root body .alerti-page .al-orbs i:nth-child(2) {
-  background: radial-gradient(circle at 36% 30%, #e8f7df, var(--ref-growth) 44%, var(--ref-verdant)) !important;
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-orbs i:nth-child(1),
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page .al-orbs i:nth-child(2) {
+  background: radial-gradient(circle at 36% 30%, #e4dff7, var(--ref-growth) 44%, var(--ref-verdant)) !important;
 }
 
-:root body :is(.al-feature-art__rows > div, .atlas-home__card li) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.al-feature-art__rows > div, .atlas-home__card li) {
   background: var(--ref-card-bg-2) !important;
   background-image: none !important;
   color: var(--ref-card-fg) !important;
   border-color: var(--ref-card-border) !important;
   box-shadow: none !important;
 }
-:root body .al-feature-art__rows > div :is(span, small, strong) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .al-feature-art__rows > div :is(span, small, strong) { color: var(--ref-card-fg) !important; }
 
-:root body :is(.product-roadmap article, .awork-overview__mark, .awork-sidebar__label) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.product-roadmap article, .awork-overview__mark, .awork-sidebar__label) {
   background: var(--ref-card-bg-2) !important;
   background-image: none !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
   box-shadow: none !important;
 }
-:root body :is(.product-roadmap article, .awork-sidebar__label) :is(h3, h4, strong, b, p, small, span, li) { color: var(--ref-card-fg) !important; }
-:root body .awork-overview__mark img { filter: hue-rotate(-100deg) saturate(.8) brightness(1.1) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.product-roadmap article, .awork-sidebar__label) :is(h3, h4, strong, b, p, small, span, li) { color: var(--ref-card-fg) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .awork-overview__mark img { filter: hue-rotate(-100deg) saturate(.8) brightness(1.1) !important; }
 
-:root body .alerti-page :is(.al-stat strong, .al-stat strong em) { color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alerti-page :is(.al-stat strong, .al-stat strong em) { color: var(--ref-growth) !important; }
 
 /* Alyxa question chips, avatar and composer focus stay in the green system. */
-:root body .alyxa-panel.alyxa-panel :is(.alyxa-questions button, .alyxa-questions > button) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel :is(.alyxa-questions button, .alyxa-questions > button) {
   background: var(--ref-card-bg-2) !important;
   color: var(--ref-card-fg) !important;
   border: 1px solid var(--ref-card-border) !important;
   border-radius: 999px !important;
 }
-:root body .alyxa-panel.alyxa-panel .alyxa-questions button:hover { border-color: var(--ref-growth) !important; }
-:root body .alyxa-panel.alyxa-panel .alyxa-avatar {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-questions button:hover { border-color: var(--ref-growth) !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-avatar {
   background: var(--ref-card-bg-2) !important;
   box-shadow: none !important;
 }
-:root body .alyxa-panel.alyxa-panel :is(.alyxa-avatar img, .alyxa-avatar svg) {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel :is(.alyxa-avatar img, .alyxa-avatar svg) {
   filter: hue-rotate(-100deg) saturate(.85) brightness(1.12) !important;
 }
-:root body .alyxa-panel.alyxa-panel .alyxa-composer input:focus {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-composer input:focus {
   outline: 2px solid var(--ref-growth) !important;
   outline-offset: 2px;
 }
 
-:root body .alyxa-panel.alyxa-panel .alyxa-composer {
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-composer {
   border-top-color: var(--ref-card-border) !important;
   box-shadow: none !important;
 }
-:root body .alyxa-panel.alyxa-panel .alyxa-composer input { box-shadow: none !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-composer input { box-shadow: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
   /* :not(#never) gives the reduced-motion rule enough specificity to stop
      every live edge, rail, route and card animation above. */
-  :root body *:not(#never),
-  :root body *:not(#never)::before,
-  :root body *:not(#never)::after {
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) *:not(#never),
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) *:not(#never)::before,
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) *:not(#never)::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  :root body :is(.alyxa-launcher, .alyxa-panel, .alyxa-launcher__dot, .route-enter, .ref-section) { animation: none !important; }
+  :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) :is(.alyxa-launcher, .alyxa-panel, .alyxa-launcher__dot, .route-enter, .ref-section) { animation: none !important; }
 }

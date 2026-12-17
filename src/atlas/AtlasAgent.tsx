@@ -63,7 +63,7 @@ export default function AtlasAgent() {
     setDraft(EMPTY_PROFILE);
     setStep("resume");
     say([
-      "Hi, I am the Atlas setup agent. I will collect your details and set up your job alerts.",
+      "Hi, I am the Rolevity setup agent. I will collect your details and set up your job alerts.",
       atlasConnected
         ? "I only record what you tell me or what your resume states. You review everything before it is saved."
         : "This is a guided preview: I do not use an AI model yet, and nothing leaves your browser. I only record what you tell me.",
@@ -181,17 +181,17 @@ export default function AtlasAgent() {
       <header className="atw-head">
         <div>
           <span className="atw-kicker">Setup agent</span>
-          <h1 id="agent-title">Set up Atlas by chatting</h1>
+          <h1 id="agent-title">Set up Rolevity by chatting</h1>
           <p>Explore setup with sample details. Information you enter is stored in this browser; do not share sensitive information.</p>
         </div>
-        <span className={`atw-pill ${atlasConnected ? "is-live" : ""}`}><i />{atlasConnected ? "Connected to Atlas" : "Preview mode"}</span>
+        <span className={`atw-pill ${atlasConnected ? "is-live" : ""}`}><i />{atlasConnected ? "Connected to Rolevity" : "Preview mode"}</span>
       </header>
 
       <div className="atw-chat">
         <div className="atw-chat__feed" role="log" aria-live="polite" aria-label="Conversation with the setup agent">
           {messages.map(m => (
             <div key={m.id} className={`atw-msg atw-msg--${m.from}`}>
-              <span className="atw-msg__who">{m.from === "agent" ? "Atlas agent" : "You"}</span>
+              <span className="atw-msg__who">{m.from === "agent" ? "Rolevity agent" : "You"}</span>
               <p>{m.text}</p>
             </div>
           ))}
@@ -222,7 +222,7 @@ export default function AtlasAgent() {
         {step === "done" && (
           <div className="atw-summary atw-summary--done">
             <Icon name="check" size={18} />
-            <p>Profile saved. {atlasConnected ? "Your first digest is scheduled." : "Digests start once the Atlas backend is connected."}</p>
+            <p>Profile saved. {atlasConnected ? "Your first digest is scheduled." : "Digests start once the Rolevity backend is connected."}</p>
             <button type="button" className="atw-btn" onClick={begin}>Run setup again</button>
           </div>
         )}

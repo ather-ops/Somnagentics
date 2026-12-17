@@ -98,7 +98,7 @@ export function clock(d: Date): string {
 }
 
 export const FEATURES = [
-  { tag: "#Discovery", title: "Find openings across company career pages", body: "Atlas is designed to read public job boards and company career pages on a schedule, so you do not check ten sites a day.", tone: "pink" },
+  { tag: "#Discovery", title: "Find openings across company career pages", body: "Rolevity is designed to read public job boards and company career pages on a schedule, so you do not check ten sites a day.", tone: "pink" },
   { tag: "#Trust", title: "Check the listing before you click", body: "The planned workflow merges duplicates, flags suspicious wording, and adds a clear verification label.", tone: "yellow" },
   { tag: "#Fit", title: "A score with reasons, not a mystery number", body: "The planned workflow uses hard filters, then a weighted score with matching skills, gaps and a short explanation.", tone: "blue" },
   { tag: "#Digest", title: "One email every 6 hours", body: "The planned digest brings new matches together at 00:00, 06:00, 12:00 and 18:00 without repeating jobs.", tone: "green" },
@@ -107,13 +107,13 @@ export const FEATURES = [
 export const STEPS = [
   { title: "Share your resume and goals", body: "In preview, use sample details to explore the setup agent. PDF files are not uploaded or read." },
   { title: "Confirm what the agent understood", body: "You can review and confirm sample details stored locally in your browser. No job search runs in preview." },
-  { title: "Atlas searches and matches", body: "Every 6 hours a shared job index is refreshed, then each profile is matched against it." },
-  { title: "Open the digest, apply yourself", body: "Atlas never applies for you. You get links, reasons and a place to track what you do next." },
+  { title: "Rolevity searches and matches", body: "Every 6 hours a shared job index is refreshed, then each profile is matched against it." },
+  { title: "Open the digest, apply yourself", body: "Rolevity never applies for you. You get links, reasons and a place to track what you do next." },
 ];
 
 export const FAQ = [
-  { q: "Is Atlas live today?", a: "Not yet. This site is a frontend preview with sample data. The discovery and matching logic has been tested in a separate workflow, and the production backend is the next step. No launch date has been announced." },
-  { q: "Does Atlas apply to jobs for me?", a: "No. Atlas discovers, checks, scores and emails. You decide whether to apply, and applications are never sent on your behalf." },
+  { q: "Is Rolevity live today?", a: "Not yet. This site is a frontend preview with sample data. The discovery and matching logic has been tested in a separate workflow, and the production backend is the next step. No launch date has been announced." },
+  { q: "Does Rolevity apply to jobs for me?", a: "No. Rolevity discovers, checks, scores and emails. You decide whether to apply, and applications are never sent on your behalf." },
   { q: "How often will I get emails?", a: "The planned cadence is every 6 hours, at 00:00, 06:00, 12:00 and 18:00. You will only receive an email when there are new matches above your threshold." },
   { q: "What does the agent do?", a: "The setup agent collects your resume, roles, locations, job type and threshold, shows you a summary, and saves it once you confirm. In this preview the conversation is guided and nothing leaves your browser." },
   { q: "Can the score be wrong?", a: "Yes. Scores are automated estimates from skills, seniority, role and location signals. They are not a guarantee of eligibility, and every match explains what it is based on." },
@@ -123,12 +123,12 @@ export const FAQ = [
 export const SOURCES = ["Greenhouse boards", "Lever postings", "Company career pages", "Workable boards", "Job APIs and feeds"];
 
 export const NAV_ITEMS = [
-  { label: "Overview", to: "/atlas/app", icon: "dashboard", end: true },
-  { label: "Matches", to: "/atlas/app/matches", icon: "target" },
-  { label: "Alerts", to: "/atlas/app/alerts", icon: "bell" },
-  { label: "Applications", to: "/atlas/app/applications", icon: "document" },
-  { label: "Digest schedule", to: "/atlas/app/schedule", icon: "clock" },
-  { label: "Profile", to: "/atlas/app/profile", icon: "users" },
-  { label: "Setup agent", to: "/atlas/app/agent", icon: "bot" },
-  { label: "Settings", to: "/atlas/app/settings", icon: "settings" },
+  { label: "Overview", to: "/rolevity/app", icon: "dashboard", end: true },
+  { label: "Matches", to: "/rolevity/app/matches", icon: "target" },
+  { label: "Alerts", to: "/rolevity/app/alerts", icon: "bell" },
+  { label: "Applications", to: "/rolevity/app/applications", icon: "document" },
+  { label: "Digest schedule", to: "/rolevity/app/schedule", icon: "clock" },
+  { label: "Profile", to: "/rolevity/app/profile", icon: "users" },
+  { label: "Setup agent", to: "/rolevity/app/agent", icon: "bot" },
+  { label: "Settings", to: "/rolevity/app/settings", icon: "settings" },
 ] as const;

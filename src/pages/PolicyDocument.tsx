@@ -27,9 +27,9 @@ export default function PolicyDocument({ kind }: { kind: "privacy" | "terms" }) 
     <PageHero
       eyebrow={kind === "privacy" ? "PRIVACY POLICY" : "SERVICE TERMS"}
       title={<>Privacy Policy<br />& Service Terms.</>}
-      lead="How Atherva handles your information, delivers work and supports your business. Our published policy, in one place."
+      lead="How Somnagentics handles your information, delivers work and supports your business. Our published policy, in one place."
       meta={[{ label: "Effective date", value: POLICY_DATE }, { label: "Last updated", value: POLICY_DATE }, { label: "Country / Established", value: "India / 2026" }]}
-      actions={<><button type="button" className="button button-primary" onClick={() => downloadText("atherva-privacy-policy-and-service-terms.txt", policyAsText())}><Icon name="download" size={15} />Save policy</button><a className="button button-outline" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent("Question about Atherva Privacy Policy & Service Terms")}`}>Ask a policy question</a></>}
+      actions={<><button type="button" className="button button-primary" onClick={() => downloadText("somnagentics-privacy-policy-and-service-terms.txt", policyAsText())}><Icon name="download" size={15} />Save policy</button><a className="button button-outline" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent("Question about Somnagentics Privacy Policy & Service Terms")}`}>Ask a policy question</a></>}
     />
     <Band>
       <div className="policy-layout">
@@ -39,21 +39,21 @@ export default function PolicyDocument({ kind }: { kind: "privacy" | "terms" }) 
           <a href={`mailto:${ORGANIZATION.email}`}><Icon name="mail" size={14} />{ORGANIZATION.email}</a>
         </aside>
         <article className="policy-document">
-          <dl className="policy-organization"><div><dt>Company name</dt><dd>Atherva Automations</dd></div><div><dt>Website</dt><dd>Domain to be confirmed</dd></div><div><dt>Email</dt><dd><a href={`mailto:${ORGANIZATION.email}`}>{ORGANIZATION.email}</a></dd></div><div><dt>Operations</dt><dd>{ORGANIZATION.hours}</dd></div></dl>
+          <dl className="policy-organization"><div><dt>Company name</dt><dd>Somnagentics</dd></div><div><dt>Website</dt><dd>Domain to be confirmed</dd></div><div><dt>Email</dt><dd><a href={`mailto:${ORGANIZATION.email}`}>{ORGANIZATION.email}</a></dd></div><div><dt>Operations</dt><dd>{ORGANIZATION.hours}</dd></div></dl>
           {POLICY_SECTIONS.map((section) => <section id={`policy-${section.id}`} key={section.id} tabIndex={-1} className="policy-section">
             <h2><span>{section.number}</span>{section.title}</h2>
             {section.paragraphs?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             {section.bullets && <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>}
             {section.groups?.map((group) => <div className="policy-subsection" key={group.title}><h3>{group.title}</h3><ul>{group.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div>)}
             {section.table && <div className="policy-table-wrap"><table><thead><tr>{section.table.headings.map((heading) => <th key={heading} scope="col">{heading}</th>)}</tr></thead><tbody>{section.table.rows.map((row) => <tr key={row[0]}>{row.map((cell, index) => index === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>}
-            {section.id === "retention" && <a className="policy-action" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent("Data deletion request")}&body=${encodeURIComponent("Hello Atherva team,\n\nI would like to request deletion of my data.\n\nBusiness or project reference:\nContact email:\n\nPlease confirm the next steps.")}`}><Icon name="mail" size={14} />Request deletion by email</a>}
+            {section.id === "retention" && <a className="policy-action" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent("Data deletion request")}&body=${encodeURIComponent("Hello Somnagentics team,\n\nI would like to request deletion of my data.\n\nBusiness or project reference:\nContact email:\n\nPlease confirm the next steps.")}`}><Icon name="mail" size={14} />Request deletion by email</a>}
           </section>)}
           <aside className="policy-site-note"><h3>About this website and project downloads</h3><p>{WEBSITE_PRIVACY_NOTE}</p></aside>
-          <p className="policy-copyright">&copy; 2026 Atherva. All rights reserved.</p>
+          <p className="policy-copyright">&copy; 2026 Somnagentics. All rights reserved.</p>
           <Link to={kind === "privacy" ? "/terms" : "/privacy"} className="pg-inline-link">{kind === "privacy" ? "Service terms" : "Privacy policy"}<Icon name="arrow" size={14} /></Link>
         </article>
       </div>
     </Band>
-    <CtaBand title="Questions before we begin?" lead={`Talk to our team at ${ORGANIZATION.email}. We operate ${ORGANIZATION.hours}.`} primary={{ label: "Contact Atherva", to: "/contact" }} secondary={{ label: "Frequently asked questions", to: "/faq" }} />
+    <CtaBand title="Questions before we begin?" lead={`Talk to our team at ${ORGANIZATION.email}. We operate ${ORGANIZATION.hours}.`} primary={{ label: "Contact Somnagentics", to: "/contact" }} secondary={{ label: "Frequently asked questions", to: "/faq" }} />
   </>;
 }

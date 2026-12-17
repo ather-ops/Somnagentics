@@ -32,12 +32,12 @@ export default function Dashboard({ onAsk, onDetails }: { onAsk: () => void; onD
   };
 
   const exportReport = () => {
-    const rows = [`Atherva Automations sample report - ${view.label}`, `Period,${period} days`, "Important,Illustrative data only; not a live customer account", "Point,Value", ...values.map((value, index) => `${index + 1},${value}`)];
-    downloadText("atherva-sample-report.csv", rows.join("\n"), "text/csv;charset=utf-8");
+    const rows = [`Somnagentics sample report - ${view.label}`, `Period,${period} days`, "Important,Illustrative data only; not a live customer account", "Point,Value", ...values.map((value, index) => `${index + 1},${value}`)];
+    downloadText("somnagentics-sample-report.csv", rows.join("\n"), "text/csv;charset=utf-8");
   };
 
   return (
-    <div className="dashboard" id="dashboard" role="region" aria-label="Interactive Atherva Automations sample dashboard">
+    <div className="dashboard" id="dashboard" role="region" aria-label="Interactive Somnagentics sample dashboard">
       <nav className="dashboard-rail" aria-label="Demo workspace views">
         <Brand markOnly />
         {VIEWS.map((item, index) => <button type="button" key={item.label} aria-label={`Show ${item.label.toLowerCase()}`} aria-pressed={active === index} onClick={() => setActive(index)}><Icon name={item.icon} size={18} /></button>)}
@@ -78,7 +78,7 @@ export default function Dashboard({ onAsk, onDetails }: { onAsk: () => void; onD
 
         <div id="workspace-panel" role="tabpanel" aria-labelledby={`workspace-tab-${active}`}>
           <div className="dashboard-panels">
-            <button type="button" className="workspace-photo" onClick={() => onDetails({ label: "SAMPLE WORKSPACE", title: view.title, intro: `You are exploring the ${view.label.toLowerCase()} view of an illustrative Atherva Automations dashboard.`, paragraphs: ["The data shown is created for this demonstration. It is not customer data and does not represent a promised business outcome.", "Use the category tabs and the period selector to explore different views, or download the sample CSV. A real engagement starts with your own business questions and an agreed data scope."] })}>
+            <button type="button" className="workspace-photo" onClick={() => onDetails({ label: "SAMPLE WORKSPACE", title: view.title, intro: `You are exploring the ${view.label.toLowerCase()} view of an illustrative Somnagentics dashboard.`, paragraphs: ["The data shown is created for this demonstration. It is not customer data and does not represent a promised business outcome.", "Use the category tabs and the period selector to explore different views, or download the sample CSV. A real engagement starts with your own business questions and an agreed data scope."] })}>
               <Photo key={view.photo} name={view.photo} eager />
               <span className="workspace-photo__shade" />
               <span className="workspace-photo__top"><span>WORKSPACE</span><span className="photo-demo">Demo view</span></span>

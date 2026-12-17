@@ -79,23 +79,23 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   if (!q) return { text: "Ask me about our services, project presentations, delivery times or service terms." };
 
   if (/alerti|alertia|first product|competitor monitor|shopify.*(monitor|track)|telegram.*(alert|notification)/.test(q)) {
-    let text = "Alerti Intelligence is Atherva's first product, live in beta. It helps monitor accessible public Shopify product catalogs for product, price and stock changes. Monitoring and delivery depend on configuration and availability; Telegram notifications are planned.";
+    let text = "Alerti Intelligence is Somnagentics's first product, live in beta. It helps monitor accessible public Shopify product catalogs for product, price and stock changes. Monitoring and delivery depend on configuration and availability; Telegram notifications are planned.";
     if (/price|cost|launch|when|available|ready|access/.test(q)) text = "Alerti Intelligence is live in beta. Pricing and feature availability may vary; contact the team for details.";
     else if (/how|feature|what|track|monitor|telegram/.test(q)) text = "Alerti monitors accessible public Shopify catalogs in beta. It includes workflows for product and price changes, summaries and email delivery where configured. Telegram notifications are planned; actual access and delivery depend on configuration.";
     return { text, link: { label: "Explore Alerti Intelligence", to: "/alerti" } };
   }
 
-  // Marketify is a project in development, not the existing live services.
-  if (/marketify/.test(q)) {
-    let text = "Marketify is Atherva Automations' multi-agent AI marketing project, currently in development and intended to be open source. A public repository has not yet been announced. Its vision is to coordinate research, strategy, content, campaigns and analytics in one workflow. These are planned capabilities, not a live product guarantee.";
-    if (/agent|workflow|how.*work|orchestrat/.test(q)) text = "Marketify's planned Marketing Manager coordinates research, strategy, content, social media, email, campaign management and analytics agents. A person would review and approve content before execution; workflows and integrations are still in development.";
-    else if (/social|instagram|linkedin|facebook|publish|schedul/.test(q)) text = "Marketify aims to schedule and publish approved social content and retrieve available metrics. Instagram, LinkedIn and Facebook are potential targets, but actual support depends on platform API permissions and developer approval. It is still in development.";
-    else if (/email|newsletter|spam|lead|crm|sales/.test(q)) text = "Marketify is intended for digital marketing, including planned newsletters to opted-in audiences. It is not intended as a CRM, lead-finding platform, sales pipeline or unrestricted mass-email sender. Publishing requires approval and supported integrations.";
-    else if (/tech|stack|python|database|framework|api|llm|rag/.test(q)) text = "The proposed Marketify stack includes Python, FastAPI, PostgreSQL, Smolagents, LLM APIs, pgvector and Tavily, with scheduling and additional infrastructure as needed. These are plans, not a promise that each integration is implemented.";
-    else if (/dashboard|feature|capabilit/.test(q)) text = "The envisioned Marketify dashboard includes an overview, AI marketing manager, research and strategy centers, content studio, social and email tools, campaigns, analytics, agent control and brand settings. These capabilities are planned and in development.";
-    else if (/available|launch|price|cost|when|access|ready/.test(q)) text = "Marketify is in development; a launch date, pricing and full feature availability have not been announced. You can use the feature request form to help shape what gets built.";
-    else if (/what|problem|benefit|different/.test(q)) text = "Marketify aims to reduce repetitive marketing work by coordinating specialized agents across research, strategy, content, campaigns and analysis. Its goal is a modular open-source alternative with shared context and transparent workflows, not a claim that other tools lack these features. It is in development.";
-    return { text, link: { label: "Explore Marketify", to: "/marketify" } };
+  // Syndock is a project in development, not the existing live services.
+  if (/syndock|marketify/.test(q)) {
+    let text = "Syndock is Somnagentics' multi-agent AI marketing project, currently in development and intended to be open source. A public repository has not yet been announced. Its vision is to coordinate research, strategy, content, campaigns and analytics in one workflow. These are planned capabilities, not a live product guarantee.";
+    if (/agent|workflow|how.*work|orchestrat/.test(q)) text = "Syndock's planned Marketing Manager coordinates research, strategy, content, social media, email, campaign management and analytics agents. A person would review and approve content before execution; workflows and integrations are still in development.";
+    else if (/social|instagram|linkedin|facebook|publish|schedul/.test(q)) text = "Syndock aims to schedule and publish approved social content and retrieve available metrics. Instagram, LinkedIn and Facebook are potential targets, but actual support depends on platform API permissions and developer approval. It is still in development.";
+    else if (/email|newsletter|spam|lead|crm|sales/.test(q)) text = "Syndock is intended for digital marketing, including planned newsletters to opted-in audiences. It is not intended as a CRM, lead-finding platform, sales pipeline or unrestricted mass-email sender. Publishing requires approval and supported integrations.";
+    else if (/tech|stack|python|database|framework|api|llm|rag/.test(q)) text = "The proposed Syndock stack includes Python, FastAPI, PostgreSQL, Smolagents, LLM APIs, pgvector and Tavily, with scheduling and additional infrastructure as needed. These are plans, not a promise that each integration is implemented.";
+    else if (/dashboard|feature|capabilit/.test(q)) text = "The envisioned Syndock dashboard includes an overview, AI marketing manager, research and strategy centers, content studio, social and email tools, campaigns, analytics, agent control and brand settings. These capabilities are planned and in development.";
+    else if (/available|launch|price|cost|when|access|ready/.test(q)) text = "Syndock is in development; a launch date, pricing and full feature availability have not been announced. You can use the feature request form to help shape what gets built.";
+    else if (/what|problem|benefit|different/.test(q)) text = "Syndock aims to reduce repetitive marketing work by coordinating specialized agents across research, strategy, content, campaigns and analysis. Its goal is a modular open-source alternative with shared context and transparent workflows, not a claim that other tools lack these features. It is in development.";
+    return { text, link: { label: "Explore Syndock", to: "/syndock" } };
   }
 
   if (/delivery format|deliverable format|which formats|what format/.test(q)) {
@@ -111,7 +111,7 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
 
   if (/live (demo|app)|try (it|the|a) (demo|app)|streamlit|agentic|churn|live apps?/.test(q)) {
     return {
-      text: `The Atherva Automations team has four project presentations hosted on MediaFire: ${DEMOS.map((demo) => demo.title).join("; ")}. They are linked in the project presentations section on the home page.`,
+      text: `The Somnagentics team has four project presentations hosted on MediaFire: ${DEMOS.map((demo) => demo.title).join("; ")}. They are linked in the project presentations section on the home page.`,
       link: { label: "See the presentations", to: "/" },
     };
   }
@@ -119,7 +119,7 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   if (/pptx|presentation|mediafire|download|project example|portfolio|cafe sales|hospital.{0,20}sql/.test(q)) {
     const hospital = /hospital|sql/.test(q);
     return {
-      text: "We have four PowerPoint presentations: Amazn AI, Atherva Portfolio, Cafe Sales Analysis and Hospital Management Analysis. Open a project to visit its MediaFire file page. No email is required on our website.",
+      text: "We have four PowerPoint presentations: Amazn AI, Somnagentics Portfolio, Cafe Sales Analysis and Hospital Management Analysis. Open a project to visit its MediaFire file page. No email is required on our website.",
       link: { label: hospital ? "Get Hospital Management Analysis" : "Explore project downloads", to: `/?demo=${hospital ? "hospital-analysis" : "cafe-sales"}` },
     };
   }
@@ -128,8 +128,8 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
     return policyAnswer("delivery", `We operate ${ORGANIZATION.hours}. All delivery timelines are in ${ORGANIZATION.timezone}. Contact ${ORGANIZATION.email} to arrange a conversation.`);
   }
 
-  if (/based|country|india|establish|founded|about atherva|company name|where are/.test(q)) {
-    return policyAnswer("introduction", `Atherva Automations is an automation and data analytics team based in ${ORGANIZATION.country}, established in ${ORGANIZATION.founded}. We turn business data into actionable intelligence and working automations for small businesses, cafes, clinics and e-commerce stores. Our contact email is ${ORGANIZATION.email}.`);
+  if (/based|country|india|establish|founded|about atherva|about somnagentics|company name|where are/.test(q)) {
+    return policyAnswer("introduction", `Somnagentics is an automation and data analytics team based in ${ORGANIZATION.country}, established in ${ORGANIZATION.founded}. We turn business data into actionable intelligence and working automations for small businesses, cafes, clinics and e-commerce stores. Our contact email is ${ORGANIZATION.email}.`);
   }
 
   if (/agent|rag|forecast|machine.learn|marketing|coming soon|roadmap/.test(q)) {
@@ -137,7 +137,7 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   }
 
   if (/scope|services|available|offer|analysis|analy[sz]|dashboard|report|streamlit|\bsql\b|format/.test(q)) {
-    return policyAnswer("services", `As of September 2026, Atherva offers: ${CURRENT_SCOPE.map((item) => `${item.name} (${item.delivery})`).join("; ")}. Share the business question you want to answer so the team can agree the scope with you.`);
+    return policyAnswer("services", `As of September 2026, Somnagentics offers: ${CURRENT_SCOPE.map((item) => `${item.name} (${item.delivery})`).join("; ")}. Share the business question you want to answer so the team can agree the scope with you.`);
   }
 
   if (/policy|policies|privacy|terms|effective|updated|september/.test(q)) {
@@ -157,8 +157,8 @@ export function getAlyxaAnswer(question: string): AlyxaAnswer {
   }
 
   if (/\bhello\b|\bhi\b|\bhey\b|alyxa|your name|who are you/.test(q)) {
-    return { text: `I'm Alyxa, Atherva's on-site guide. I answer from the company's published services and policies, not a live AI model. I can help with project downloads, delivery, privacy, ownership and revisions.` };
+    return { text: `I'm Alyxa, Somnagentics's on-site guide. I answer from the company's published services and policies, not a live AI model. I can help with project downloads, delivery, privacy, ownership and revisions.` };
   }
 
-  return { text: `I do not have a reliable answer for that in Atherva's published services and policies. Please contact ${ORGANIZATION.email} for clarification. I will not make up a company commitment or perform actions from this chat.`, link: { label: "Contact the team", to: "/contact" } };
+  return { text: `I do not have a reliable answer for that in Somnagentics's published services and policies. Please contact ${ORGANIZATION.email} for clarification. I will not make up a company commitment or perform actions from this chat.`, link: { label: "Contact the team", to: "/contact" } };
 }

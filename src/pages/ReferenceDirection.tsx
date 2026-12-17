@@ -90,14 +90,14 @@ function ReferenceHeroPanel({ onAsk }: { onAsk: () => void }) {
   }
 
   return (
-    <section className="ref-hero-popup" aria-label="Atherva quick start">
+    <section className="ref-hero-popup" aria-label="Somnagentics quick start">
       <div className="ref-hero-popup__top">
-        <span>ATHERVA · QUICK START</span>
+        <span>SOMNAGENTICS · QUICK START</span>
         <button type="button" onClick={() => setOpen(false)} aria-label="Dismiss quick start">
           <Icon name="close" size={14} />
         </button>
       </div>
-      <h2>Welcome to Atherva, it’s good to meet you.</h2>
+      <h2>Welcome to Somnagentics, it’s good to meet you.</h2>
       <p>Choose a starting point, or ask Alyxa to explain anything on this site.</p>
       <div className="ref-hero-popup__chips">
         <Link to="/services"><Icon name="spark" size={13} /> Explore services</Link>
@@ -130,12 +130,12 @@ export default function ReferenceDirection() {
       <a className="ref-skip" href="#ref-main">Skip to content</a>
 
       <div className="ref-announce">
-        <span>New: a clearer Atherva main site, now with light and dark themes</span>
+        <span>New: a clearer Somnagentics main site, now with light and dark themes</span>
         <Link to="/explore">Explore the full site <Icon name="arrow" size={12} /></Link>
       </div>
 
       <header className="ref-nav">
-        <Link to="/" className="ref-brand" aria-label="Atherva Automations home"><Brand /></Link>
+        <Link to="/" className="ref-brand" aria-label="Somnagentics home"><Brand /></Link>
         <nav className={menuOpen ? "is-open" : ""} aria-label="Main navigation" onClick={() => setMenuOpen(false)}>
           {NAV.map((item) => <Link key={item.label} to={item.to}>{item.label}</Link>)}
         </nav>
@@ -169,8 +169,8 @@ export default function ReferenceDirection() {
             <div className="ref-hero__banner">
               <ReferenceHeroPanel onAsk={openAlyxa} />
             </div>
-            <div className="ref-logo-strip" aria-label="Atherva focus areas">
-              <span>AI AGENTS</span><span>DATA INTELLIGENCE</span><span>AUTOMATION</span><span>ALERTI</span><span>ATLAS</span>
+            <div className="ref-logo-strip" aria-label="Somnagentics focus areas">
+              <span>AI AGENTS</span><span>DATA INTELLIGENCE</span><span>AUTOMATION</span><span>ALERTI</span><span>ROLEVITY</span>
             </div>
           </div>
         </section>
@@ -178,7 +178,7 @@ export default function ReferenceDirection() {
         <section className="ref-section ref-proof">
           <div className="ref-container">
             <div className="ref-section__head ref-section__head--center">
-              <span className="ref-section__eyebrow"><i /> WHY ATHERVA</span>
+              <span className="ref-section__eyebrow"><i /> WHY SOMNAGENTICS</span>
               <h2>Built for real work,<br />trusted by growing teams</h2>
               <p>Practical intelligence is only useful when people can understand it, trust it and put it to work.</p>
             </div>
@@ -235,7 +235,7 @@ export default function ReferenceDirection() {
                 <path className="ref-chart__fast" d="M60 215C170 200 230 150 300 92C340 58 390 42 450 36" />
                 <circle className="ref-chart__point" cx="450" cy="36" r="5" />
               </svg>
-              <span className="ref-chart__label ref-chart__label--fast">ATHERVA · GUIDED PATH</span>
+              <span className="ref-chart__label ref-chart__label--fast">SOMNAGENTICS · GUIDED PATH</span>
               <span className="ref-chart__label ref-chart__label--slow">MANUAL SPREADSHEET REVIEW</span>
               <span className="ref-chart__axis">Time to a useful answer · illustrative only</span>
             </div>
@@ -295,7 +295,7 @@ export default function ReferenceDirection() {
                 <span className="ref-section__eyebrow"><i /> EVERY USE CASE</span>
                 <h2>Every use case powered by<br />practical intelligence</h2>
               </div>
-              <p>From a first spreadsheet to a connected workflow, Atherva fits the work you already have.</p>
+              <p>From a first spreadsheet to a connected workflow, Somnagentics fits the work you already have.</p>
             </div>
             <div className="ref-usecases__grid">
               {USE_CASES.map((item) => (
@@ -359,9 +359,9 @@ export default function ReferenceDirection() {
           </div>
         </section>
 
-        <section className="ref-restored" aria-label="More from Atherva">
+        <section className="ref-restored" aria-label="More from Somnagentics">
           <div className="ref-container ref-restored__intro">
-            <span className="ref-section__eyebrow"><i /> MORE FROM ATHERVA</span>
+            <span className="ref-section__eyebrow"><i /> MORE FROM SOMNAGENTICS</span>
             <h2>Explore the complete site.</h2>
             <p>Every service, project presentation, product detail and form remains available below and at <Link to="/explore">/explore</Link>.</p>
           </div>
@@ -371,14 +371,14 @@ export default function ReferenceDirection() {
 
       <footer className="ref-footer">
         <div className="ref-container">
-          <div className="ref-footer__wordmark" aria-hidden="true">Atherva Automations</div>
+          <div className="ref-footer__wordmark" aria-hidden="true">Somnagentics</div>
           <div className="ref-footer__grid">
             <div><Link to="/" className="ref-brand"><Brand /></Link><p>Real-time, practical intelligence for the work you want to do next.</p><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div>
-            <nav aria-label="Products"><strong>Products</strong><Link to="/alerti">Alerti</Link><Link to="/atlas">Atlas</Link><Link to="/marketify">Marketify</Link><Link to="/platform">Platform demo</Link></nav>
+            <nav aria-label="Products"><strong>Products</strong><Link to="/alerti">Alerti</Link><Link to="/rolevity">Rolevity</Link><Link to="/syndock">Syndock</Link><Link to="/platform">Platform demo</Link></nav>
             <nav aria-label="Explore"><strong>Explore</strong><Link to="/services">Services</Link><Link to="/work">Blueprints</Link><Link to="/insights">Insights</Link><Link to="/explore">Full site</Link></nav>
             <nav aria-label="Company"><strong>Company</strong><Link to="/about">About</Link><Link to="/contact">Contact</Link><Link to="/privacy">Privacy</Link><Link to="/terms">Terms</Link></nav>
           </div>
-          <div className="ref-footer__bottom"><span>© {new Date().getFullYear()} Atherva Automations · India</span><span>Intelligence, made practical.</span></div>
+          <div className="ref-footer__bottom"><span>© {new Date().getFullYear()} Somnagentics · India</span><span>Intelligence, made practical.</span></div>
         </div>
       </footer>
     </div>

@@ -17,7 +17,7 @@ export function InsightsIndex() {
         eyebrow="INSIGHTS"
         title={<>Field notes on making<br />data actually useful.</>}
         lead="Practical writing for businesses without an analyst on payroll. No vendor pitches, no jargon, no predictions we cannot support."
-        meta={[{ label: "Articles", value: `${INSIGHTS.length} published` }, { label: "Cadence", value: "Roughly monthly" }, { label: "Author", value: "Atherva Automations team" }]}
+        meta={[{ label: "Articles", value: `${INSIGHTS.length} published` }, { label: "Cadence", value: "Roughly monthly" }, { label: "Author", value: "Somnagentics team" }]}
       />
 
       <Band>
@@ -65,7 +65,7 @@ export function InsightDetail() {
           <div className="pg-article__meta">
             <span><Icon name="clock" size={14} />{post.read} read</span>
             <span>{post.date}</span>
-            <button type="button" onClick={() => downloadText(`atherva-${post.slug}.txt`, `${post.title}\n\n${post.excerpt}\n\n${post.body.map((b) => (b.heading ? `${b.heading}\n${b.text}` : b.text)).join("\n\n")}`)}>
+            <button type="button" onClick={() => downloadText(`somnagentics-${post.slug}.txt`, `${post.title}\n\n${post.excerpt}\n\n${post.body.map((b) => (b.heading ? `${b.heading}\n${b.text}` : b.text)).join("\n\n")}`)}>
               <Icon name="download" size={14} />Save as text
             </button>
           </div>

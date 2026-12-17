@@ -271,7 +271,7 @@
 }
 .al-orbs i:nth-child(1) { background: radial-gradient(circle at 36% 30%, #fff, #fbc9d2 42%, #f59aa8); }
 .al-orbs i:nth-child(2) { background: radial-gradient(circle at 36% 30%, #fff, #f7e7a8 46%, #e6cf7a); }
-.al-orbs i:nth-child(3) { background: radial-gradient(circle at 36% 30%, #fff, #a8f0c8 44%, #4bd99f); }
+.al-orbs i:nth-child(3) { background: radial-gradient(circle at 36% 30%, #fff, #b8abed 44%, #674bd9); }
 .al-generate__note { color: var(--muted); font-size: 10.5px; line-height: 1.6; }
 .al-generate__form { display: flex; gap: 8px; margin-top: 18px; }
 .al-generate__form input {

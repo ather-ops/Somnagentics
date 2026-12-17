@@ -17,9 +17,9 @@
   --ref-border: #dedbd3;
   --ref-border-soft: #e9e7e1;
   --ref-stripe: rgba(30, 28, 26, .045);
-  --ref-growth: #abd49e;
-  --ref-verdant: #309d4b;
-  --ref-forest: #004e23;
+  --ref-growth: #a99ed4;
+  --ref-verdant: #46309d;
+  --ref-forest: #180e40;
   --ref-blue: #3346d3;
   --ref-purple: #8a6fd1;
   --ref-pink: #d981b4;
@@ -146,7 +146,7 @@ body { color-scheme: light; }
 .ref-menu, .ref-mobile { display: none; }
 
 /* ── hero + floating quick-start popup ──────────────────────────────── */
-.ref-hero { position: relative; border-bottom: 1px solid var(--ref-border); background: radial-gradient(ellipse at 50% 0%, rgba(171, 212, 158, .12), transparent 48%), var(--ref-canvas); }
+.ref-hero { position: relative; border-bottom: 1px solid var(--ref-border); background: radial-gradient(ellipse at 50% 0%, rgba(169, 158, 212, .12), transparent 48%), var(--ref-canvas); }
 .ref-hero > .ref-container { padding-top: 86px; text-align: center; }
 .ref-eyebrow, .ref-section__eyebrow {
   display: inline-flex; align-items: center; gap: 7px;
@@ -165,12 +165,12 @@ body { color-scheme: light; }
   border: 1px solid var(--ref-border); border-radius: 4px;
   background:
     radial-gradient(ellipse at 70% 40%, rgba(255, 255, 255, .18), transparent 45%),
-    repeating-linear-gradient(90deg, rgba(0, 78, 35, .08) 0 42px, rgba(255, 255, 255, .08) 42px 84px, rgba(0, 78, 35, .16) 84px 126px, rgba(255, 255, 255, .06) 126px 168px),
-    linear-gradient(90deg, #bfe4ae, #8fd29a 28%, #43ac68 58%, #16804a 78%, #a9dca0);
+    repeating-linear-gradient(90deg, rgba(24, 14, 64, .08) 0 42px, rgba(255, 255, 255, .08) 42px 84px, rgba(24, 14, 64, .16) 84px 126px, rgba(255, 255, 255, .06) 126px 168px),
+    linear-gradient(90deg, #b9aee4, #9c8fd2 28%, #5843ac 58%, #2e1a7c 78%, #aca0dc);
 }
 .ref-hero__banner::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image: radial-gradient(rgba(0, 40, 18, .16) .7px, transparent .8px);
+  background-image: radial-gradient(rgba(12, 7, 33, .16) .7px, transparent .8px);
   background-size: 4px 4px; mix-blend-mode: multiply; opacity: .55;
 }
 .ref-hero-popup {
@@ -262,14 +262,14 @@ body { color-scheme: light; }
 .ref-media--green {
   background:
     radial-gradient(ellipse at 50% 70%, rgba(255, 255, 255, .28), transparent 55%),
-    repeating-linear-gradient(90deg, #c6e7b4 0 58px, #91d09e 58px 116px, #3aa568 116px 174px, #b6dfa8 174px 232px);
+    repeating-linear-gradient(90deg, #beb4e7 0 58px, #9e91d0 58px 116px, #4f3aa5 116px 174px, #b3a8df 174px 232px);
 }
 .ref-media--dark {
   background:
-    radial-gradient(ellipse at 50% 70%, rgba(171, 212, 158, .18), transparent 55%),
+    radial-gradient(ellipse at 50% 70%, rgba(169, 158, 212, .18), transparent 55%),
     repeating-linear-gradient(90deg, #2a2a28 0 58px, #3a3a37 58px 116px, #1b1b1a 116px 174px, #484844 174px 232px);
 }
-.ref-media::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(0, 30, 14, .18) .7px, transparent .8px); background-size: 4px 4px; opacity: .5; pointer-events: none; }
+.ref-media::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(rgba(9, 5, 25, .18) .7px, transparent .8px); background-size: 4px 4px; opacity: .5; pointer-events: none; }
 .ref-media__label { position: absolute; z-index: 2; left: 18px; top: 16px; color: var(--ref-fg) !important; font: 700 8px var(--ref-mono); letter-spacing: .14em; }
 .ref-media__quote {
   position: absolute; z-index: 2; left: 12%; top: 16%; width: 76%; min-height: 58%;
@@ -351,7 +351,7 @@ body { color-scheme: light; }
 .ref-story > strong { display: inline-flex; align-items: center; gap: 8px; color: var(--ref-carbon) !important; font-size: 11px; }
 
 /* ── closing CTA + footer ───────────────────────────────────────────── */
-.ref-cta { padding: 110px 0; text-align: center; border-top: 1px solid var(--ref-border); background: radial-gradient(ellipse at 50% 100%, rgba(171, 212, 158, .16), transparent 60%), var(--ref-canvas); }
+.ref-cta { padding: 110px 0; text-align: center; border-top: 1px solid var(--ref-border); background: radial-gradient(ellipse at 50% 100%, rgba(169, 158, 212, .16), transparent 60%), var(--ref-canvas); }
 .ref-cta h2 { margin: 18px 0 12px; color: var(--ref-fg) !important; font-size: clamp(40px, 5vw, 64px); line-height: 1.08; letter-spacing: -.06em; font-weight: 600; }
 .ref-cta p { max-width: 480px; margin: 0 auto 26px; color: var(--ref-muted) !important; font-size: 13px; line-height: 1.75; }
 .ref-footer { padding: 56px 0 28px; border-top: 1px solid var(--ref-border); background: var(--ref-canvas); }

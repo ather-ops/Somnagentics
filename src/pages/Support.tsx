@@ -99,7 +99,7 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
 
 export function Sitemap() {
   const groups = [
-    { title: "Products", links: [["Alerti Intelligence", "/alerti"], ["Atlas", "/atlas"], ["Marketify", "/marketify"]] },
+    { title: "Products", links: [["Alerti Intelligence", "/alerti"], ["Rolevity", "/rolevity"], ["Syndock", "/syndock"]] },
     { title: "Main", links: [["Home", "/"], ["Services", "/services"], ["Platform", "/platform"], ["Work", "/work"], ["Insights", "/insights"], ["About", "/about"]] },
     { title: "Services", links: SERVICES.map((s) => [s.name, `/services/${s.slug}`] as [string, string]) },
     { title: "Blueprints", links: BLUEPRINTS.map((b) => [b.title, `/work/${b.slug}`] as [string, string]) },
