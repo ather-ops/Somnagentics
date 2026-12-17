@@ -17,7 +17,7 @@ import SettingsPage from "./alerti/SettingsPage";
 import AtlasLanding from "./atlas/AtlasLanding";
 import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
 import "./atlas/atlas.css";
-import { useScrollMotion } from "./components/Motion";
+import { useReferenceMotion, useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
 import "./alerti/stores.css";
@@ -46,9 +46,11 @@ import "./alerti/craft-reference.css";
 import "./alerti/playful-reference.css";
 import "./github-linear.css";
 import "./reference-theme.css";
+import "./reference-global.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
+  useReferenceMotion([pathname]);
   useScrollMotion([pathname]);
   return null;
 }

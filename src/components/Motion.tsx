@@ -96,6 +96,78 @@ export function useScrollMotion(deps: unknown[] = []) {
   }, deps);
 }
 
+/**
+ * Reference-direction motion: opt every card, panel and section into the same
+ * scroll observer, including pages that were built before this theme existed.
+ * Runs before useScrollMotion so the freshly labelled nodes are observed.
+ */
+const STAGGER_SELECTORS = [
+  ".ref-proof__grid", ".ref-usecases__grid", ".ref-stories__grid", ".ref-tool-grid",
+  ".g-capabilities__grid", ".g-demos__grid", ".g-trust__grid", ".g-channels__grid",
+  ".g-faq__list", ".featured-projects__grid", ".alerti__grid", ".execution__grid",
+  ".pg-card-row", ".pg-pill-grid", ".atw-tiles", ".atw-grid2", ".atw-stack",
+  ".awork-cards", ".al-feature-grid", ".alerti-exp__features",
+  ".alerti-products-stats", ".alerti-dashboard-stats",
+  ".al-scale__cards", ".at-bounds__grid", ".at-how", ".ld-bento", ".ld-product-grid",
+  ".ap-service-grid", ".ap-product-grid", ".marketify-story__agents",
+  ".ref-logo-strip", ".ref-metrics__notes", ".ref-security__list",
+];
+
+const MOTION_SELECTORS = [
+  ".ref-section__head", ".ref-proof__card", ".ref-usecase", ".ref-tool", ".ref-media", ".ref-story", ".ref-globe",
+  ".capability-link", ".demo-card", ".featured-project", ".featured-project-detail", ".g-trust__card", ".g-trust__stat",
+  ".g-faq__item", ".g-channel", ".blueprint-slide", ".pg-service-card", ".pg-mini-card", ".pg-spec", ".pg-notice",
+  ".question-demo", ".report-preview", ".export-preview", ".g-trial__form", ".product-showcase__details article",
+  ".alerti-feature", ".approach-step", ".atlas-home__card", ".atlas-feature-card", ".tool-marquee__item",
+  ".ap-service-card", ".ap-product", ".ap-step", ".ld-card", ".ld-product", ".ld-bento__feature", ".ld-approach__list",
+  ".al-feature-tile", ".al-panel", ".al-stage", ".al-scale__cards article", ".al-cta", ".alerti-dashboard-panel",
+  ".alerti-price-panel", ".alerti-recipient-card", ".alerti-report-card", ".alerti-stores-panel", ".alerti-strip__card",
+  ".awork-overview__card", ".awork-notice", ".at-card", ".at-panelcard", ".at-jobcard", ".at-window", ".at-faq__item",
+  ".atw-card", ".atw-kcard", ".atw-tile", ".atw-notice", ".atw-job", ".atw-alert",
+  ".atw-summary", ".atw-msg p", ".pg-tier", ".pg-cred", ".pg-role", ".pg-table",
+  ".pg-contact__form", ".alerti-products-stats article", ".alerti-product-item",
+  ".alerti-product-detail", ".alerti-exp__features article",
+  ".alerti-visual-showcase__art", ".al-craft-window", ".al-steps__grid",
+  ".al-deploy", ".al-chat__row", ".crew-message p", ".crew-input",
+  ".marketify-banner", ".marketify-story__steps span", ".ref-hero-popup",
+  ".ref-chart", ".gh-hero-card", ".gh-repobar", ".gh-pagetrail",
+];
+
+export function useReferenceMotion(deps: unknown[] = []) {
+  useEffect(() => {
+    const decorate = () => {
+      document.querySelectorAll<HTMLElement>(STAGGER_SELECTORS.join(",")).forEach((node) => {
+        if (!node.hasAttribute("data-motion")) node.setAttribute("data-motion", "stagger");
+      });
+      document.querySelectorAll<HTMLElement>(MOTION_SELECTORS.join(",")).forEach((node) => {
+        if (node.hasAttribute("data-motion") || node.closest('[data-motion="stagger"]')) return;
+        const siblings = node.parentElement ? Array.from(node.parentElement.children) : [];
+        const position = Math.max(0, siblings.indexOf(node));
+        node.setAttribute("data-motion", "rise");
+        node.setAttribute("data-delay", String(Math.min(position * 55, 330)));
+      });
+    };
+
+    decorate();
+    const frame = window.requestAnimationFrame(decorate);
+    const timer = window.setTimeout(decorate, 180);
+    // Dialogs and workspace panels can mount after the first paint. A scroll
+    // event lets the shared observer's existing catch-up reveal newly labelled
+    // nodes without creating a second IntersectionObserver per mutation.
+    const refresh = () => {
+      decorate();
+      window.dispatchEvent(new Event("scroll"));
+    };
+    const observer = new MutationObserver(refresh);
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      observer.disconnect();
+    };
+  }, deps);
+}
+
 /** Parallax: a tiny scroll listener, rAF-throttled, that only moves labelled nodes. */
 export function useParallax() {
   useEffect(() => {
