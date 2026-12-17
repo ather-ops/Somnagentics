@@ -8,7 +8,7 @@ import PolicyDocument from "./PolicyDocument";
 
 export function ContactPage() {
   const [params] = useSearchParams();
-  const requestedService = SERVICES.find((service) => service.slug === params.get("service"))?.name ?? "Data Analysis";
+  const requestedService = SERVICES.find((service) => service.slug === params.get("service"))?.name ?? "";
   return (
     <div className="project-page">
       <header className="project-page__intro">
@@ -100,7 +100,7 @@ export function Legal({ kind }: { kind: "privacy" | "terms" }) {
 export function Sitemap() {
   const groups = [
     { title: "Products", links: [["Alerti Intelligence", "/alerti"], ["Rolevity", "/rolevity"], ["Syndock", "/syndock"]] },
-    { title: "Main", links: [["Home", "/"], ["Services", "/services"], ["Platform", "/platform"], ["Work", "/work"], ["Insights", "/insights"], ["About", "/about"]] },
+    { title: "Main", links: [["Home", "/"], ["Services", "/services"], ["Platform", "/platform"], ["Work", "/work"], ["Insights", "/insights"]] },
     { title: "Services", links: SERVICES.map((s) => [s.name, `/services/${s.slug}`] as [string, string]) },
     { title: "Blueprints", links: BLUEPRINTS.map((b) => [b.title, `/work/${b.slug}`] as [string, string]) },
     { title: "Insights", links: INSIGHTS.map((i) => [i.title, `/insights/${i.slug}`] as [string, string]) },

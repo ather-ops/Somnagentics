@@ -4,7 +4,7 @@ import { Link, useLocation, useOutletContext, useSearchParams } from "react-rout
 import Reveal from "../components/Reveal";
 import ProjectDownload from "../components/ProjectDownload";
 import { Icon, type IconName } from "../components/Icon";
-import { MiniCover, ReportPreview, ExportPreview } from "../components/StoryVisuals";
+import { ReportPreview, ExportPreview } from "../components/StoryVisuals";
 import { COMPANY, DEMOS, MESSAGE_TEMPLATES, SITE_FAQS } from "../lib/site";
 import { BLUEPRINTS } from "../lib/insights";
 import { PROJECT_DEMOS } from "../lib/projectDemos";
@@ -191,7 +191,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
     <section className="g-capabilities" id="capabilities" aria-label="Our services and capabilities">
       <div className="g-container">
         <div className="g-capabilities__heading"><p>What we build. Intelligence that gets to work.</p><Link to="/services">Explore our services <Icon name="arrow" size={15} /></Link></div>
-        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><article className="capability-link"><span className="capability-link__cover"><MiniCover variant={index} /></span><div className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p><Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></div></article></Reveal>)}</div>
+        <div className="g-capabilities__grid">{CAPABILITIES.map((item, index) => <Reveal key={item.title} delay={(index % 2) * 70}><article className="capability-link"><div className="capability-link__copy"><span className="capability-link__status">{item.status}</span><h2>{item.title}</h2><p>{item.text}</p><Link to={item.to} className="capability-link__more">Learn more <Icon className="capability-link__arrow" name="arrowUp" size={16} /></Link></div></article></Reveal>)}</div>
       </div>
     </section>
 
@@ -266,7 +266,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
     <section className="g-perspectives">
       <div className="g-perspectives__wordmark" aria-hidden="true">Somnagentics</div>
       <div className="g-container"><Reveal><MotionText as="h2" step={38}>Every business has a story.<br />Let's understand yours.</MotionText><p className="g-perspectives__intro">Explore an engagement blueprint, not a made-up success story.</p></Reveal>
-        <div className="blueprint-slide" key={current.slug} aria-live="polite"><div className="blueprint-slide__cover" aria-hidden="true"><MiniCover variant={story} /></div><div className="blueprint-slide__copy"><span className="g-stage-label">ILLUSTRATIVE BLUEPRINT / {current.sector.toUpperCase()}</span><h3>{current.title}</h3><p>{current.situation}</p><Link to={`/work/${current.slug}`} className="g-text-link">Explore this blueprint <Icon name="arrow" size={15} /></Link></div></div>
+        <div className="blueprint-slide" key={current.slug} aria-live="polite"><div className="blueprint-slide__copy"><span className="g-stage-label">ILLUSTRATIVE BLUEPRINT / {current.sector.toUpperCase()}</span><h3>{current.title}</h3><p>{current.situation}</p><Link to={`/work/${current.slug}`} className="g-text-link">Explore this blueprint <Icon name="arrow" size={15} /></Link></div></div>
         <div className="blueprint-controls"><button type="button" onClick={() => setStory((value) => (value + BLUEPRINTS.length - 1) % BLUEPRINTS.length)} aria-label="Previous business blueprint"><Icon name="left" size={17} /></button><span>{String(story + 1).padStart(2, "0")} / {String(BLUEPRINTS.length).padStart(2, "0")}</span><button type="button" onClick={() => setStory((value) => (value + 1) % BLUEPRINTS.length)} aria-label="Next business blueprint"><Icon name="arrow" size={17} /></button></div>
       </div>
     </section>
