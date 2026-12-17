@@ -12,7 +12,6 @@ import { downloadText } from "../utils/download";
 import { FreeTrial, TrustBand } from "../components/TrialTrust";
 import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, siN8n, siZapier, siMake, siNotion, siShopify, siPostgresql, siPython, siGithub, siAirtable, siZoom, siHubspot } from "simple-icons";
 import MotionText from "../components/MotionText";
-import { RepoActivityCard } from "../components/SiteChrome";
 
 const CAPABILITIES: { title: string; text: string; to: string; status: string; icon: IconName }[] = [
   { title: "AI Agents & Agentic Systems", text: "Intelligent agents designed to understand tasks, use tools and execute controlled workflows.", to: "/services/ai-agents", status: "WHAT WE BUILD", icon: "bot" },
@@ -177,9 +176,8 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
 
   return <>
     <section className="g-hero" aria-labelledby="g-hero-title">
-      {!embedded && <div className="g-hero__visual" aria-hidden="true"><img src="/images/sky-garden.svg" width="1200" height="1040" fetchPriority="high" alt="" /><div className="g-hero__art-title">The art<br />of growing.</div></div>}
+      {!embedded && <div className="g-hero__visual g-hero__visual--abstract" aria-hidden="true" />}
       <div className="g-container g-hero__inner">
-        <RepoActivityCard />
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
           <h1 id="g-hero-title"><span className="g-hero__name">Somnagentics</span><span className="hero-line hero-line--first">Beyond <em>Automation.</em></span><span className="hero-line hero-line--second">Into <em>Intelligent</em> Execution.</span></h1>

@@ -10,37 +10,37 @@ export function ContactPage() {
   const [params] = useSearchParams();
   const requestedService = SERVICES.find((service) => service.slug === params.get("service"))?.name ?? "Data Analysis";
   return (
-    <>
-      <PageHero
-        eyebrow="CONTACT"
-        title={<>Start with one<br />business question.</>}
-        lead="Tell us what you want to understand and roughly what data you hold. We will tell you honestly whether it can be answered."
-        meta={[{ label: "Working hours", value: COMPANY.hours }, { label: "Email", value: COMPANY.email }, { label: "Based", value: COMPANY.hq }]}
-      />
-
-      <Band>
-        <div className="pg-contact">
-          <div className="pg-contact__form"><Contact key={requestedService} service={requestedService} /></div>
-          <aside className="pg-contact__side">
-            <div className="pg-spec">
-              <h3>What happens next</h3>
-              <ol className="pg-mini-steps">
-                <li><span>1</span>Send your business question and the kind of data you have.</li>
-                <li><span>2</span>We discuss the scope during our working hours, Monday-Saturday, 9 AM-9 PM IST.</li>
-                <li><span>3</span>Agree the work, delivery estimates and service terms before any data changes hands.</li>
-              </ol>
-            </div>
-            <div className="pg-spec">
-              <h3>Before you send data</h3>
-              <p className="pg-spec__note">Do not attach business files to a first enquiry. We agree scope, retention and the transfer method in writing first.</p>
-              <Link to="/security" className="pg-inline-link">Read security & data <Icon name="arrow" size={13} /></Link>
-            </div>
-          </aside>
+    <div className="project-page">
+      <header className="project-page__intro">
+        <p className="project-page__eyebrow">CONTACT</p>
+        <h1>Start with one<br />business question.</h1>
+        <p>Tell us what you want to understand and roughly what data you hold. We will tell you honestly whether it can be answered.</p>
+        <dl className="project-page__details">
+          <div><dt>Working hours</dt><dd>{COMPANY.hours}</dd></div>
+          <div><dt>Email</dt><dd><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></dd></div>
+          <div><dt>Based</dt><dd>{COMPANY.hq}</dd></div>
+        </dl>
+      </header>
+      <section className="project-page__enquiry" aria-label="Project enquiry">
+        <Contact key={requestedService} service={requestedService} />
+        <div className="project-page__next">
+          <h2>What happens next</h2>
+          <ol>
+            <li>Send your business question and the kind of data you have.</li>
+            <li>We discuss the scope during our working hours, Monday–Saturday, 9 AM–9 PM IST.</li>
+            <li>Agree the work, delivery estimates and service terms before any data changes hands.</li>
+          </ol>
+          <h2>Before you send data</h2>
+          <p>Do not attach business files to a first enquiry. We agree scope, retention and the transfer method in writing first.</p>
+          <Link to="/security">Read security &amp; data <Icon name="arrow" size={13} /></Link>
         </div>
-      </Band>
-
-      <CtaBand title="Prefer to explore first?" lead="Walk through the sample dashboard or ask Alyxa about the services." primary={{ label: "See the platform", to: "/platform" }} secondary={{ label: "About Alyxa", to: "/alyxa" }} />
-    </>
+      </section>
+      <section className="project-page__explore">
+        <h2>Prefer to explore first?</h2>
+        <p>Walk through the sample dashboard or ask Alyxa about the services.</p>
+        <div><Link to="/platform">See the platform <Icon name="arrow" size={14} /></Link><Link to="/alyxa">About Alyxa <Icon name="arrow" size={14} /></Link></div>
+      </section>
+    </div>
   );
 }
 
