@@ -2,3 +2,5 @@ Amazon, Google, Meta, Microsoft, Accenture Apple, Intel, Samsung, Cisco, NVIDIA,
 Deloitte wordmark: https://github.com/rybbit-io/rybbit/blob/main/docs/public/logos/deloitte.svg. Trademark belongs to Deloitte; shown solely as a link identifying its careers site.
 
 Deloitte wordmark recolored dark with green dot for visibility on the light background.
+
+Deloitte light variant: existing wordmark recolored for contrast on dark backgrounds, retaining the green dot.
