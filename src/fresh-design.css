@@ -304,3 +304,37 @@
  .fh .fh-hero h1 { font-size:clamp(40px,10vw,56px); }
  .fh .fh-hero__art { min-height:340px; height:340px; }
 }
+/* Two seamless, card-free logo ribbons. Duplicates are hidden from assistive technology. */
+.fh .fh-tools { display:block; }
+.fh .fh-tools__marquee { margin-top:36px; }
+.fh .fh-tools__track,.company-marquee__track { display:flex; width:max-content; min-width:0; animation:logo-ribbon-flow 40s linear infinite; }
+.fh .fh-tools__line,.company-marquee__line { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-start; gap:42px; padding:18px 42px 18px 0; }
+.fh .fh-tools__marquee[data-moving="false"] .fh-tools__track,.company-marquee[data-moving="false"] .company-marquee__track { animation-play-state:paused; }
+.company-marquee:focus-within .company-marquee__track,.company-marquee:hover .company-marquee__track { animation-play-state:paused; }
+.fh .fh-tools__footer { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:12px; }
+.fh .fh-tools__disclaimer { margin:0 !important; max-width:700px !important; }
+.fh .fh-motion-control { border:0; padding:4px 0; background:transparent; color:#ffad78; font-size:12px; font-weight:700; cursor:pointer; }
+.company-marquee__line a img { width:25px; height:25px; filter:brightness(0) invert(.9); }
+.company-marquee__line a img.company-marquee__wordmark { width:100px; height:auto; max-width:100px; max-height:25px; padding:0; background:transparent; border:0; border-radius:0; filter:none; }
+.company-marquee__line a { color:#f2e8e0 !important; }
+@keyframes logo-ribbon-flow { to { transform:translateX(-50%); } }
+@media(prefers-reduced-motion:reduce) {
+ .fh .fh-tools__marquee[data-moving="false"],.company-marquee[data-moving="false"] { mask-image:none; }
+ .fh .fh-tools__marquee[data-moving="false"] .fh-tools__track,.company-marquee[data-moving="false"] .company-marquee__track { width:100%; animation:none; }
+ .fh .fh-tools__marquee[data-moving="false"] .fh-tools__line,.company-marquee[data-moving="false"] .company-marquee__line { flex-wrap:wrap; gap:18px 24px; padding:8px 0; }
+ .fh .fh-tools__marquee[data-moving="false"] .fh-tools__line[aria-hidden="true"],.company-marquee[data-moving="false"] .company-marquee__line[aria-hidden="true"] { display:none; }
+ .fh .fh-tools__marquee[data-moving="true"] .fh-tools__track,.company-marquee[data-moving="true"] .company-marquee__track { width:max-content; animation:logo-ribbon-flow 40s linear infinite; }
+ .fh .fh-tools__marquee[data-moving="true"] .fh-tools__line,.company-marquee[data-moving="true"] .company-marquee__line { display:flex; flex:0 0 auto; flex-wrap:nowrap; gap:42px; padding:18px 42px 18px 0; }
+ .fh .fh-tools__marquee[data-moving="true"] .fh-tools__line[aria-hidden="true"],.company-marquee[data-moving="true"] .company-marquee__line[aria-hidden="true"] { display:flex; }
+}
+@media(prefers-reduced-motion:reduce) {
+ /* Motion is off by default; this applies only after an explicit Play action. */
+ :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .fh .fh-tools__marquee[data-moving="true"] .fh-tools__track,
+ :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .company-marquee[data-moving="true"] .company-marquee__track { animation:logo-ribbon-flow 40s linear infinite !important; }
+ :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .company-marquee[data-moving="true"]:is(:hover,:focus-within) .company-marquee__track { animation-play-state:paused !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+ :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .fh-tools__marquee[data-moving="true"] .fh-tools__track:not(#never),
+ :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .company-marquee[data-moving="true"] .company-marquee__track:not(#never) { animation:logo-ribbon-flow 40s linear infinite !important; }
+ :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .company-marquee[data-moving="true"]:is(:hover,:focus-within) .company-marquee__track:not(#never) { animation-play-state:paused !important; }
+}
