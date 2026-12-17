@@ -363,3 +363,21 @@
 :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.marketify-modal .marketify-form__section { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
 .marketify-modal .marketify-art__intro h2 em { color:#ff9c5e !important; }
 .marketify-modal .marketify-art__footer > span:first-child { background:#ff9c5e; }
+/* Soft orange atmosphere inspired by the supplied reference, without its third-party branding. */
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.alerti-intro {
+  background:#150d0a !important;
+  background-image:radial-gradient(ellipse at 23% 115%,#b43b0d 0%,#9c310d 19%,transparent 58%),radial-gradient(ellipse at 45% -35%,#e66a2c 0%,#68230f 35%,transparent 69%),linear-gradient(125deg,#1b2430 0%,#361a10 42%,#080707 88%) !important;
+  border:0 !important; border-radius:0 !important; box-shadow:0 24px 80px #0009 !important;
+}
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.alerti-intro::before { display:none !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.alerti-intro .alerti-intro__close { background:transparent !important; color:#fff !important; border:0 !important; box-shadow:none !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.alerti-intro :is(h2,h2 span,.alerti-intro__eyebrow,.alerti-intro__content p,.alerti-intro__brand span) { color:#fff4eb !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.alerti-intro .alerti-intro__link { background:transparent !important; color:#fff !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:8px 0 !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame .service-page .service-page__hero {
+  position:relative; isolation:isolate; padding:65px clamp(20px,4vw,45px) 55px !important;
+  background:radial-gradient(ellipse at 22% 110%,#9c340e 0%,#69250d 22%,transparent 63%),radial-gradient(ellipse at 44% -45%,#d85b21 0%,#54200f 40%,transparent 70%),linear-gradient(120deg,#151c24 0%,#29170f 46%,#100c0b 90%) !important;
+  border:0 !important; border-radius:0 !important; box-shadow:none !important;
+}
+:root body .service-page .service-page__hero > p:not(.service-page__eyebrow) { color:#f1d7c7 !important; }
+:root body .service-page .service-page__hero .service-page__eyebrow { color:#ffbc89 !important; }
+@media(max-width:600px) { :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .service-page .service-page__hero { padding:45px 22px !important; } }

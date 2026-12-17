@@ -273,7 +273,6 @@ function AlertiIntro({ waitForCookie }: { waitForCookie: boolean }) {
   if (!open) return null;
   return <dialog ref={dialog} className="alerti-intro" aria-labelledby="alerti-intro-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
     <button type="button" className="alerti-intro__close" onClick={dismiss} aria-label="Close announcement"><Icon name="close" size={20} /></button>
-    <div className="alerti-intro__art" aria-hidden="true"><i /><i /><i /></div>
     <div className="alerti-intro__brand"><img src="/images/branding/alerti-logo-new.png" alt="alerti" /><span>BY SOMNAGENTICS</span></div>
     <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">LIVE BETA</span><h2 id="alerti-intro-title">Alerti is<br /><span>live in beta.</span></h2>
     <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
