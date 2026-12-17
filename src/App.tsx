@@ -47,6 +47,7 @@ import "./alerti/playful-reference.css";
 import "./github-linear.css";
 import "./reference-theme.css";
 import "./reference-global.css";
+import "./pages/linear-site.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
@@ -88,7 +89,7 @@ function SiteRoutes() {
         </Route>
         <Route element={<Layout />}>
           <Route path="atherva-preview" element={<AthervaPreview />} />
-          <Route index element={<ReferenceDirection />} />
+          <Route index element={<LinearDirection />} />
           <Route path="reference-direction" element={<ReferenceDirection />} />
           <Route path="linear-direction" element={<LinearDirection />} />
           <Route path="explore" element={<Home />} />

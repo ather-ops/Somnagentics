@@ -5,6 +5,7 @@ import Alyxa from "./Alyxa";
 import Marketify from "./Marketify";
 import { Icon, type IconName } from "./Icon";
 import { COMPANY, SERVICES } from "../lib/site";
+import CookieConsent, { CONSENT_KEY, OPEN_COOKIES } from "./CookieConsent";
 import { RepoBar, SiteConnector, SitePageTrail, SiteThemeToggle, useSiteTheme } from "./SiteChrome";
 
 const PRIMARY = [
@@ -79,8 +80,15 @@ function ScrollToTop() {
 }
 
 export default function Layout() {
-  // The site theme is user-controlled now (light by default, persisted).
   useSiteTheme();
+  const [cookieOpen, setCookieOpen] = useState(() => {
+    try { return localStorage.getItem(CONSENT_KEY) !== "acknowledged-v1"; } catch { return true; }
+  });
+  useEffect(() => {
+    const showCookies = () => setCookieOpen(true);
+    window.addEventListener(OPEN_COOKIES, showCookies);
+    return () => window.removeEventListener(OPEN_COOKIES, showCookies);
+  }, []);
   const [menuOpen, setMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [alyxaOpen, setAlyxaOpen] = useState(false);
@@ -214,7 +222,7 @@ export default function Layout() {
         <SiteConnector />
 
         <Marketify />
-        <AlertiIntro />
+        <AlertiIntro waitForCookie={cookieOpen} />
 
         <main id="main" tabIndex={-1}>
           <Outlet context={{ openAlyxa }} />
@@ -234,6 +242,7 @@ export default function Layout() {
               <nav key={col.title} className="footer-column" aria-label={col.title}>
                 <p className="footer-column__title">{col.title}</p>
                 {col.links.map((link) => <Link key={link.to + link.label} to={link.to}>{link.label}</Link>)}
+                {col.title === "Support" && <button type="button" className="footer-cookies" onClick={() => window.dispatchEvent(new Event(OPEN_COOKIES))}>Cookie settings</button>}
               </nav>
             ))}
           </div>
@@ -264,6 +273,7 @@ export default function Layout() {
         </footer>
       </div>
       <BackToTop />
+      {cookieOpen && <CookieConsent onClose={() => setCookieOpen(false)} />}
       {showWelcome && !alyxaOpen && <div className="alyxa-welcome" role="status" aria-live="polite">
         <img className="alyxa-welcome__avatar" src="/images/alyxa-orb-transparent.png" alt="" />
         <div className="alyxa-welcome__content"><span>ALYXA · WEBSITE GUIDE</span><strong>Welcome to Atherva!</strong><p>What would you like to know?</p><button type="button" onClick={openAlyxa}>Ask Alyxa <Icon name="arrow" size={14} /></button></div>
@@ -349,14 +359,20 @@ export function StatusPill({ status }: { status: "live" | "soon" }) {
 }
 
 
-function AlertiIntro() {
+function AlertiIntro({ waitForCookie }: { waitForCookie: boolean }) {
   const [open, setOpen] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    try { if (sessionStorage.getItem("alerti-intro-seen") === "1") return; } catch { /* optional storage */ }
-    const timer = window.setTimeout(() => { if (!document.querySelector("dialog[open]")) setOpen(true); }, 900);
+    if (waitForCookie) return;
+    try { if (sessionStorage.getItem("alerti-intro-live-beta-v2") === "1") return; } catch { /* optional storage */ }
+    let timer: number;
+    const showWhenAvailable = () => {
+      if (document.querySelector("dialog[open]")) { timer = window.setTimeout(showWhenAvailable, 1000); return; }
+      setOpen(true);
+    };
+    timer = window.setTimeout(showWhenAvailable, 900);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [waitForCookie]);
   useEffect(() => {
     if (!open) return;
     const el = dialog.current;
@@ -364,15 +380,14 @@ function AlertiIntro() {
     el?.showModal();
     return () => { if (el?.open) el.close(); previous?.focus(); };
   }, [open]);
-  const dismiss = () => { setOpen(false); try { sessionStorage.setItem("alerti-intro-seen", "1"); } catch { /* optional storage */ } };
+  const dismiss = () => { setOpen(false); try { sessionStorage.setItem("alerti-intro-live-beta-v2", "1"); } catch { /* optional storage */ } };
   if (!open) return null;
   return <dialog ref={dialog} className="alerti-intro" aria-labelledby="alerti-intro-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
     <button type="button" className="alerti-intro__close" onClick={dismiss} aria-label="Close announcement"><Icon name="close" size={20} /></button>
     <div className="alerti-intro__art" aria-hidden="true"><i /><i /><i /></div>
     <div className="alerti-intro__brand">alerti <span>BY ATHERVA</span></div>
-    <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">A FIRST LOOK</span><h2 id="alerti-intro-title">Introducing<br />Alerti <span>Beta.</span></h2>
+    <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">LIVE BETA</span><h2 id="alerti-intro-title">Alerti is<br /><span>live in beta.</span></h2>
     <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
-    <div className="intro-products"><Link to="/atlas" onClick={dismiss}><img src="/images/atlas/atlas-mark.png" alt="" /> Atlas <small>In development</small></Link><Link to="/marketify" onClick={dismiss}><img src="/images/marketify-blue-transparent.png" alt="" /> Marketify <small>In development</small></Link></div>
     <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>
   </dialog>;
 }
