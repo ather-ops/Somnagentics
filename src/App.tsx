@@ -49,6 +49,7 @@ import "./reference-theme.css";
 import "./reference-global.css";
 import "./pages/linear-site.css";
 import "./linear-polish.css";
+import "./pages/dark-pages.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();

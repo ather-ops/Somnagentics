@@ -1,25 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Brand from "./Brand";
 import Alyxa from "./Alyxa";
 import Syndock from "./Marketify";
-import { Icon, type IconName } from "./Icon";
+import { Icon } from "./Icon";
 import { COMPANY, SERVICES } from "../lib/site";
 import CookieConsent, { CONSENT_KEY, OPEN_COOKIES } from "./CookieConsent";
-import { RepoBar, SiteConnector, SitePageTrail, SiteThemeToggle, useSiteTheme } from "./SiteChrome";
-
-const PRIMARY = [
-  { label: "Services", to: "/services" },
-  { label: "Alerti", to: "/alerti" },
-  { label: "Syndock", to: "/syndock" },
-  { label: "Rolevity", to: "/rolevity" },
-  { label: "Process", to: "/explore#how-it-works" },
-  { label: "Trust", to: "/explore#trust" },
-  { label: "Demo", to: "/platform" },
-  { label: "Solutions", to: "/work" },
-  { label: "Insights", to: "/insights" },
-  { label: "About", to: "/about" },
-];
+import { useSiteTheme } from "./SiteChrome";
 
 const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
   { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Rolevity", to: "/rolevity" }, { label: "Syndock", to: "/syndock" }] },
@@ -34,8 +21,6 @@ const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
     title: "Explore",
     links: [
       { label: "Platform demo", to: "/platform" },
-      { label: "Reference direction", to: "/reference-direction" },
-      { label: "Linear direction", to: "/linear-direction" },
       { label: "Project presentations", to: "/?demo=cafe-sales" },
       { label: "Engagement blueprints", to: "/work" },
       { label: "Insights", to: "/insights" },
@@ -90,14 +75,12 @@ export default function Layout() {
     return () => window.removeEventListener(OPEN_COOKIES, showCookies);
   }, []);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [servicesOpen, setServicesOpen] = useState(false);
   const [alyxaOpen, setAlyxaOpen] = useState(false);
   const [showWelcome, setShowWelcome] = useState(false);
   const [newsEmail, setNewsEmail] = useState("");
   const [newsDone, setNewsDone] = useState(false);
   const { pathname, hash } = useLocation();
   const navigate = useNavigate();
-  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const openAlyxa = useCallback(() => { setShowWelcome(false); setAlyxaOpen(true); }, []);
   useEffect(() => {
@@ -108,118 +91,28 @@ export default function Layout() {
   const closeAlyxa = useCallback(() => setAlyxaOpen(false), []);
   const contactTeam = useCallback(() => { setAlyxaOpen(false); navigate("/contact"); }, [navigate]);
 
+  useEffect(() => { setMenuOpen(false); }, [pathname, hash]);
   useEffect(() => {
-    setMenuOpen(false);
-    setServicesOpen(false);
-  }, [pathname, hash]);
-
-  useEffect(() => {
-    if (!menuOpen && !servicesOpen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        setServicesOpen(false);
-      }
-    };
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [menuOpen, servicesOpen]);
-
-  useEffect(() => () => { if (closeTimer.current) clearTimeout(closeTimer.current); }, []);
-
-  const hoverOpen = () => {
-    if (closeTimer.current) clearTimeout(closeTimer.current);
-    setServicesOpen(true);
-  };
-  const hoverClose = () => {
-    closeTimer.current = setTimeout(() => setServicesOpen(false), 160);
-  };
+  }, [menuOpen]);
 
   return (
     <>
       <ScrollToTop />
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
       <div className="site-frame">
-        <header className="masthead">
-          <Link className="brand-link" to="/" aria-label={`${COMPANY.name} home`}><Brand /></Link>
-
-          <nav className="desktop-nav" aria-label="Main navigation">
-            <div className="nav-drop" onMouseEnter={hoverOpen} onMouseLeave={hoverClose} onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setServicesOpen(false); }}>
-              <button
-                type="button"
-                className={`nav-drop__trigger ${pathname.startsWith("/services") ? "is-active" : ""}`}
-                aria-expanded={servicesOpen}
-                aria-haspopup="true"
-                aria-controls="services-menu"
-                onClick={() => setServicesOpen((v) => !v)}
-              >
-                Services <Icon name="chevron" size={11} className={servicesOpen ? "rot90" : ""} />
-              </button>
-              {servicesOpen && (
-                <div id="services-menu" className="mega" onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
-                  <div className="mega__grid">
-                    {SERVICES.map((service) => (
-                      <Link key={service.slug} to={`/services/${service.slug}`} className="mega__item">
-                        <span className="mega__icon"><Icon name={service.icon as IconName} size={17} /></span>
-                        <span>
-                          <strong>{service.short}</strong>
-                          <small>{service.tagline}</small>
-                        </span>
-                        <span className={`mega__tag ${service.status === "soon" ? "is-soon" : ""}`}>
-                          {service.status === "live" ? "Live" : "Soon"}
-                        </span>
-                      </Link>
-                    ))}
-                  </div>
-                  <Link to="/services" className="mega__all">Compare all services <Icon name="arrow" size={13} /></Link>
-                </div>
-              )}
-            </div>
-            {PRIMARY.slice(1).map((item) => (
-              <NavLink key={item.to} to={item.to} className={({ isActive }) => (item.to.includes("#") ? pathname === "/" && hash === item.to.slice(1) : isActive) ? "is-active" : ""}>
-                {item.label}
-              </NavLink>
-            ))}
+        {!["/", "/linear-direction", "/reference-direction"].includes(pathname) && <header className="masthead sl-header">
+          <Link className="sl-brand" to="/" aria-label="Somnagentics home"><Brand /></Link>
+          <nav className="sl-nav" aria-label="Main navigation">
+            <Link to="/services">Services</Link><Link to="/#fh-products">Products</Link><Link to="/#fh-approach">Approach</Link><Link to="/about">About</Link><Link to="/explore">Explore more</Link>
           </nav>
-
-          <div className="masthead-actions">
-            <SiteThemeToggle />
-            <button type="button" className="masthead-assistant" onClick={openAlyxa}>
-              <Icon name="bot" size={16} /> Ask Alyxa
-            </button>
-            <Link to="/contact" className="button button-primary nav-cta">Start a project</Link>
-            <button
-              className="mobile-menu-button icon-button"
-              type="button"
-              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-              aria-expanded={menuOpen}
-              aria-controls="mobile-navigation"
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              <Icon name={menuOpen ? "close" : "menu"} size={22} />
-            </button>
-          </div>
-
-          {menuOpen && (
-            <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
-              <span className="mobile-nav__label">Services</span>
-              {SERVICES.map((s) => (
-                <Link key={s.slug} to={`/services/${s.slug}`}>
-                  {s.short}
-                  <span className={`mega__tag ${s.status === "soon" ? "is-soon" : ""}`}>{s.status === "live" ? "Live" : "Soon"}</span>
-                </Link>
-              ))}
-              <span className="mobile-nav__label">Explore</span>
-              {PRIMARY.slice(1).map((item) => (
-                <Link key={item.to} to={item.to}>{item.label}<Icon name="arrowUp" size={15} /></Link>
-              ))}
-              <Link to="/contact">Contact<Icon name="arrowUp" size={15} /></Link>
-            </nav>
-          )}
-        </header>
-
-        <RepoBar />
-        <SiteConnector />
+          <Link to="/contact" className="sl-header__cta">Start a project <Icon name="arrowUp" size={13} /></Link>
+          <button type="button" className="sl-menu-button" aria-expanded={menuOpen} aria-controls="sl-mobile-nav" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(value => !value)}><Icon name={menuOpen ? "close" : "menu"} size={21} /></button>
+          {menuOpen && <nav id="sl-mobile-nav" className="sl-mobile-nav" aria-label="Mobile navigation"><Link to="/services">Services</Link><Link to="/#fh-products">Products</Link><Link to="/#fh-approach">Approach</Link><Link to="/about">About</Link><Link to="/explore">Explore more</Link><Link to="/contact">Contact</Link></nav>}
+        </header>}
 
         <Syndock />
         <AlertiIntro waitForCookie={cookieOpen} />
@@ -228,10 +121,8 @@ export default function Layout() {
           <Outlet context={{ openAlyxa }} />
         </main>
 
-        <SitePageTrail />
 
         <footer className="site-footer">
-          <div className="footer-wordmark" aria-hidden="true">Somnagentics</div>
           <div className="footer-top footer-top--wide">
             <div className="footer-brand">
               <Link to="/" aria-label={`Back to ${COMPANY.name} home`}><Brand light /></Link>

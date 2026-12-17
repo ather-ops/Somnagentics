@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import Brand from "../components/Brand";
 import { Icon, type IconName } from "../components/Icon";
-import { SiteThemeToggle } from "../components/SiteChrome";
 import { BLUEPRINTS } from "../lib/insights";
 import { TRIAL } from "../lib/organization";
 import { COMPANY } from "../lib/site";
@@ -141,7 +140,6 @@ export default function ReferenceDirection() {
         </nav>
         <div className="ref-nav__actions">
           <button type="button" onClick={openAlyxa}>Ask Alyxa</button>
-          <SiteThemeToggle />
           <Link className="ref-button ref-button--solid" to="/contact">Start for free</Link>
         </div>
         <details className="ref-mobile">
