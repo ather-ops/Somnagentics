@@ -1,7 +1,7 @@
 export const ORGANIZATION = {
   name: "Somnagentics",
   companyName: "Somnagentics",
-  email: "helloatherva@gmail.com",
+  email: "hello@somnagentics.com",
   assistant: "Alyxa",
   founded: "2026",
   hq: "India",
