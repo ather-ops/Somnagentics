@@ -121,7 +121,7 @@
 /* Artwork is conceptual, not a product screenshot; product status remains in the copy. */
 .product-page--alerti .product-hero__line,.product-page--rolevity .product-hero__line,.product-page--syndock .product-hero__line { height:clamp(180px,25vw,340px); background-position:center; background-size:cover; border:0; }
 .product-page--alerti .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/alerti-secondary-cover.png'); }
-.product-page--rolevity .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/rolevity-cover.jpg'); }
+.product-page--rolevity .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/rolevity-new-cover.png'); }
 .product-page--syndock .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/syndock-new-cover.png'); }
 /* The privacy/terms route uses its own unboxed document layout. */
 :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .policy-plain { width:min(1100px,calc(100% - 72px)); margin:auto; padding:80px 0 100px; color:#f4e9e1; }
@@ -338,3 +338,28 @@
 :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame > .sl-header .sl-header__cta { padding:8px 0 !important; background:transparent !important; background-image:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:#ff9b5a !important; }
 :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame > .sl-header .sl-header__cta:hover { color:#ffbc8a !important; }
 .product-page .product-nav__action { background:transparent !important; background-image:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:#ff9b5a !important; }
+/* Supplied approach artwork and a simple, accessible Syndock request form. */
+.fh .fh-principles__art { filter:none; background:#18100c; }
+.fh .fh-principles__art img { display:block; width:100%; height:100%; min-height:350px; object-fit:cover; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) dialog.marketify-modal { background:#17110e !important; background-image:none !important; color:#f8ede5 !important; border:0 !important; border-radius:0 !important; box-shadow:0 18px 70px #000b !important; animation:none !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .marketify-modal :is(.marketify-art,.marketify-form-wrap,.marketify-success) { background:#17110e !important; background-image:none !important; border:0 !important; box-shadow:none !important; }
+.marketify-modal .marketify-art { justify-content:flex-start; text-align:left; }
+.marketify-modal .marketify-art__intro { margin-top:58px; text-align:left; }
+.marketify-modal .marketify-art__intro p { margin-left:0; }
+.marketify-modal .marketify-art__visual { display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; min-height:0; }
+.marketify-modal .marketify-art__visual span { margin:0; padding:0; background:none !important; box-shadow:none; transform:none !important; border-radius:0; font-size:13px; font-weight:500; letter-spacing:0; color:#d7b5a4 !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .marketify-modal :is(h2,strong,label,legend) { color:#f6ece5 !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .marketify-modal :is(p,small,span,li) { color:#c8b6aa !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .marketify-modal :is(.marketify-form__heading > span,.marketify-form__section span,.marketify-art__intro > span,.marketify-form b,.marketify-features b) { color:#ff9c5e !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .marketify-modal :is(input:not([type=checkbox]),select,textarea) { color:#f6ece5 !important; background:transparent !important; border:0 !important; border-bottom:1px solid #6d5141 !important; border-radius:0 !important; box-shadow:none !important; padding:10px 0; }
+.marketify-modal .marketify-features > div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .marketify-modal .marketify-features label { display:flex; align-items:center; gap:8px; padding:2px 0; background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+.marketify-modal .marketify-features input { position:static; opacity:1; accent-color:#ff853b; flex-shrink:0; }
+.marketify-modal .marketify-consent input { accent-color:#ff853b; }
+.marketify-modal .marketify-scroll { border-radius:0; }
+.marketify-modal .marketify-art__footer { margin-top:20px; }
+@media(max-width:700px) { .fh .fh-principles__art img { min-height:270px; } .marketify-modal .marketify-art__intro { margin-top:25px; } .marketify-modal .marketify-art__visual { display:none; } .marketify-modal .marketify-features > div { grid-template-columns:1fr; } }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.marketify-modal .marketify-form :is(input:not([type=checkbox]),select,textarea) { color:#f6ece5 !important; background:transparent !important; border:0 !important; border-bottom:1px solid #6d5141 !important; border-radius:0 !important; box-shadow:none !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.marketify-modal .marketify-form__section { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+.marketify-modal .marketify-art__intro h2 em { color:#ff9c5e !important; }
+.marketify-modal .marketify-art__footer > span:first-child { background:#ff9c5e; }
