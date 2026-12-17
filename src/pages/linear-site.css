@@ -57,3 +57,5 @@
 .site-frame:has(.ld) .alerti-intro__content p,.site-frame:has(.ld) .intro-products a { color:#d0cfda; }
 .site-frame:has(.ld) .intro-products small { color:#adaab8; }
 @media(max-width:760px) { .lh-strip a { border-right:0; border-bottom:1px solid var(--ref-border); } .cookie { bottom:12px; left:12px; width:min(380px,calc(100% - 24px)); } }
+/* Keep the announcement readable while softly blurring the page behind it. */
+:root body dialog.alerti-intro::backdrop { background:rgba(12,12,16,.68) !important; -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); }

@@ -388,7 +388,6 @@ function AlertiIntro({ waitForCookie }: { waitForCookie: boolean }) {
     <div className="alerti-intro__brand">alerti <span>BY ATHERVA</span></div>
     <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">LIVE BETA</span><h2 id="alerti-intro-title">Alerti is<br /><span>live in beta.</span></h2>
     <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
-    <div className="intro-products"><Link to="/atlas" onClick={dismiss}><img src="/images/atlas/atlas-mark.png" alt="" /> Atlas <small>In development</small></Link><Link to="/marketify" onClick={dismiss}><img src="/images/marketify-blue-transparent.png" alt="" /> Marketify <small>In development</small></Link></div>
     <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>
   </dialog>;
 }
