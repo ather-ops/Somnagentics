@@ -103,7 +103,7 @@ export default function Layout() {
       <ScrollToTop />
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
       <div className="site-frame">
-        {!["/", "/linear-direction", "/reference-direction"].includes(pathname) && <header className="masthead sl-header">
+        {!["/linear-direction", "/reference-direction"].includes(pathname) && <header className="masthead sl-header">
           <Link className="sl-brand" to="/" aria-label="Somnagentics home"><Brand /></Link>
           <nav className="sl-nav" aria-label="Main navigation">
             <Link to="/services">Services</Link><Link to="/#fh-products">Products</Link>
@@ -116,12 +116,12 @@ export default function Layout() {
         <Syndock />
         <AlertiIntro waitForCookie={cookieOpen} />
 
-        <main id="main" tabIndex={-1}>
+        <main id="main" tabIndex={-1} className={/^\/(platform|explore|work|insights|alyxa|engagements|security|contact|about)(\/|$)/.test(pathname) ? "resource-pages" : undefined}>
           <Outlet context={{ openAlyxa }} />
         </main>
 
 
-        <footer className="site-footer">
+        {!["/linear-direction"].includes(pathname) && <footer className="site-footer">
           <div className="footer-top footer-top--wide">
             <div className="footer-brand">
               <Link to="/" aria-label={`Back to ${COMPANY.name} home`}><Brand light /></Link>
@@ -160,12 +160,11 @@ export default function Layout() {
               <span><Icon name="chart" size={13} />Reports</span>
             </div>
           </div>
-        </footer>
+        </footer>}
       </div>
-      <BackToTop />
       {cookieOpen && <CookieConsent onClose={() => setCookieOpen(false)} />}
       {showWelcome && !alyxaOpen && <div className="alyxa-welcome" role="status" aria-live="polite">
-        <img className="alyxa-welcome__avatar" src="/images/alyxa-orb-transparent.png" alt="" />
+        <img className="alyxa-welcome__avatar" src="/images/branding/alyxa-mark.svg" alt="" />
         <div className="alyxa-welcome__content"><span>ALYXA · WEBSITE GUIDE</span><strong>Welcome to Somnagentics!</strong><p>What would you like to know?</p><button type="button" onClick={openAlyxa}>Ask Alyxa <Icon name="arrow" size={14} /></button></div>
         <button className="alyxa-welcome__close" type="button" onClick={() => setShowWelcome(false)} aria-label="Dismiss Alyxa welcome"><Icon name="close" size={16} /></button>
       </div>}
@@ -280,11 +279,4 @@ function AlertiIntro({ waitForCookie }: { waitForCookie: boolean }) {
     <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
     <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>
   </dialog>;
-}
-
-function BackToTop() {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => { const update = () => setVisible(window.scrollY > 600); update(); window.addEventListener("scroll", update, { passive: true }); return () => window.removeEventListener("scroll", update); }, []);
-  if (!visible) return null;
-  return <button className="back-to-top" type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}><Icon name="arrowUp" size={18} /></button>;
 }

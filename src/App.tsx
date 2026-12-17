@@ -1,10 +1,11 @@
 import ReferenceDirection from "./pages/ReferenceDirection";
 import LinearDirection from "./pages/LinearDirection";
+import LinearHome from "./pages/LinearHome";
 import AthervaPreview from "./pages/AthervaPreview";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import EdgeTouch from "./components/EdgeTouch";
-import AlertiLanding from "./alerti/AlertiLanding";
+import { AlertiNew, RolevityNew, SyndockNew } from "./pages/ProductLanding";
 import FeaturePage from "./alerti/FeaturePage";
 import { Workspace, WorkspacePlaceholder } from "./alerti/Workspace";
 import StoresPage from "./alerti/StoresPage";
@@ -14,7 +15,6 @@ import RecipientsPage from "./alerti/RecipientsPage";
 import AlertsPage from "./alerti/AlertsPage";
 import MonitoringSchedulePage from "./alerti/MonitoringSchedulePage";
 import SettingsPage from "./alerti/SettingsPage";
-import AtlasLanding from "./atlas/AtlasLanding";
 import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
 import "./atlas/atlas.css";
 import { useReferenceMotion, useScrollMotion } from "./components/Motion";
@@ -26,8 +26,7 @@ import "./alerti/reports.css";
 import "./alerti/recipients.css";
 import "./alerti/dashboard.css";
 import "./alerti/workspace-theme.css";
-import Home, { MarketifySection } from "./pages/Home";
-import { ProductDetails } from "./pages/Products";
+import ProjectPresentations from "./pages/ProjectPresentations";
 import { ServicesIndex, ServiceDetail } from "./pages/Services";
 import { Platform, WorkIndex, WorkDetail } from "./pages/Platform";
 import { InsightsIndex, InsightDetail } from "./pages/Insights";
@@ -51,6 +50,7 @@ import "./pages/linear-site.css";
 import "./linear-polish.css";
 import "./pages/dark-pages.css";
 import "./alerti/workspace-dark.css";
+import "./fresh-design.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
@@ -72,7 +72,7 @@ function LegacyRolevityRedirect() {
 function SiteRoutes() {
   return (
       <Routes>
-        <Route path="/alerti" element={<AlertiLanding />} />
+        <Route path="/alerti" element={<AlertiNew />} />
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
         <Route path="/alerti/app" element={<Workspace />}>
           <Route index element={<WorkspacePlaceholder />} />
@@ -85,7 +85,7 @@ function SiteRoutes() {
           <Route path="settings" element={<SettingsPage />} />
         </Route>
         <Route path="/atlas/*" element={<LegacyRolevityRedirect />} />
-        <Route path="/rolevity" element={<AtlasLanding />} />
+        <Route path="/rolevity" element={<RolevityNew />} />
         <Route path="/rolevity/app" element={<AtlasWorkspace />}>
           <Route index element={<AtlasOverviewPage />} />
           <Route path="matches" element={<AtlasMatchesPage />} />
@@ -98,12 +98,12 @@ function SiteRoutes() {
         </Route>
         <Route element={<Layout />}>
           <Route path="atherva-preview" element={<AthervaPreview />} />
-          <Route index element={<LinearDirection />} />
+          <Route index element={<LinearHome />} />
           <Route path="reference-direction" element={<ReferenceDirection />} />
           <Route path="linear-direction" element={<LinearDirection />} />
-          <Route path="explore" element={<Home />} />
+          <Route path="explore" element={<ProjectPresentations />} />
           <Route path="marketify" element={<Navigate to="/syndock" replace />} />
-          <Route path="syndock" element={<><h1 className="sr-only">Syndock</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
+          <Route path="syndock" element={<SyndockNew />} />
           <Route path="services" element={<ServicesIndex />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="platform" element={<Platform />} />

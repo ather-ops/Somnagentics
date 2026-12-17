@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import { Link, useLocation, useSearchParams } from "react-router-dom";
-import { Band, CtaBand, PageHero } from "../components/Layout";
 import { Icon } from "../components/Icon";
 import { ORGANIZATION } from "../lib/organization";
 import { POLICY_DATE, POLICY_SECTIONS, WEBSITE_PRIVACY_NOTE, policyAsText } from "../lib/policy";
@@ -23,15 +22,15 @@ export default function PolicyDocument({ kind }: { kind: "privacy" | "terms" }) 
     element?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
 
-  return <>
-    <PageHero
-      eyebrow={kind === "privacy" ? "PRIVACY POLICY" : "SERVICE TERMS"}
-      title={<>Privacy Policy<br />& Service Terms.</>}
-      lead="How Somnagentics handles your information, delivers work and supports your business. Our published policy, in one place."
-      meta={[{ label: "Effective date", value: POLICY_DATE }, { label: "Last updated", value: POLICY_DATE }, { label: "Country / Established", value: "India / 2026" }]}
-      actions={<><button type="button" className="button button-primary" onClick={() => downloadText("somnagentics-privacy-policy-and-service-terms.txt", policyAsText())}><Icon name="download" size={15} />Save policy</button><a className="button button-outline" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent("Question about Somnagentics Privacy Policy & Service Terms")}`}>Ask a policy question</a></>}
-    />
-    <Band>
+  return <div className="policy-plain">
+    <header className="policy-plain__hero">
+      <span>{kind === "privacy" ? "PRIVACY POLICY" : "SERVICE TERMS"}</span>
+      <h1>Privacy Policy<br />&amp; Service Terms.</h1>
+      <p>How Somnagentics handles your information, delivers work and supports your business. Our published policy, in one place.</p>
+      <div className="policy-plain__actions"><button type="button" className="button button-primary" onClick={() => downloadText("somnagentics-privacy-policy-and-service-terms.txt", policyAsText())}><Icon name="download" size={15} />Save policy</button><a className="button button-outline" href={`mailto:${ORGANIZATION.email}?subject=${encodeURIComponent("Question about Somnagentics Privacy Policy & Service Terms")}`}>Ask a policy question</a></div>
+      <p className="policy-plain__date">Effective and last updated: {POLICY_DATE} · India / 2026</p>
+    </header>
+    <div className="policy-plain__content">
       <div className="policy-layout">
         <aside className="policy-sidebar">
           <p>IN THIS DOCUMENT</p>
@@ -53,7 +52,7 @@ export default function PolicyDocument({ kind }: { kind: "privacy" | "terms" }) 
           <Link to={kind === "privacy" ? "/terms" : "/privacy"} className="pg-inline-link">{kind === "privacy" ? "Service terms" : "Privacy policy"}<Icon name="arrow" size={14} /></Link>
         </article>
       </div>
-    </Band>
-    <CtaBand title="Questions before we begin?" lead={`Talk to our team at ${ORGANIZATION.email}. We operate ${ORGANIZATION.hours}.`} primary={{ label: "Contact Somnagentics", to: "/contact" }} secondary={{ label: "Frequently asked questions", to: "/faq" }} />
-  </>;
+    </div>
+    <section className="policy-plain__closing"><h2>Questions before we begin?</h2><p>Talk to our team at {ORGANIZATION.email}. We operate {ORGANIZATION.hours}.</p><div className="policy-plain__actions"><Link to="/contact" className="button button-primary">Contact Somnagentics</Link><Link to="/faq" className="button button-outline">Frequently asked questions</Link></div></section>
+  </div>;
 }
