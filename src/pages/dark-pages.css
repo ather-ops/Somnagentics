@@ -275,3 +275,88 @@
 .fh { border:0 !important; }
 .fh .fh-capability-grid > a,.fh .fh-product-grid .fh-product { border:0 !important; padding:25px 0 !important; }
 .alerti-topic-page .al-feature-tile,.alerti-page .al-scale__cards article,.awork .awork-overview__card { border:0 !important; }
+/* Homepage: a restrained cover, followed only by services and products. */
+.fh .fh-hero__art--simple { min-height:460px; background:radial-gradient(ellipse at 55% 45%,#3d2d3b 0%,#201a21 38%,#101012 76%) !important; }
+.fh .fh-hero__art--simple::before { display:none; }
+.fh .fh-services { align-items:start; }
+.fh .fh-service-tools { grid-column:1 / -1; width:100%; min-width:0; margin-top:12px; }
+.fh .fh-service-tools__head { display:flex; align-items:center; justify-content:space-between; gap:20px; margin-bottom:18px; }
+.fh .fh-service-tools__head p { margin:8px 0 0; }
+.fh .fh-service-tools__note { max-width:none; margin:12px 0 0; font-size:10px; }
+.fh .fh-service-list a { min-width:0; }
+/* Services: one vertical, borderless list; no card wrappers or motion offsets. */
+.services-list { display:flex; flex-direction:column; width:100%; }
+.services-list__item { display:grid; grid-template-columns:32px minmax(0,1fr) 20px; gap:18px; align-items:start; padding:25px 0; color:#f1eff2; text-decoration:none; }
+.services-list__item > svg { margin-top:3px; color:#d9a2a8; }
+.services-list__number { color:#b89ca6; font-size:12px; padding-top:4px; }
+.services-list__body { display:flex; flex-direction:column; min-width:0; gap:8px; }
+.services-list__body strong { font-size:19px; line-height:1.3; color:#f1eff2; }
+.services-list__body > span { max-width:680px; font-size:13px; line-height:1.7; color:#aaa7ae; }
+.services-list__body small { color:#d9a2a8; font-size:11px; }
+.services-list__item:hover strong { color:#e4b3bb; }
+.services-list__item:focus-visible { outline:2px solid #d9a2a8; outline-offset:4px; }
+/* Remove old book-cover artwork without leaving empty columns. */
+.blueprint-slide { grid-template-columns:minmax(0,1fr) !important; }
+.capability-link__copy { padding-top:0; }
+@media(max-width:800px) { .fh .fh-hero__art--simple { min-height:230px; }.fh .fh-service-tools__head { align-items:flex-start; flex-direction:column; } }
+/* The project form stays a single, readable column at every viewport size. */
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .project-page .contact-form select {
+  display:block; width:100%; max-width:100%; min-height:48px; margin:9px 0 0; padding:12px 8px;
+  background:#1b191d !important; color:#f1eff2 !important; border:1px solid #514a56 !important;
+  border-radius:6px !important; font-family:inherit; font-size:15px; font-weight:400; line-height:1.5; color-scheme:dark;
+}
+:root body .project-page .contact-form :is(input,select,textarea):focus-visible { outline:2px solid #d9a2a8; outline-offset:3px; }
+:root body .project-page .contact-form label { font-size:14px; }
+:root body .project-page .contact-form .form-note { max-width:600px; font-size:13px !important; line-height:1.75; }
+:root body .project-page .request-ready { max-width:600px; }
+:root body .project-page .request-ready p { margin:12px 0 18px; }
+:root body .project-page .request-secondary { display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; }
+:root body .project-page .request-secondary button { color:#e4b3bb; background:transparent; border:0; padding:4px 0; font-size:13px; cursor:pointer; }
+/* Services use one uncomplicated text flow, with no card containers. */
+.service-page { box-sizing:border-box; width:min(880px,calc(100% - 48px)); margin:0 auto; padding:48px 0 96px; color:#f1eff2; }
+.service-page * { box-sizing:border-box; }
+.service-page__hero,.service-page__section { display:block; width:100%; min-width:0; background:transparent; border:0; box-shadow:none; }
+.service-page__hero { padding:42px 0 24px; }
+:root body .service-page h1 { margin:12px 0 0; color:#f1eff2 !important; font-size:clamp(38px,6vw,64px); line-height:1.1; letter-spacing:-.045em; }
+:root body .service-page h2 { margin:0 0 14px; color:#f1eff2 !important; font-size:clamp(25px,3vw,35px); line-height:1.22; }
+:root body .service-page h3 { margin:0 0 7px; color:#f1eff2 !important; font-size:17px; line-height:1.4; }
+:root body .service-page p { max-width:720px; color:#bdb6c0 !important; font-size:15px; line-height:1.8; }
+:root body .service-page__hero > p:not(.service-page__eyebrow) { margin:20px 0 0; }
+:root body .service-page .service-page__eyebrow { margin:0; color:#d9a2a8 !important; font-size:11px; font-weight:700; letter-spacing:.12em; }
+.service-page__breadcrumb { display:flex; align-items:center; flex-wrap:wrap; gap:10px; color:#aaa7ae; font-size:12px; line-height:1.5; }
+.service-page__breadcrumb a,.service-page__link,.service-page__next { color:#e4b3bb !important; text-decoration:none; }
+.service-page__breadcrumb a:hover,.service-page__link:hover,.service-page__next:hover { text-decoration:underline; text-underline-offset:4px; }
+.service-page__section { padding:48px 0 0; }
+.service-page__section > p { margin:0 0 22px; }
+.service-page__list { display:flex; flex-direction:column; }
+.service-page__item { display:grid; grid-template-columns:32px minmax(0,1fr) 20px; gap:18px; align-items:start; width:100%; min-width:0; padding:23px 0; background:transparent; border:0; border-radius:0; box-shadow:none; color:#f1eff2; text-decoration:none; }
+.service-page__item > svg { margin-top:3px; color:#d9a2a8; }
+.service-page__number { color:#b89ca6; font-size:12px; padding-top:4px; }
+.service-page__item-body { display:flex; flex-direction:column; gap:8px; min-width:0; }
+.service-page__item-body strong { font-size:19px; line-height:1.3; color:#f1eff2; }
+.service-page__item-body > span { max-width:720px; color:#bdb6c0; font-size:14px; line-height:1.7; }
+.service-page__item-body small,.service-page__steps small { color:#d9a2a8; font-size:12px; }
+.service-page__item:hover strong { color:#e4b3bb; }
+.service-page__actions { display:flex; flex-wrap:wrap; align-items:center; gap:18px 24px; margin-top:25px; }
+.service-page__action { display:inline-flex; align-items:center; gap:10px; min-height:44px; padding:0 16px; background:#26232b; border:1px solid #514a56; border-radius:7px; color:#f2eef3 !important; font-size:13px; font-weight:700; text-decoration:none; }
+.service-page__action:hover { background:#34303a; }
+.service-page__link,.service-page__next { display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; }
+.service-page__note { margin-top:26px; }
+.service-page__section > h3 { margin-top:36px; }
+.service-page__outcomes { display:grid; gap:12px; max-width:720px; margin:24px 0 0; padding-left:22px; color:#c9c2ca; font-size:14px; line-height:1.7; }
+.service-page__outcomes li::marker,.service-page__steps li::marker { color:#d9a2a8; }
+.service-page__specs { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; margin:18px 0 0; }
+.service-page__specs > div { display:grid; gap:4px; min-width:0; }
+.service-page__specs dt { color:#a8a1aa; font-size:12px; }
+.service-page__specs dd { margin:0; color:#eeeaf0; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.service-page__steps { display:grid; gap:25px; max-width:720px; margin:26px 0 0; padding-left:25px; }
+.service-page__steps li { padding-left:8px; }
+.service-page__steps p { margin:0; font-size:14px !important; }
+.service-page__steps small { display:block; margin-bottom:6px; }
+.service-page__faq { display:grid; gap:20px; margin:26px 0; }
+.service-page__faq details { background:transparent; border:0; border-radius:0; padding:0; }
+.service-page__faq summary { cursor:pointer; color:#f1eff2; font-size:15px; line-height:1.5; }
+.service-page__faq details p { margin:12px 0 0; font-size:14px !important; }
+.service-page__next { margin-top:38px; }
+.service-page :is(a,summary):focus-visible { outline:2px solid #d9a2a8; outline-offset:4px; }
+@media(max-width:600px) { .service-page { width:calc(100% - 40px); padding-top:28px; }.service-page__hero { padding-top:32px; }.service-page__section { padding-top:38px; }.service-page__item { grid-template-columns:25px minmax(0,1fr) 16px; gap:12px; } }
