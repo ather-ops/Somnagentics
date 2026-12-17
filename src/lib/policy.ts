@@ -35,7 +35,7 @@ export const POLICY_SECTIONS: PolicySection[] = [
   {
     id: "introduction", number: "01", title: "Introduction",
     paragraphs: [
-      "Welcome to Atherva. We are an India-based data analytics firm established in 2026, specializing in turning raw business data into actionable intelligence for small businesses, cafes, clinics, and e-commerce stores.",
+      "Welcome to Somnagentics. We are an India-based data analytics firm established in 2026, specializing in turning raw business data into actionable intelligence for small businesses, cafes, clinics, and e-commerce stores.",
       "This document outlines our Privacy Policy and Service Terms. By engaging with us, you agree to the practices described here.",
     ],
   },
@@ -103,11 +103,11 @@ export const POLICY_SECTIONS: PolicySection[] = [
   },
 ];
 
-export const WEBSITE_PRIVACY_NOTE = "Website-specific note: Marketify feature requests, if submitted, are stored for reviewing suggestions and contacting you about the project; submitting one does not subscribe you to a newsletter. the sample dashboard and question demo do not process your business data. Alyxa answers from a local policy knowledge base, with chat messages kept in memory for the current page session. Project presentation links open MediaFire directly and do not ask for your email on this website. Contact and newsletter forms prepare email messages that you send yourself. Opening a project download connects you to MediaFire, whose own privacy practices and download steps apply. Fonts and some photographs are delivered by external providers.";
+export const WEBSITE_PRIVACY_NOTE = "Website-specific note: Syndock feature requests, if submitted, are stored for reviewing suggestions and contacting you about the project; submitting one does not subscribe you to a newsletter. the sample dashboard and question demo do not process your business data. Alyxa answers from a local policy knowledge base, with chat messages kept in memory for the current page session. Project presentation links open MediaFire directly and do not ask for your email on this website. Contact and newsletter forms prepare email messages that you send yourself. Opening a project download connects you to MediaFire, whose own privacy practices and download steps apply. Fonts and some photographs are delivered by external providers.";
 
 export function policyAsText() {
   return [
-    "Atherva - Privacy Policy & Service Terms",
+    "Somnagentics - Privacy Policy & Service Terms",
     `Effective date: ${POLICY_DATE}`,
     `Last updated: ${POLICY_DATE}`,
     `Company: ${ORGANIZATION.companyName}`,
@@ -121,6 +121,6 @@ export function policyAsText() {
       ...(section.groups ?? []).flatMap((group) => [group.title, ...group.bullets.map((item) => `- ${item}`)]),
       ...(section.table ? [section.table.headings.join(" | "), ...section.table.rows.map((row) => row.join(" | "))] : []),
     ]),
-    "", WEBSITE_PRIVACY_NOTE, "", "Copyright 2026 Atherva. All rights reserved.",
+    "", WEBSITE_PRIVACY_NOTE, "", "Copyright 2026 Somnagentics. All rights reserved.",
   ].join("\n");
 }

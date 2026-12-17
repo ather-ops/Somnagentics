@@ -184,21 +184,21 @@
 /* hill: a lime mound with a glossy sphere resting on it */
 .at-art--hill {
   background:
-    radial-gradient(80% 100% at 92% 6%, rgba(226, 244, 190, 0.7) 0%, rgba(228, 246, 196, 0) 74%),
-    linear-gradient(180deg, rgba(240, 250, 226, 0.34), rgba(214, 240, 198, 0.14));
+    radial-gradient(80% 100% at 92% 6%, rgba(202, 192, 242, 0.7) 0%, rgba(208, 199, 243, 0) 74%),
+    linear-gradient(180deg, rgba(231, 227, 249, 0.34), rgba(206, 198, 240, 0.14));
 }
 .at-art--hill i {
   position: absolute; right: -34%; bottom: -46%; width: 132%; height: 92%;
   border-radius: 50% 50% 0 0;
-  background: linear-gradient(166deg, rgba(226, 240, 148, 0.85) 0%, rgba(170, 224, 140, 0.6) 48%, rgba(140, 206, 132, 0.42) 76%, rgba(206, 238, 178, 0.3) 100%);
+  background: linear-gradient(166deg, rgba(226, 240, 148, 0.85) 0%, rgba(157, 140, 224, 0.6) 48%, rgba(147, 132, 206, 0.42) 76%, rgba(190, 178, 238, 0.3) 100%);
 }
 .at-art--hill b {
   position: absolute; top: 26%; left: 52%; width: min(36%, 124px); aspect-ratio: 1;
   border-radius: 999px;
   background:
     radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.6) 15%, transparent 44%),
-    radial-gradient(circle at 66% 74%, #dbee9a 0%, #b2dd8c 48%, #eef8d8 100%);
-  box-shadow: inset -6px -8px 14px rgba(104, 158, 84, 0.24), inset 4px 6px 12px rgba(255, 255, 255, 0.85), 0 16px 28px -18px rgba(104, 158, 84, 0.55);
+    radial-gradient(circle at 66% 74%, #dbee9a 0%, #9c8cdd 48%, #dfd9f7 100%);
+  box-shadow: inset -6px -8px 14px rgba(99, 84, 158, 0.24), inset 4px 6px 12px rgba(255, 255, 255, 0.85), 0 16px 28px -18px rgba(99, 84, 158, 0.55);
 }
 
 /* orb: rose and peach mesh behind a pearl */

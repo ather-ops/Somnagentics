@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 /**
- * One theme for the main Atherva site. Kept separate from any product-area
+ * One theme for the main Somnagentics site. Kept separate from any product-area
  * theming so /alerti, /atlas and /marketify keep their own presentation.
  */
 type Theme = "light" | "dark";
@@ -66,7 +66,7 @@ export function SiteThemeToggle() {
   );
 }
 
-/** A repository-style breadcrumb. Atherva's own wordmark, not GitHub's. */
+/** A repository-style breadcrumb. Somnagentics's own wordmark, not GitHub's. */
 export function RepoBar() {
   return (
     <div className="gh-repobar">
@@ -80,7 +80,7 @@ export function RepoBar() {
         </span>
         <Link to="/" className="gh-repobar__owner">ather-ops</Link>
         <span className="gh-repobar__slash">/</span>
-        <strong className="gh-repobar__repo">atherva-automations</strong>
+        <strong className="gh-repobar__repo">somnagentics</strong>
         <span className="gh-repobar__badge">Public</span>
         <span className="gh-repobar__branch">
           <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M5 3.25a1.75 1.75 0 1 1-2.5 1.58v4.34a1.75 1.75 0 1 1 1.5 0V6.4A3.25 3.25 0 0 0 7.25 9h1.5A3.25 3.25 0 0 0 12 6.25V4.83a1.75 1.75 0 1 1 1.5 0v1.42A4.75 4.75 0 0 1 8.75 10.5h-1.5A4.75 4.75 0 0 1 2.5 6.25V4.83A1.75 1.75 0 0 1 5 3.25Z" /></svg>
@@ -102,7 +102,7 @@ export function RepoActivityCard() {
     <div className="gh-hero-card" aria-hidden="true">
       <div className="gh-hero-card__head">
         <span className="gh-hero-card__dots"><i /><i /><i /></span>
-        <span>atherva-automations / activity</span>
+        <span>somnagentics / activity</span>
         <span className="gh-hero-card__branch">main</span>
       </div>
       <div className="gh-hero-card__body">
@@ -143,7 +143,7 @@ const PAGES = [
 export function SitePageTrail() {
   const { pathname } = useLocation();
   return (
-    <nav className="gh-pagetrail" aria-label="Explore Atherva pages">
+    <nav className="gh-pagetrail" aria-label="Explore Somnagentics pages">
       <div className="g-container gh-pagetrail__inner">
         <span className="gh-pagetrail__label">Explore the site</span>
         <div className="gh-pagetrail__path">

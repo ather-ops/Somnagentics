@@ -15,7 +15,7 @@ export function FreeTrial() {
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setPrepared(
-      `Hello Atherva Automations team,\n\nI'd like to start the free ${TRIAL.length} trial.\n\nName: ${name.trim()}\nEmail: ${email.trim()}\nBusiness: ${business.trim() || "Not specified"}\nMain data source: ${source}\n\nPlease set up my trial and send next steps.`,
+      `Hello Somnagentics team,\n\nI'd like to start the free ${TRIAL.length} trial.\n\nName: ${name.trim()}\nEmail: ${email.trim()}\nBusiness: ${business.trim() || "Not specified"}\nMain data source: ${source}\n\nPlease set up my trial and send next steps.`,
     );
   };
 
@@ -93,7 +93,7 @@ export function TrustBand() {
       <div className="g-container">
         <Reveal>
           <div style={{ textAlign: "center", marginBottom: 34 }}>
-            <span className="g-trial__badge" style={{ background: "#1552bd14", color: "#1552bd" }}><i style={{ background: "#1552bd" }} />Why teams trust Atherva</span>
+            <span className="g-trial__badge" style={{ background: "#1552bd14", color: "#1552bd" }}><i style={{ background: "#1552bd" }} />Why teams trust Somnagentics</span>
             <h2 id="trust-title" style={{ marginTop: 16, fontSize: "clamp(28px, 3.4vw, 42px)", fontWeight: 750, letterSpacing: "-.05em", color: "var(--navy)" }}>
               Built to be trusted, not just admired.
             </h2>

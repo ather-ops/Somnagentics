@@ -14,7 +14,7 @@ export default function Contact({ service = "Data Analysis" }: { service?: strin
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    setPrepared(`Hello Atherva Automations team,\n\nI would like to discuss ${service}.\n\nName: ${name.trim()}\nEmail: ${email.trim()}\nBusiness: ${business.trim() || "Not specified"}\n\nMy business question:\n${goal.trim()}\n\nPlease contact me about the next steps.`);
+    setPrepared(`Hello Somnagentics team,\n\nI would like to discuss ${service}.\n\nName: ${name.trim()}\nEmail: ${email.trim()}\nBusiness: ${business.trim() || "Not specified"}\n\nMy business question:\n${goal.trim()}\n\nPlease contact me about the next steps.`);
   };
 
   return (
@@ -27,7 +27,7 @@ export default function Contact({ service = "Data Analysis" }: { service?: strin
         <h3>Your enquiry is ready.</h3>
         <p>It has not been sent yet. Open your email app, review the message and send it to {BRAND.email}. Our working hours are {BRAND.hours}.</p>
         <a className="button button-cyan" href={`mailto:${BRAND.email}?subject=${encodeURIComponent(`${service} enquiry`)}&body=${encodeURIComponent(prepared)}`}>Open email to send <Icon name="arrowUp" size={16} /></a>
-        <div className="request-secondary"><button type="button" onClick={() => downloadText("atherva-project-brief.txt", prepared)}>Download brief</button><button type="button" onClick={() => setPrepared("")}>Edit enquiry</button></div>
+        <div className="request-secondary"><button type="button" onClick={() => downloadText("somnagentics-project-brief.txt", prepared)}>Download brief</button><button type="button" onClick={() => setPrepared("")}>Edit enquiry</button></div>
       </div> : <form onSubmit={submit} className="contact-form">
         <div className="contact-fields"><label>Your name<input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" placeholder="Your name" maxLength={100} /></label><label>Work email<input required type="email" value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" placeholder="you@business.com" maxLength={254} /></label></div>
         <label>Business name <span>(optional)</span><input value={business} onChange={(event) => setBusiness(event.target.value)} placeholder="Your business" autoComplete="organization" maxLength={120} /></label>

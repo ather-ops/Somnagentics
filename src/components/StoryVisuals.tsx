@@ -5,7 +5,7 @@ import gardenArt from "../../public/images/sky-garden.svg";
 export function MiniCover({ variant = 0 }: { variant?: number }) {
   const titles = ["Your next\nbig move.", "Know your\nnumbers.", "Make it\nmeaningful.", "Meet your\nnext chapter.", "Find your\nanswers.", "See what's\nahead."];
   return <span className={`mini-cover mini-cover--${variant}`} aria-hidden="true">
-    <span className="mini-cover__edition">atherva automations / field notes</span>
+    <span className="mini-cover__edition">somnagentics / field notes</span>
     <strong>{titles[variant % titles.length].split("\n").map((line) => <span key={line}>{line}</span>)}</strong>
     <span className="mini-cover__art">{[0, 1, 2, 3, 4].map((i) => <i key={i} style={{ "--i": i } as CSSProperties} />)}</span>
     <span className="mini-cover__footer">A clearer perspective.</span>

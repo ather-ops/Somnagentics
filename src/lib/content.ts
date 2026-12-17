@@ -114,10 +114,10 @@ export const STORIES: Article[] = [
 export const PRIVACY: Article = {
   label: "PRIVACY",
   title: "Your information stays in your hands.",
-  intro: "Atherva's Privacy Policy & Service Terms are effective and last updated on September 8, 2026.",
+  intro: "Somnagentics's Privacy Policy & Service Terms are effective and last updated on September 8, 2026.",
   paragraphs: [
     `Engagement data is retained for the engagement duration plus 90 days. Raw files are then permanently deleted and dashboards and report links deactivated. Request deletion anytime at ${ORGANIZATION.email}.`,
-    "Your data remains yours. Delivered dashboards and reports become yours upon full payment; Atherva retains its analysis logic, code and templates.",
+    "Your data remains yours. Delivered dashboards and reports become yours upon full payment; Somnagentics retains its analysis logic, code and templates.",
     WEBSITE_PRIVACY_NOTE,
   ],
 };

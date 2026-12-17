@@ -12,7 +12,7 @@ function useNow(ms = 30_000) {
 }
 
 function Brand() {
-  return <Link to="/atlas" className="at-brand" aria-label="Atlas home"><AtlasMark /><span>atlas</span></Link>;
+  return <Link to="/rolevity" className="at-brand" aria-label="Rolevity home"><AtlasMark /><span>rolevity</span></Link>;
 }
 
 /* ---- mockups: HTML and CSS only, built from sample data ---- */
@@ -27,7 +27,7 @@ function DigestMock() {
   ];
   const parts: [string, number, number][] = [["Skills", 30, 35], ["Experience", 20, 20], ["Role", 17, 20], ["Location", 15, 15], ["Job type", 10, 10]];
   return (
-    <div className="at-window" role="img" aria-label="Illustration of an Atlas digest timeline with sample jobs and a match breakdown">
+    <div className="at-window" role="img" aria-label="Illustration of an Rolevity digest timeline with sample jobs and a match breakdown">
       <div className="at-window__bar">
         <b>Digest timeline</b><span>Sample data</span>
         <span className="at-window__chip">Every 6 hours</span>
@@ -82,8 +82,8 @@ function MatchMock() {
 
 function AgentMock() {
   return (
-    <div className="at-chatmock" role="img" aria-label="Illustration of the Atlas setup agent chat">
-      <div className="at-chatmock__bar"><AtlasMark size={18} /><b>Atlas agent</b><span>Setup</span></div>
+    <div className="at-chatmock" role="img" aria-label="Illustration of the Rolevity setup agent chat">
+      <div className="at-chatmock__bar"><AtlasMark size={18} /><b>Rolevity agent</b><span>Setup</span></div>
       <div className="at-bubble at-bubble--agent">Which roles are you targeting?</div>
       <div className="at-bubble at-bubble--user">AI Engineer, Data Analyst</div>
       <div className="at-bubble at-bubble--agent">Which cities? You can include Remote.</div>
@@ -120,7 +120,7 @@ function FeatureMini({ index }: { index: number }) {
   );
   return (
     <div className="at-mini">
-      <b>Atlas digest, 06:00</b>
+      <b>Rolevity digest, 06:00</b>
       {SAMPLE_JOBS.slice(0, 3).map(j => <div key={j.id} className="at-mini__row"><span>{j.title}</span><em>{j.score}</em></div>)}
       <span className="at-mini__btn" aria-hidden="true">Open digest</span>
       <small>Sample email · illustration only</small>
@@ -156,7 +156,7 @@ function DreamCompanies() {
     <div className="atlas-dream__copy">
       <span className="at-chip at-chip--yellow">#DreamCompanies</span>
       <h2 id="atlas-dream-title">Your dream company.<br />Your next opportunity.</h2>
-      <p>Atlas is being designed to help you discover openings from companies you care about and keep you informed when a fitting opportunity appears.</p>
+      <p>Rolevity is being designed to help you discover openings from companies you care about and keep you informed when a fitting opportunity appears.</p>
       <span className="atlas-dream__status"><i /> COMPANY NOTIFICATIONS · PLANNED</span>
     </div>
     <div className="atlas-dream__ticker" data-moving={moving ? "true" : "false"} aria-label="Explore example company career sites">
@@ -170,30 +170,30 @@ function DreamCompanies() {
       </div>
     </div>
     <button type="button" className="atlas-dream__motion-control" onClick={() => setMoving(value => !value)} aria-label={moving ? "Pause company logos" : "Play company logos"}>{moving ? "Pause motion" : "Play motion"}</button>
-    <p className="atlas-dream__disclaimer">Career links are examples, not partnerships. Atlas notifications aren’t active yet.</p>
+    <p className="atlas-dream__disclaimer">Career links are examples, not partnerships. Rolevity notifications aren’t active yet.</p>
   </section>;
 }
 
 export default function AtlasLanding() {
   const [open, setOpen] = useState<number | null>(0);
-  useEffect(() => { document.title = "Atlas | Atherva Automations"; window.scrollTo({ top: 0, behavior: "auto" }); }, []);
+  useEffect(() => { document.title = "Rolevity | Somnagentics"; window.scrollTo({ top: 0, behavior: "auto" }); }, []);
 
   return (
     <div className="atlas-page">
       <AtlasMotion />
-      <div className="at-banner"><span><b>Frontend preview.</b> Sample data only. The Atlas backend connects next, so no job search or email is running yet.</span><Link to="/">Atherva Automations</Link></div>
+      <div className="at-banner"><span><b>Frontend preview.</b> Sample data only. The Rolevity backend connects next, so no job search or email is running yet.</span><Link to="/">Somnagentics</Link></div>
 
       <header className="at-nav">
         <Brand />
-        <nav className="at-nav__links" aria-label="Atlas">
+        <nav className="at-nav__links" aria-label="Rolevity">
           <a href="#at-features">Features</a>
           <a href="#at-agent">Setup agent</a>
           <a href="#at-how">How it works</a>
           <a href="#at-faq">FAQ</a>
         </nav>
         <div className="at-nav__actions">
-          <Link className="at-link" to="/atlas/app">Workspace</Link>
-          <Link className="at-btn at-btn--line" to="/atlas/app/agent">Set up with the agent</Link>
+          <Link className="at-link" to="/rolevity/app">Workspace</Link>
+          <Link className="at-btn at-btn--line" to="/rolevity/app/agent">Set up with the agent</Link>
         </div>
       </header>
 
@@ -203,10 +203,10 @@ export default function AtlasLanding() {
         <div className="at-fig at-fig--c">{<Figure {...FIGURES[2]} size={140} />}</div>
         <div className="at-fig at-fig--d">{<Figure {...FIGURES[3]} size={128} />}</div>
         <h1>Discover Jobs That Fit<br />with <span className="at-hl">#Automated</span><br />Career Intelligence</h1>
-        <p>Atlas is being designed to find openings, check links, score matches and email digests every 6 hours. This preview uses sample data only.</p>
+        <p>Rolevity is being designed to find openings, check links, score matches and email digests every 6 hours. This preview uses sample data only.</p>
         <div className="at-hero__actions">
-          <Link to="/atlas/app/agent" className="at-btn at-btn--dark">Set up with the agent</Link>
-          <Link to="/atlas/app" className="at-btn at-btn--line">Preview the workspace</Link>
+          <Link to="/rolevity/app/agent" className="at-btn at-btn--dark">Set up with the agent</Link>
+          <Link to="/rolevity/app" className="at-btn at-btn--line">Preview the workspace</Link>
         </div>
         <DigestMock />
       </section>
@@ -216,12 +216,12 @@ export default function AtlasLanding() {
           <span className="at-chip at-chip--purple">#Matching</span>
           <h2>Know why a job fits, or why it does not</h2>
           <p>Hard filters for job type, location and seniority run first. Then a weighted score covers skills, experience, role and location. A language model only writes the explanation, never the score.</p>
-          <Link to="/atlas/app/matches" className="at-btn at-btn--line">See sample matches</Link>
+          <Link to="/rolevity/app/matches" className="at-btn at-btn--line">See sample matches</Link>
         </div>
         <div className="at-split__panel at-split__panel--purple"><MatchMock /></div>
       </section>
 
-      <section className="at-sources" aria-label="Sources Atlas is designed to read">
+      <section className="at-sources" aria-label="Sources Rolevity is designed to read">
         <span>Designed to read</span>
         {SOURCES.map(s => <b key={s}>{s}</b>)}
       </section>
@@ -231,7 +231,7 @@ export default function AtlasLanding() {
       <section className="at-solutions">
         <div className="at-solutions__head">
           <span className="at-chip at-chip--yellow">#Pipeline</span>
-          <h2>Explore what Atlas does</h2>
+          <h2>Explore what Rolevity does</h2>
           <p>Four planned steps, one clearer path to opportunities. Explore the sample workflow below.</p>
         </div>
         {FEATURES.map((f, i) => (
@@ -253,7 +253,7 @@ export default function AtlasLanding() {
           <span className="at-chip at-chip--blue">#Agent</span>
           <h2>Tell the agent. It sets up the rest</h2>
           <p>Explore a guided setup using sample details. In this preview, resumes are not uploaded or read, and the profile is stored only in this browser.</p>
-          <Link to="/atlas/app/agent" className="at-btn at-btn--dark">Try the setup agent</Link>
+          <Link to="/rolevity/app/agent" className="at-btn at-btn--dark">Try the setup agent</Link>
         </div>
       </section>
 
@@ -271,7 +271,7 @@ export default function AtlasLanding() {
         <div className="at-bounds__head"><span className="at-chip at-chip--green">#Boundaries</span><h2>Built to be honest with you</h2></div>
         <div className="at-bounds__grid">
           {[
-            ["No applications sent for you", "Atlas discovers and explains. You apply yourself, on the employer's own site."],
+            ["No applications sent for you", "Rolevity discovers and explains. You apply yourself, on the employer's own site."],
             ["Scores are estimates", "A match is an automated estimate with its reasons shown. It is not a promise of eligibility."],
             ["Email is opt-in", "Digests are sent only to people who set them up, with an unsubscribe link and a way to delete data."],
           ].map(([t, b]) => <article key={t}><Sparkle className="at-bounds__spark" /><h3>{t}</h3><p>{b}</p></article>)}
@@ -297,26 +297,26 @@ export default function AtlasLanding() {
         <h2>Let your next opportunity <span className="at-hl">#Find You</span></h2>
         <p>Start with the setup agent. It takes a few minutes and you review everything before it is saved.</p>
         <div className="at-hero__actions">
-          <Link to="/atlas/app/agent" className="at-btn at-btn--dark">Set up with the agent</Link>
-          <Link to="/contact" className="at-btn at-btn--line">Ask about Atlas</Link>
+          <Link to="/rolevity/app/agent" className="at-btn at-btn--dark">Set up with the agent</Link>
+          <Link to="/contact" className="at-btn at-btn--line">Ask about Rolevity</Link>
         </div>
       </section>
 
       <footer className="at-footer">
-        <div><Brand /><p>Atlas is a product preview by Atherva Automations. Sample jobs and companies are fictional. Illustrations are original and decorative.</p></div>
-        <nav aria-label="Atlas footer">
+        <div><Brand /><p>Rolevity is a product preview by Somnagentics. Sample jobs and companies are fictional. Illustrations are original and decorative.</p></div>
+        <nav aria-label="Rolevity footer">
           <strong>Product</strong>
           <a href="#at-features">Features</a>
-          <Link to="/atlas/app">Workspace</Link>
-          <Link to="/atlas/app/agent">Setup agent</Link>
+          <Link to="/rolevity/app">Workspace</Link>
+          <Link to="/rolevity/app/agent">Setup agent</Link>
         </nav>
         <nav aria-label="Company footer">
           <strong>Company</strong>
-          <Link to="/">Atherva Automations</Link>
+          <Link to="/">Somnagentics</Link>
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
         </nav>
-        <span className="at-footer__legal">&copy; {new Date().getFullYear()} Atherva Automations. Frontend preview, not yet live.</span>
+        <span className="at-footer__legal">&copy; {new Date().getFullYear()} Somnagentics. Frontend preview, not yet live.</span>
       </footer>
     </div>
   );

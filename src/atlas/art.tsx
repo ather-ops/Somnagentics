@@ -68,9 +68,9 @@ export const FIGURES: FigureProps[] = [
   { shape: "half", bg: "#8b3cff", skin: "#a8704a", hair: "#111111", shirt: "#ff5a36", hairStyle: "curly" },
 ];
 
-/** User-supplied Atlas mark, isolated on a transparent background. */
+/** User-supplied Rolevity mark, isolated on a transparent background. */
 export function AtlasMark({ size = 26 }: { size?: number }) {
-  return <img src="/images/atlas/atlas-mark.png" width={size} height={size} alt="" aria-hidden="true" style={{ objectFit: "contain", flexShrink: 0 }} />;
+  return <img src="/images/branding/rolevity-mark.png" width={size} height={size} alt="" aria-hidden="true" style={{ objectFit: "contain", flexShrink: 0 }} />;
 }
 
 export function Sparkle({ className }: { className?: string }) {

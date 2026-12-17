@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Brand from "./Brand";
 import Alyxa from "./Alyxa";
-import Marketify from "./Marketify";
+import Syndock from "./Marketify";
 import { Icon, type IconName } from "./Icon";
 import { COMPANY, SERVICES } from "../lib/site";
 import CookieConsent, { CONSENT_KEY, OPEN_COOKIES } from "./CookieConsent";
@@ -11,8 +11,8 @@ import { RepoBar, SiteConnector, SitePageTrail, SiteThemeToggle, useSiteTheme } 
 const PRIMARY = [
   { label: "Services", to: "/services" },
   { label: "Alerti", to: "/alerti" },
-  { label: "Marketify", to: "/marketify" },
-  { label: "Atlas", to: "/atlas" },
+  { label: "Syndock", to: "/syndock" },
+  { label: "Rolevity", to: "/rolevity" },
   { label: "Process", to: "/explore#how-it-works" },
   { label: "Trust", to: "/explore#trust" },
   { label: "Demo", to: "/platform" },
@@ -22,7 +22,7 @@ const PRIMARY = [
 ];
 
 const FOOTER: { title: string; links: { label: string; to: string }[] }[] = [
-  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Atlas", to: "/atlas" }, { label: "Marketify", to: "/marketify" }] },
+  { title: "Products", links: [{ label: "Alerti Intelligence", to: "/alerti" }, { label: "Rolevity", to: "/rolevity" }, { label: "Syndock", to: "/syndock" }] },
   {
     title: "Services",
     links: [
@@ -74,7 +74,7 @@ function ScrollToTop() {
     const service = SERVICES.find((item) => pathname === `/services/${item.slug}`);
     const section = pathname.split("/").filter(Boolean)[0];
     const label = service?.name ?? (section ? section.charAt(0).toUpperCase() + section.slice(1) : "Less guesswork. More possibility.");
-    document.title = `Atherva Automations | ${label}`;
+    document.title = `Somnagentics | ${label}`;
   }, [pathname, hash]);
   return null;
 }
@@ -221,7 +221,7 @@ export default function Layout() {
         <RepoBar />
         <SiteConnector />
 
-        <Marketify />
+        <Syndock />
         <AlertiIntro waitForCookie={cookieOpen} />
 
         <main id="main" tabIndex={-1}>
@@ -231,7 +231,7 @@ export default function Layout() {
         <SitePageTrail />
 
         <footer className="site-footer">
-          <div className="footer-wordmark" aria-hidden="true">Atherva Automations</div>
+          <div className="footer-wordmark" aria-hidden="true">Somnagentics</div>
           <div className="footer-top footer-top--wide">
             <div className="footer-brand">
               <Link to="/" aria-label={`Back to ${COMPANY.name} home`}><Brand light /></Link>
@@ -251,7 +251,7 @@ export default function Layout() {
             {newsDone ? (
               <div className="footer-news__done" role="status">
                 <Icon name="check" size={15} /> Your request is ready, not yet sent.{" "}
-                <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Newsletter subscription")}&body=${encodeURIComponent(`Please add ${newsEmail} to the Atherva Automations newsletter.`)}`}>Open email to send</a>
+                <a href={`mailto:${COMPANY.email}?subject=${encodeURIComponent("Newsletter subscription")}&body=${encodeURIComponent(`Please add ${newsEmail} to the Somnagentics newsletter.`)}`}>Open email to send</a>
                 <button type="button" onClick={() => setNewsDone(false)} className="footer-edit">Edit</button>
               </div>
             ) : (
@@ -262,7 +262,7 @@ export default function Layout() {
             )}
           </div>
           <div className="footer-bottom">
-            <p>&copy; {new Date().getFullYear()} Atherva Automations · India · Estd. 2026</p>
+            <p>&copy; {new Date().getFullYear()} Somnagentics · India · Estd. 2026</p>
             <div className="footer-formats">
               <span>Data Analysis available now</span>
               <span><Icon name="sheet" size={13} />Spreadsheets</span>
@@ -276,7 +276,7 @@ export default function Layout() {
       {cookieOpen && <CookieConsent onClose={() => setCookieOpen(false)} />}
       {showWelcome && !alyxaOpen && <div className="alyxa-welcome" role="status" aria-live="polite">
         <img className="alyxa-welcome__avatar" src="/images/alyxa-orb-transparent.png" alt="" />
-        <div className="alyxa-welcome__content"><span>ALYXA · WEBSITE GUIDE</span><strong>Welcome to Atherva!</strong><p>What would you like to know?</p><button type="button" onClick={openAlyxa}>Ask Alyxa <Icon name="arrow" size={14} /></button></div>
+        <div className="alyxa-welcome__content"><span>ALYXA · WEBSITE GUIDE</span><strong>Welcome to Somnagentics!</strong><p>What would you like to know?</p><button type="button" onClick={openAlyxa}>Ask Alyxa <Icon name="arrow" size={14} /></button></div>
         <button className="alyxa-welcome__close" type="button" onClick={() => setShowWelcome(false)} aria-label="Dismiss Alyxa welcome"><Icon name="close" size={16} /></button>
       </div>}
       <Alyxa open={alyxaOpen} onOpen={openAlyxa} onClose={closeAlyxa} onContact={contactTeam} />
@@ -385,7 +385,7 @@ function AlertiIntro({ waitForCookie }: { waitForCookie: boolean }) {
   return <dialog ref={dialog} className="alerti-intro" aria-labelledby="alerti-intro-title" onCancel={event => { event.preventDefault(); dismiss(); }}>
     <button type="button" className="alerti-intro__close" onClick={dismiss} aria-label="Close announcement"><Icon name="close" size={20} /></button>
     <div className="alerti-intro__art" aria-hidden="true"><i /><i /><i /></div>
-    <div className="alerti-intro__brand">alerti <span>BY ATHERVA</span></div>
+    <div className="alerti-intro__brand">alerti <span>BY SOMNAGENTICS</span></div>
     <div className="alerti-intro__content"><span className="alerti-intro__eyebrow">LIVE BETA</span><h2 id="alerti-intro-title">Alerti is<br /><span>live in beta.</span></h2>
     <p>Alerti is live in beta. Explore the Shopify catalog monitoring workspace.</p>
     <Link to="/alerti" className="alerti-intro__link" onClick={dismiss}>Explore Alerti <Icon name="arrow" size={16} /></Link></div>

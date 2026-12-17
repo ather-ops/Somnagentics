@@ -46,12 +46,12 @@ export default function FeaturePage() {
   return (
     <div className="alerti-topic-page">
       <header className="alerti-topic-nav">
-        <Link className="alerti-topic-brand" to="/alerti"><img className="al-logo-mark" src="/images/alerti/alerti-mark.png" alt="" /><span><Wordmark round={false} /><small>BY ATHERVA</small></span></Link>
+        <Link className="alerti-topic-brand" to="/alerti"><img className="al-logo-mark" src="/images/branding/alerti-mark.png" alt="" /><span><Wordmark round={false} /><small>BY SOMNAGENTICS</small></span></Link>
         <nav aria-label="Alerti navigation">
           <Link to="/alerti#alerti-features">Features</Link>
           <Link to="/alerti/app">Workspace</Link>
         </nav>
-        <Link className="alerti-topic-back" to="/">Atherva ↗</Link>
+        <Link className="alerti-topic-back" to="/">Somnagentics ↗</Link>
       </header>
 
       <main>
@@ -153,7 +153,7 @@ export default function FeaturePage() {
             <article>
               <span className="alerti-topic-trust__num">03</span>
               <h3>Questions for a person?</h3>
-              <p>Availability and implementation details are still being developed. Ask the Atherva team if you need clarification.</p>
+              <p>Availability and implementation details are still being developed. Ask the Somnagentics team if you need clarification.</p>
               <Link to="/contact" className="alerti-topic-trust__link">Contact the team ↗</Link>
             </article>
           </div>
@@ -176,11 +176,11 @@ export default function FeaturePage() {
       </main>
 
       <footer className="alerti-topic-footer">
-        <Link to="/alerti">alerti <span>by Atherva</span></Link>
+        <Link to="/alerti">alerti <span>by Somnagentics</span></Link>
         <div>
           <Link to="/alerti/app/stores">Competitors</Link>
           <Link to="/contact">Contact</Link>
-          <Link to="/">Atherva ↗</Link>
+          <Link to="/">Somnagentics ↗</Link>
         </div>
       </footer>
     </div>

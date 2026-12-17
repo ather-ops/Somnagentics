@@ -71,7 +71,7 @@ function GalacticBand() {
     { value: "0", label: "Logins your team must learn" },
   ];
   return (
-    <section className="g-galaxy" aria-label="Why businesses choose Atherva Automations">
+    <section className="g-galaxy" aria-label="Why businesses choose Somnagentics">
       <div className="g-galaxy__stars" aria-hidden="true" />
       <div className="g-galaxy__orb g-galaxy__orb--a" aria-hidden="true" />
       <div className="g-galaxy__orb g-galaxy__orb--b" aria-hidden="true" />
@@ -171,7 +171,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
   const [story, setStory] = useState(0);
   const current = BLUEPRINTS[story];
   const exportSample = () => {
-    downloadText("atherva-sample-analysis.csv", "Source,Illustrative sample data only\nMonth,Revenue\nJanuary,28400\nFebruary,31200\nMarch,30800\nApril,37600\nMay,42100\nJune,48210", "text/csv;charset=utf-8");
+    downloadText("somnagentics-sample-analysis.csv", "Source,Illustrative sample data only\nMonth,Revenue\nJanuary,28400\nFebruary,31200\nMarch,30800\nApril,37600\nMay,42100\nJune,48210", "text/csv;charset=utf-8");
     setDownloaded(true);
   };
 
@@ -182,7 +182,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
         <RepoActivityCard />
         <div className="g-hero__copy">
           <span className="hero-eyebrow">INTELLIGENCE, MADE PRACTICAL</span>
-          <h1 id="g-hero-title"><span className="g-hero__name">Atherva Automations</span><span className="hero-line hero-line--first">Beyond <em>Automation.</em></span><span className="hero-line hero-line--second">Into <em>Intelligent</em> Execution.</span></h1>
+          <h1 id="g-hero-title"><span className="g-hero__name">Somnagentics</span><span className="hero-line hero-line--first">Beyond <em>Automation.</em></span><span className="hero-line hero-line--second">Into <em>Intelligent</em> Execution.</span></h1>
           <p>We build AI agents, intelligent automation systems and connected digital solutions that help businesses, startups and individuals simplify complex processes and get more done.</p>
           <div className="hero-ask"><span>Have a question? Ask Alyxa.</span><button type="button" onClick={openAlyxa} aria-label="Open Alyxa assistant"><Icon name="arrow" size={17} /></button></div><div className="g-hero__actions"><button className="button button-primary" type="button" onClick={() => document.getElementById("trial")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })}>Start 3-7 day free trial <Icon name="arrow" size={14} /></button><button className="button button-outline" type="button" onClick={() => selectProject(PROJECT_DEMOS[0].id)}><Icon name="download" size={15} />Download project demos</button></div>
           <div className="g-hero__project-links" aria-label="Choose a project presentation">{PROJECT_DEMOS.map((project) => <button type="button" key={project.id} onClick={() => selectProject(project.id)}>{project.title}<span>PPTX</span></button>)}</div>
@@ -199,7 +199,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
 
     <div className="capabilities-dots" aria-hidden="true" />
 
-    <section className="g-demos" id="demos" aria-label="Project presentations by the Atherva Automations team">
+    <section className="g-demos" id="demos" aria-label="Project presentations by the Somnagentics team">
       <div className="g-container">
         <Reveal>
           <div className="g-demos__head">
@@ -266,7 +266,7 @@ export default function Home({ embedded = false }: { embedded?: boolean } = {}) 
     <GalacticBand />
 
     <section className="g-perspectives">
-      <div className="g-perspectives__wordmark" aria-hidden="true">Atherva Automations</div>
+      <div className="g-perspectives__wordmark" aria-hidden="true">Somnagentics</div>
       <div className="g-container"><Reveal><MotionText as="h2" step={38}>Every business has a story.<br />Let's understand yours.</MotionText><p className="g-perspectives__intro">Explore an engagement blueprint, not a made-up success story.</p></Reveal>
         <div className="blueprint-slide" key={current.slug} aria-live="polite"><div className="blueprint-slide__cover" aria-hidden="true"><MiniCover variant={story} /></div><div className="blueprint-slide__copy"><span className="g-stage-label">ILLUSTRATIVE BLUEPRINT / {current.sector.toUpperCase()}</span><h3>{current.title}</h3><p>{current.situation}</p><Link to={`/work/${current.slug}`} className="g-text-link">Explore this blueprint <Icon name="arrow" size={15} /></Link></div></div>
         <div className="blueprint-controls"><button type="button" onClick={() => setStory((value) => (value + BLUEPRINTS.length - 1) % BLUEPRINTS.length)} aria-label="Previous business blueprint"><Icon name="left" size={17} /></button><span>{String(story + 1).padStart(2, "0")} / {String(BLUEPRINTS.length).padStart(2, "0")}</span><button type="button" onClick={() => setStory((value) => (value + 1) % BLUEPRINTS.length)} aria-label="Next business blueprint"><Icon name="arrow" size={17} /></button></div>
@@ -298,15 +298,15 @@ const MARKETIFY_AGENTS = [
 ];
 
 const showcaseProducts = [
-  { name: "Alerti", status: "Live beta", image: "/images/alerti/alerti-mark.png", to: "/alerti", description: "A beta workspace for monitoring changes in accessible public Shopify catalogs. Features and delivery depend on configuration." },
-  { name: "Atlas", status: "In development", image: "/images/atlas/atlas-mark.png", to: "/atlas", description: "A preview of a career intelligence experience, currently using sample jobs and local browser storage." },
-  { name: "Marketify", status: "In development", image: "/images/marketify-blue-transparent.png", to: "/marketify", description: "Our planned open-source project for coordinating marketing research, strategy and content workflows." },
+  { name: "Alerti", status: "Live beta", image: "/images/branding/alerti-mark.png", to: "/alerti", description: "A beta workspace for monitoring changes in accessible public Shopify catalogs. Features and delivery depend on configuration." },
+  { name: "Rolevity", status: "In development", image: "/images/atlas/atlas-mark.png", to: "/rolevity", description: "A preview of a career intelligence experience, currently using sample jobs and local browser storage." },
+  { name: "Syndock", status: "In development", image: "/images/branding/syndock-reference.jpg", to: "/syndock", description: "Our planned open-source project for coordinating marketing research, strategy and content workflows." },
 ];
 
 function ProductShowcase() {
   return <section className="product-showcase" aria-labelledby="product-showcase-title">
     <div className="product-showcase__inner">
-      <div className="product-showcase__heading"><span>BUILT BY ATHERVA</span><h2 id="product-showcase-title">Ideas in motion.<br /><em>Products with purpose.</em></h2><p>Meet the products we’re building to make complex work feel a little clearer.</p></div>
+      <div className="product-showcase__heading"><span>BUILT BY SOMNAGENTICS</span><h2 id="product-showcase-title">Ideas in motion.<br /><em>Products with purpose.</em></h2><p>Meet the products we’re building to make complex work feel a little clearer.</p></div>
       <div className="product-showcase__motion" aria-hidden="true"><div className="product-showcase__track">
         {[0, 1].map(copy => <div className="product-showcase__line" key={copy}>{showcaseProducts.map(product => <div className="product-showcase__logo" key={product.name}><img src={product.image} alt="" /><span>{product.name}</span><i>✳</i></div>)}</div>)}
       </div></div>
@@ -322,14 +322,14 @@ export function MarketifySection() {
   return <section className="marketify-story" id="marketify" aria-labelledby="marketify-story-title">
     <div className="marketify-story__inner">
       <div className="marketify-story__hero">
-        <div><span className="marketify-story__eyebrow"><i /> PLANNED OPEN-SOURCE PROJECT · IN DEVELOPMENT</span><h2 id="marketify-story-title">Meet Marketify<span>.</span><br />Marketing, working together.</h2><p>Marketify is Atherva Automations’ vision for an open-source, multi-agent AI marketing platform. The goal: bring research, strategy, content, campaigns and insights into one coordinated workflow.</p><button type="button" onClick={() => window.dispatchEvent(new Event("marketify:open"))}>Help shape Marketify <Icon name="arrow" size={16} /></button> <Link className="product-detail-link" to="/marketify">Marketify details <Icon name="arrow" size={14} /></Link></div>
-        <div className="marketify-story__mark"><img src="/images/marketify-blue-transparent.png" alt="Marketify M logo" /><span>MARKETIFY<br /><small>BY ATHERVA AUTOMATIONS</small></span></div>
+        <div><span className="marketify-story__eyebrow"><i /> PLANNED OPEN-SOURCE PROJECT · IN DEVELOPMENT</span><h2 id="marketify-story-title">Meet Syndock<span>.</span><br />Marketing, working together.</h2><p>Syndock is Somnagentics’ vision for an open-source, multi-agent AI marketing platform. The goal: bring research, strategy, content, campaigns and insights into one coordinated workflow.</p><button type="button" onClick={() => window.dispatchEvent(new Event("marketify:open"))}>Help shape Syndock <Icon name="arrow" size={16} /></button> <Link className="product-detail-link" to="/syndock">Syndock details <Icon name="arrow" size={14} /></Link></div>
+        <div className="marketify-story__mark"><img src="/images/branding/syndock-reference.jpg" alt="Monolith reference artwork" /><span>SYNDOCK<br /><small>BY SOMNAGENTICS</small></span></div>
       </div>
-      <div className="marketify-story__intro"><span>THE IDEA</span><h3>Less busywork.<br />More room for big ideas.</h3><p>Share your brand, audience, goals and voice. Marketify is being designed to coordinate specialized agents around the repetitive work of digital marketing—with people reviewing and approving content before execution.</p></div>
+      <div className="marketify-story__intro"><span>THE IDEA</span><h3>Less busywork.<br />More room for big ideas.</h3><p>Share your brand, audience, goals and voice. Syndock is being designed to coordinate specialized agents around the repetitive work of digital marketing—with people reviewing and approving content before execution.</p></div>
       <div className="marketify-story__agents">{MARKETIFY_AGENTS.map(([number, title, text]) => <article key={number}><span>{number}</span><h4>{title}</h4><p>{text}</p></article>)}</div>
       <div className="marketify-story__workflow"><div><span>THE PLANNED WORKFLOW</span><h3>From a brief to better decisions.</h3><p>Start with a goal. Research and plan, create content, review and approve, then execute through connected tools and learn from real results.</p></div><div className="marketify-story__steps" aria-label="Planned workflow">{["Brief", "Research", "Strategy", "Create", "Approve", "Execute", "Learn"].map((step, i) => <span key={step}><small>{String(i + 1).padStart(2, "0")}</small>{step}</span>)}</div></div>
-      <div className="marketify-story__details"><div><span>WHAT IT'S FOR</span><h3>Built for marketing operations.</h3><p>The vision includes brand profiles, content calendars, campaign coordination and performance reporting, with a modular, customizable open-source approach.</p></div><div><span>IMPORTANT BOUNDARIES</span><h3>Human judgment stays in the loop.</h3><p>Marketify is not intended as a CRM, lead-generation or mass-email tool. Publishing and analytics depend on platform permissions and integrations; emails are for opted-in audiences.</p></div><div><span>THE ROAD AHEAD</span><h3>Designed to grow openly.</h3><p>The proposed stack includes Python, FastAPI and PostgreSQL, with agent tools, retrieval and additional integrations planned as needed. Features, supported platforms and timelines are not yet guaranteed.</p></div></div>
-      <p className="marketify-story__note">Marketify is in development. Agent workflows, integrations and dashboard capabilities described here are plans, not claims of a currently available product.</p>
+      <div className="marketify-story__details"><div><span>WHAT IT'S FOR</span><h3>Built for marketing operations.</h3><p>The vision includes brand profiles, content calendars, campaign coordination and performance reporting, with a modular, customizable open-source approach.</p></div><div><span>IMPORTANT BOUNDARIES</span><h3>Human judgment stays in the loop.</h3><p>Syndock is not intended as a CRM, lead-generation or mass-email tool. Publishing and analytics depend on platform permissions and integrations; emails are for opted-in audiences.</p></div><div><span>THE ROAD AHEAD</span><h3>Designed to grow openly.</h3><p>The proposed stack includes Python, FastAPI and PostgreSQL, with agent tools, retrieval and additional integrations planned as needed. Features, supported platforms and timelines are not yet guaranteed.</p></div></div>
+      <p className="marketify-story__note">Syndock is in development. Agent workflows, integrations and dashboard capabilities described here are plans, not claims of a currently available product.</p>
     </div>
   </section>;
 }

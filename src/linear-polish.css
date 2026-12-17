@@ -1,0 +1,61 @@
+/* Simple Linear-inspired Alyxa chrome; content and local guide behavior are unchanged. */
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher.alyxa-launcher {
+  background:#22212a !important; border:1px solid #4d4a5d !important; border-radius:10px !important;
+  box-shadow:0 12px 35px #0005 !important; animation:none !important;
+}
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__simple-icon { background:#302d3e !important; box-shadow:none !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__simple-icon img { filter:none !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-launcher__dot { background:#b8a5ee !important; animation:none !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel {
+  background:#1d1c24 !important; border:1px solid #555064 !important; border-radius:14px !important;
+  box-shadow:0 20px 60px #0007 !important; animation:none !important;
+}
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-message--fresh {
+  background:#2b2934 !important; color:#f5f2fa !important; border:1px solid #8e7fb7 !important;
+  box-shadow:0 0 12px #ac94e83b !important; animation:none !important;
+}
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-message--you,
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-panel.alyxa-panel .alyxa-composer > button { background:#665b94 !important; color:#fff !important; }
+:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .alyxa-welcome.alyxa-welcome { border-left-color:#ad9adb !important; animation:ref-welcome-in .35s ease both !important; }
+/* Original supplied artwork appears as product artwork, not as an implied partnership. */
+.fh-product img.fh-product__art { width:calc(100% + 48px); height:145px; max-width:none; object-fit:cover; margin:-24px -24px 20px; border-radius:5px 5px 0 0; }
+.fh-product__art + div { min-height:18px; }
+.brand__mark { object-fit:contain; }
+/* Alerti: a restrained, dark Linear-inspired surface, while retaining its own copy and beta caveats. */
+.alerti-page { background:#101015 !important; color:#efedf5 !important; font-family:Inter,system-ui,sans-serif !important; }
+.alerti-page :is(.al-banner,.al-nav,.al-hero,.al-strip,.al-stats,.al-panel,.al-journey,.al-stage,.al-steps,.al-scale,.al-faq,.al-cta,.al-footer,.al-quote,.al-bigquote) { background:#101015 !important; color:#efedf5 !important; border-color:#2e2d39 !important; box-shadow:none !important; }
+.alerti-page :is(h1,h2,h3,h4,strong,b) { color:#f3f1f8 !important; letter-spacing:-.035em; }
+.alerti-page :is(p,li,small) { color:#aaa8b7 !important; }
+.alerti-page :is(.al-hero h1 em,.al-kicker,.al-tag,.al-hero__eyebrow) { color:#b8a7ef !important; background:none !important; font-style:normal; }
+.alerti-page :is(.al-brand__logo) { display:block; width:165px; height:auto; max-width:100%; }
+.alerti-page :is(.al-solid,.al-soft,.al-ghost) { border:1px solid #514b65 !important; background:#262333 !important; color:#f7f5fc !important; border-radius:8px !important; box-shadow:none !important; }
+.alerti-page .al-solid { background:#7061ad !important; border-color:#7061ad !important; }
+.alerti-page :is(.al-craft-window,.al-deploy,.al-generate,.al-scale__cards > *, .al-faq__list > *, .al-strip__item) { background:#1b1a23 !important; border:1px solid #353342 !important; color:#efedf5 !important; box-shadow:none !important; }
+.alerti-page :is(.al-craft-window__top,.al-craft-window__body,.al-craft-window__main,.al-craft-window__body aside,.al-craft-window__cards > div,.al-craft-window__activity,.al-deploy__side,.al-deploy__main,.al-deploy__row,.al-deploy__code) { background:#22212b !important; color:#eae8f2 !important; border-color:#383644 !important; }
+.alerti-page :is(.al-hero__decor,.al-panel__orbs,.al-orbs) { display:none !important; }
+.alerti-page :is(a,button) { transition:color .2s, background-color .2s, border-color .2s; }
+/* Alerti: restrained dark product UI, inspired by the supplied reference. */
+.alerti-page .al-hero { isolation:isolate; background:radial-gradient(ellipse at 50% 32%, #202037 0%, #111116 49%, #09090c 80%) !important; padding-top:110px !important; }
+.alerti-page .al-hero::before { background:repeating-radial-gradient(ellipse at 50% 62%, transparent 0 110px, #ffffff05 112px 145px, transparent 147px 205px) !important; }
+.alerti-page :is(h1,h2,h3,h4,.al-craft-window__heading strong) { font-family:Inter,system-ui,sans-serif !important; font-weight:550 !important; }
+.alerti-page .al-hero h1 { font-size:clamp(48px,6vw,78px) !important; line-height:1.06 !important; max-width:900px; }
+.alerti-page .al-hero h1 em { color:#a99aec !important; }
+.alerti-page .al-hero > p { color:#b5b3c1 !important; }
+.alerti-page .al-hero__note { color:#a7a4b3 !important; }
+.alerti-page :is(.al-nav__links a,.al-ghost,.al-banner span,.al-strip__item,.al-link) { color:#d1cedb !important; }
+.alerti-page .al-banner { background:#191820 !important; }
+.alerti-page .al-nav { max-width:1200px; margin:auto; }
+.alerti-page .al-craft-window { border-radius:14px 14px 0 0; box-shadow:0 28px 100px #000b !important; }
+.alerti-page .al-craft-window__body aside .is-selected { color:#e0d8fc !important; background:#373246 !important; }
+.alerti-page :is(.al-craft-window__cards span,.al-craft-window__cards small,.al-craft-window__heading > span,.al-craft-window__activity span) { color:#a6a2b5 !important; }
+.alerti-page :is(.al-feature-art,.al-stage:nth-of-type(n) .al-feature-art) { background:radial-gradient(circle at 50% 40%,#29263d,#15141c 75%) !important; border:1px solid #33313f; border-radius:14px; }
+.alerti-page :is(.al-feature-art__window,.al-feature-art__bar,.al-feature-art__head,.al-feature-art__rows,.al-feature-art__foot) { background:#21202a !important; color:#efedf5 !important; border-color:#3a3848 !important; box-shadow:none !important; }
+.alerti-page :is(.al-feature-art__rows > div,.al-feature-art__rows span,.al-feature-art__rows small,.al-feature-art__head small,.al-feature-art__foot span) { color:#b9b5c7 !important; border-color:#3a3848 !important; }
+.alerti-page :is(.al-feature-art__shape) { opacity:.14; }
+.alerti-page :is(.al-steps__grid,.al-scale__grid,.al-scale__cards article,.al-tools,.al-faq__list button,.al-generate__reply) { background:#191820 !important; color:#efedf5 !important; border-color:#353342 !important; }
+.alerti-page :is(.al-tools h2,.al-tools h2 em,.al-journey h2 em,.al-stage h3 em,.al-steps h2 em,.al-scale h2 em) { color:#b7a7ee !important; font-style:normal; }
+.alerti-page .al-tools p { color:#aaa8b7 !important; }
+.alerti-page :is(.al-faq__list button,.al-tools__control) { color:#e9e6f1 !important; }
+@media(max-width:560px) { .alerti-page .al-hero { padding-top:72px !important; }.alerti-page .al-brand__logo { width:125px; }.alerti-page .al-hero h1 { font-size:clamp(39px,10vw,55px) !important; } }
+/* The supplied Syndock visual is a wide reference, not a small icon. */
+.marketify-story__mark img,.marketify-art__brand img { width:100%; max-width:260px; height:auto; object-fit:contain; }

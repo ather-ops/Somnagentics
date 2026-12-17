@@ -11,19 +11,19 @@ export const MESSAGE_TEMPLATES: MessageTemplate[] = [
     id: "project",
     label: "Start a project",
     subject: "New project enquiry",
-    body: "Hi Atherva Automations team! I'm [Your Name] from [Business Name]. I'd like to discuss a project. My main business question is: [one line about your goal]. My data is currently in: [spreadsheets / till exports / invoices]. Please share the next steps.",
+    body: "Hi Somnagentics team! I'm [Your Name] from [Business Name]. I'd like to discuss a project. My main business question is: [one line about your goal]. My data is currently in: [spreadsheets / till exports / invoices]. Please share the next steps.",
   },
   {
     id: "diagnostic",
     label: "Book a diagnostic",
     subject: "Diagnostic request",
-    body: "Hi Atherva Automations team! I'd like to book a free 30-minute scoping call. Name: [Your Name]. Business: [Business Name]. Best time (IST): [e.g. Tue 11:00]. What I want to understand: [e.g. which products drive repeat sales].",
+    body: "Hi Somnagentics team! I'd like to book a free 30-minute scoping call. Name: [Your Name]. Business: [Business Name]. Best time (IST): [e.g. Tue 11:00]. What I want to understand: [e.g. which products drive repeat sales].",
   },
   {
     id: "question",
     label: "Quick question",
     subject: "A quick question",
-    body: "Hi Atherva Automations team! I have a quick question: [your question here]. You can reach me at [your email or phone]. Thanks!",
+    body: "Hi Somnagentics team! I have a quick question: [your question here]. You can reach me at [your email or phone]. Thanks!",
   },
 ];
 
@@ -110,7 +110,7 @@ export const SERVICES: Service[] = [
       { step: "03", title: "Review and deliver", detail: "Review the dashboard and deliver a private Streamlit link.", days: "By agreed scope" },
     ],
     specs: [["Delivery", "Streamlit Web App (private link)"], ["Basic dashboard", "2-3 days estimated"], ["Hosted access", "Engagement duration + 90 days"], ["Ownership", "Deliverables become yours upon full payment"]],
-    faqs: [{ q: "Is the link permanent?", a: "No. Dashboard and report links are deactivated after the engagement duration plus 90 days, in line with the published retention policy." }, { q: "Who owns the code?", a: "Delivered dashboards and reports become yours upon full payment. Atherva Automations retains the underlying analysis logic, code and templates." }],
+    faqs: [{ q: "Is the link permanent?", a: "No. Dashboard and report links are deactivated after the engagement duration plus 90 days, in line with the published retention policy." }, { q: "Who owns the code?", a: "Delivered dashboards and reports become yours upon full payment. Somnagentics retains the underlying analysis logic, code and templates." }],
   },
   {
     slug: "business-reporting", name: "Business Reporting", short: "Reporting", status: "live", eta: "Available now", icon: "document",
@@ -332,7 +332,7 @@ export const VALUES = [
 ];
 
 export const TIMELINE = [
-  { year: "2026", title: "Founded in India", detail: "Atherva Automations is established with one focus: clear, honest analysis and working automations for owner-managed businesses." },
+  { year: "2026", title: "Founded in India", detail: "Somnagentics is established with one focus: clear, honest analysis and working automations for owner-managed businesses." },
   { year: "2026", title: "Data Analysis launches", detail: "The Diagnostic and Analysis Sprint formats go live - fixed scope, written read-out, no analyst hire required." },
   { year: "2026", title: "All services live", detail: "Marketing intelligence, AI agents, RAG search and machine learning join the service offering." },
   { year: "Next", title: "Deeper automations", detail: "More workflows, more integrations, and longer-range forecasting as client data matures." },

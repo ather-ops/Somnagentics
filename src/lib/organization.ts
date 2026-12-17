@@ -1,12 +1,12 @@
 export const ORGANIZATION = {
-  name: "atherva automations",
-  companyName: "Atherva Automations",
+  name: "Somnagentics",
+  companyName: "Somnagentics",
   email: "helloatherva@gmail.com",
   assistant: "Alyxa",
   founded: "2026",
   hq: "India",
   country: "India",
-  legal: "Atherva",
+  legal: "Somnagentics",
   hours: "Monday-Saturday, 9:00 AM-9:00 PM IST",
   timezone: "Indian Standard Time (IST)",
   tagline: "Automation and analytics for growing businesses.",
@@ -14,7 +14,7 @@ export const ORGANIZATION = {
 
 export const TRIAL = {
   length: "3-7 days",
-  headline: "Try Atherva free for 3-7 days",
+  headline: "Try Somnagentics free for 3-7 days",
   promise:
     "We connect one data source, build your first dashboard, and show you exactly what your data is saying - before you pay anything.",
   includes: [

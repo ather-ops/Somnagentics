@@ -1,7 +1,7 @@
 import ReferenceDirection from "./pages/ReferenceDirection";
 import LinearDirection from "./pages/LinearDirection";
 import AthervaPreview from "./pages/AthervaPreview";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import EdgeTouch from "./components/EdgeTouch";
 import AlertiLanding from "./alerti/AlertiLanding";
@@ -48,6 +48,7 @@ import "./github-linear.css";
 import "./reference-theme.css";
 import "./reference-global.css";
 import "./pages/linear-site.css";
+import "./linear-polish.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
@@ -59,6 +60,11 @@ function MotionRoot() {
 function AnimatedRoutes() {
   const location = useLocation();
   return <div className="route-enter" key={location.pathname}><SiteRoutes /></div>;
+}
+
+function LegacyRolevityRedirect() {
+  const location = useLocation();
+  return <Navigate to={location.pathname.replace(/^\/atlas/, "/rolevity") + location.search + location.hash} replace />;
 }
 
 function SiteRoutes() {
@@ -76,8 +82,9 @@ function SiteRoutes() {
           <Route path="schedule" element={<MonitoringSchedulePage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>
-        <Route path="/atlas" element={<AtlasLanding />} />
-        <Route path="/atlas/app" element={<AtlasWorkspace />}>
+        <Route path="/atlas/*" element={<LegacyRolevityRedirect />} />
+        <Route path="/rolevity" element={<AtlasLanding />} />
+        <Route path="/rolevity/app" element={<AtlasWorkspace />}>
           <Route index element={<AtlasOverviewPage />} />
           <Route path="matches" element={<AtlasMatchesPage />} />
           <Route path="alerts" element={<AtlasAlertsPage />} />
@@ -93,7 +100,8 @@ function SiteRoutes() {
           <Route path="reference-direction" element={<ReferenceDirection />} />
           <Route path="linear-direction" element={<LinearDirection />} />
           <Route path="explore" element={<Home />} />
-          <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
+          <Route path="marketify" element={<Navigate to="/syndock" replace />} />
+          <Route path="syndock" element={<><h1 className="sr-only">Syndock</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
           <Route path="services" element={<ServicesIndex />} />
           <Route path="services/:slug" element={<ServiceDetail />} />
           <Route path="platform" element={<Platform />} />

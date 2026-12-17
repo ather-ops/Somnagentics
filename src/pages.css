@@ -148,7 +148,7 @@
 .pg-cred:hover { border-color: #a7c5ed; transform: translateY(-3px); }
 .pg-cred__head { display: flex; align-items: center; justify-content: space-between; gap: 13px; flex-wrap: wrap; }
 .pg-cred__name { font-size: 24px; letter-spacing: -1px; font-weight: 700; color: #31517f; }
-.pg-cred__status { display: flex; align-items: center; gap: 5px; background: #e4f6ec; color: #2f7d57; padding: 5px 8px; font-size: 8px; border-radius: 4px; }
+.pg-cred__status { display: flex; align-items: center; gap: 5px; background: #e8e4f6; color: #3f2f7d; padding: 5px 8px; font-size: 8px; border-radius: 4px; }
 .pg-cred__issuer { font-family: var(--font-mono); font-style: italic; font-size: 9px; color: #8298b6; margin-top: 16px; }
 .pg-cred__title { font-size: 15px; font-weight: 600; line-height: 1.45; color: #284871; margin-top: 7px; }
 .pg-cred__meta { display: grid; gap: 0; margin: 15px 0 0; border-top: 1px solid #e2eaf6; }
