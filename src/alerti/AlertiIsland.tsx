@@ -85,11 +85,7 @@ export default function AlertiIsland() {
     <div className="al-island-wrap" data-shown={visible ? "true" : "false"} data-compact={folded ? "true" : "false"}>
       <nav className="al-island" aria-label="Quick navigation">
         <Link to="/alerti" className="al-island__brand" aria-label="Alerti home" data-island-mark>
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
-            <path d="M4 7h8M4 12h5M4 17h7" />
-            <circle cx="16" cy="9" r="3.2" />
-            <path d="M13 18a4 4 0 0 1 7 0" />
-          </svg>
+          <img src="/images/branding/alerti-mark-new.png" width="20" height="20" alt="" />
         </Link>
 
         <span className="al-island__divider" aria-hidden="true" />

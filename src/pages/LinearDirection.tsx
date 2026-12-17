@@ -8,7 +8,7 @@ import { siGooglesheets, siSquare, siCalendly, siGmail, siMeta, siQuickbooks, si
 
 const tools = [{name:"Google Sheets",logo:siGooglesheets},{name:"Square",logo:siSquare},{name:"Calendly",logo:siCalendly},{name:"Gmail",logo:siGmail},{name:"Meta Ads",logo:siMeta},{name:"QuickBooks",logo:siQuickbooks},{name:"n8n",logo:siN8n},{name:"Zapier",logo:siZapier},{name:"Make",logo:siMake},{name:"Notion",logo:siNotion},{name:"Shopify",logo:siShopify},{name:"PostgreSQL",logo:siPostgresql},{name:"Python",logo:siPython},{name:"GitHub",logo:siGithub},{name:"Airtable",logo:siAirtable},{name:"Zoom",logo:siZoom},{name:"HubSpot",logo:siHubspot}];
 const products = [
-  {name:"alerti", status:"LIVE BETA", description:"Explore changes in accessible public Shopify catalogs, where configured.", to:"/alerti", image:"/images/branding/alerti.png"},
+  {name:"alerti", status:"LIVE BETA", description:"Explore changes in accessible public Shopify catalogs, where configured.", to:"/alerti", image:"/images/branding/alerti-new-cover.png"},
   {name:"Rolevity", status:"FRONTEND PREVIEW", description:"A career discovery experience in development, with sample jobs and local browser storage.", to:"/rolevity", image:"/images/branding/rolevity.png"},
   {name:"Syndock", status:"IN DEVELOPMENT", description:"A planned open-source approach to connected marketing workflows.", to:"/syndock", image:null},
 ];

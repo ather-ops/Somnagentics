@@ -71,7 +71,7 @@
 .fh :is(.fh-link,.fh-card-link) { color:#ffae78; }
 .fh :is(.fh-capability-grid > a,.fh-product-grid > *, .fh-steps article) { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
 .fh .fh-capability-grid > a,.fh .fh-product-grid > * { border-top:1px solid #473128 !important; }
-.fh .fh-product__art { display:none; }
+
 .fh :is(.fh-tools__visual,.fh-principles__art) { filter:hue-rotate(32deg) saturate(1.2); }
 .fh-dialog { background:#211713 !important; color:#f6e9df !important; border-color:#674334 !important; }
 /* An unboxed, readable sitemap rather than the former nested card. */
@@ -120,9 +120,9 @@
 :root body .policy-table-wrap :is(thead,tr,th,td) { background:transparent !important; border-color:#50372b !important; }
 /* Artwork is conceptual, not a product screenshot; product status remains in the copy. */
 .product-page--alerti .product-hero__line,.product-page--rolevity .product-hero__line,.product-page--syndock .product-hero__line { height:clamp(180px,25vw,340px); background-position:center; background-size:cover; border:0; }
-.product-page--alerti .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/alerti-cover.jpg'); }
+.product-page--alerti .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/alerti-secondary-cover.png'); }
 .product-page--rolevity .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/rolevity-cover.jpg'); }
-.product-page--syndock .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/syndock-cover.jpg'); }
+.product-page--syndock .product-hero__line { background-image:linear-gradient(90deg,#150e0b55,transparent),url('/images/branding/syndock-new-cover.png'); }
 /* The privacy/terms route uses its own unboxed document layout. */
 :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .policy-plain { width:min(1100px,calc(100% - 72px)); margin:auto; padding:80px 0 100px; color:#f4e9e1; }
 :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .policy-plain :is(.policy-layout,.policy-sidebar,.policy-document,.policy-organization,.policy-organization > div,.policy-section,.policy-subsection,.policy-site-note,.policy-table-wrap,.policy-plain__hero,.policy-plain__content,.policy-plain__closing) { background:transparent !important; background-image:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
@@ -283,27 +283,6 @@
 :root body .awork .awork-overview__art { display:none !important; }
 :root body .atlas-app .atw-progress { background:#3b302c !important; }
 :root body .atlas-app .atw-progress u { background:#f47a2c !important; }
-/* One stable, inset navigation island; the mobile menu remains outside the hero. */
-:root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-frame > .sl-header { width:min(1240px,calc(100% - 48px)); max-width:1240px; height:64px; min-height:64px; margin:12px auto 0; padding:0 20px !important; background:#1a1718 !important; border:1px solid #39312e !important; border-radius:10px !important; box-shadow:none !important; }
-:root body .site-frame > .sl-header .sl-nav { margin-left:auto; }
-:root body .site-frame > .sl-header .sl-header__cta { margin-left:auto; }
-:root body .site-frame > .sl-header .sl-mobile-nav { top:calc(100% + 8px); right:0; }
-.fh .fh-hero { min-height:620px; grid-template-columns:46% 54%; background:radial-gradient(ellipse at 80% 85%,#f67a30 0%,#9b2c16 33%,#321116 64%,#110d0e 94%) !important; }
-.fh .fh-hero__copy { padding:90px 20px 90px clamp(28px,6vw,78px); }
-.fh .fh-hero h1 { font-size:clamp(42px,4.8vw,68px); }
-.fh .fh-hero__art { min-height:620px; height:100%; background:transparent !important; overflow:hidden; }
-.fh .fh-hero__art::before { display:none; }
-.fh .fh-hero__art > span { color:#f7cfb3; }
-.hero-sculpture { position:absolute; inset:0; background:radial-gradient(ellipse at 50% 55%,#fb77303b,transparent 68%); }
-.hero-sculpture canvas { display:block; width:100%; height:100%; }
-@media(max-width:760px) {
- :root body:not(:has(.atlas-page, .atlas-app, .alerti-page, .alerti-topic-page, .awork)) .site-frame > .sl-header { width:calc(100% - 24px); padding:0 12px !important; gap:10px; }
- :root body .site-frame > .sl-header .sl-header__cta { margin-left:auto; }
- .fh .fh-hero { grid-template-columns:1fr; min-height:0; }
- .fh .fh-hero__copy { padding:64px 24px 10px; }
- .fh .fh-hero h1 { font-size:clamp(40px,10vw,56px); }
- .fh .fh-hero__art { min-height:340px; height:340px; }
-}
 /* Two seamless, card-free logo ribbons. Duplicates are hidden from assistive technology. */
 .fh .fh-tools { display:block; }
 .fh .fh-tools__marquee { margin-top:36px; }
@@ -338,3 +317,24 @@
  :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .company-marquee[data-moving="true"] .company-marquee__track:not(#never) { animation:logo-ribbon-flow 40s linear infinite !important; }
  :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .company-marquee[data-moving="true"]:is(:hover,:focus-within) .company-marquee__track:not(#never) { animation-play-state:paused !important; }
 }
+
+/* Visible product artwork, kept in a simple list rather than enclosed cards. */
+.fh .fh-product-grid .fh-product { grid-template-columns:minmax(160px,230px) minmax(0,1fr); column-gap:28px; align-items:start; }
+.fh .fh-product-grid .fh-product img.fh-product__art { display:block !important; width:100%; height:140px; max-width:230px; object-fit:cover; object-position:center; border:0; border-radius:0; }
+@media(max-width:600px) {
+ .fh .fh-product-grid .fh-product { grid-template-columns:1fr; gap:0; }
+ .fh .fh-product-grid .fh-product img.fh-product__art { grid-column:1; grid-row:auto; width:100%; height:auto; aspect-ratio:16/9; max-width:100%; margin:0 0 16px; }
+ .fh .fh-product-grid .fh-product > div,.fh .fh-product-grid .fh-product h3,.fh .fh-product-grid .fh-product p,.fh .fh-product-grid .fh-product b { grid-column:1; }
+}
+/* Supplied brand artwork: no cropped-off marks or framed navigation island. */
+.fh .fh-product-grid .fh-product img.fh-product__art { object-position:center; }
+.awork .awork-brand__logo { display:block; width:145px; max-width:100%; height:auto; object-fit:contain; }
+.awork .awork-brand > span { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.awork .awork-brand small { font-size:8px; letter-spacing:.1em; }
+.alerti-intro__brand { display:flex; align-items:center; gap:10px; }
+.alerti-intro__brand img { width:112px; height:auto; object-fit:contain; }
+.alerti-intro__brand span { margin-left:0; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame > .sl-header { background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame > .sl-header .sl-header__cta { padding:8px 0 !important; background:transparent !important; background-image:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:#ff9b5a !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame > .sl-header .sl-header__cta:hover { color:#ffbc8a !important; }
+.product-page .product-nav__action { background:transparent !important; background-image:none !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:#ff9b5a !important; }

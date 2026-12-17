@@ -12,7 +12,7 @@ const services: { icon: IconName; title: string; desc: string; to: string; color
   { icon: "chart", title: "AI & data intelligence", desc: "Turn data into practical insights for clearer business decisions.", to: "/services/machine-learning", color: "green" },
 ];
 const products = [
-  { name: "Alerti", tag: "LIVE BETA", description: "A clearer view of changes in accessible public Shopify catalogs.", image: "/images/branding/alerti-mark.png", to: "/alerti", className: "alerti" },
+  { name: "Alerti", tag: "LIVE BETA", description: "A clearer view of changes in accessible public Shopify catalogs.", image: "/images/branding/alerti-mark-new.png", to: "/alerti", className: "alerti" },
   { name: "Rolevity", tag: "IN DEVELOPMENT", description: "A preview of a more thoughtful career discovery experience.", image: "/images/atlas/atlas-mark.png", to: "/rolevity", className: "atlas" },
   { name: "Syndock", tag: "IN DEVELOPMENT", description: "An open-source vision for connected marketing workflows.", image: "/images/branding/syndock-reference.jpg", to: "/syndock", className: "marketify" },
 ];
