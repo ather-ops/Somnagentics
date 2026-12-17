@@ -1,3 +1,4 @@
+import ReferenceDirection from "./pages/ReferenceDirection";
 import LinearDirection from "./pages/LinearDirection";
 import AthervaPreview from "./pages/AthervaPreview";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
@@ -16,7 +17,7 @@ import SettingsPage from "./alerti/SettingsPage";
 import AtlasLanding from "./atlas/AtlasLanding";
 import { AtlasWorkspace, OverviewPage as AtlasOverviewPage, MatchesPage as AtlasMatchesPage, AlertsPage as AtlasAlertsPage, ApplicationsPage as AtlasApplicationsPage, SchedulePage as AtlasSchedulePage, ProfilePage as AtlasProfilePage, SettingsPage as AtlasSettingsPage, AgentPage as AtlasAgentPage } from "./atlas/AtlasWorkspace";
 import "./atlas/atlas.css";
-import { useScrollMotion } from "./components/Motion";
+import { useReferenceMotion, useScrollMotion } from "./components/Motion";
 import { useLocation } from "react-router-dom";
 import "./alerti/alerti-experience.css";
 import "./alerti/stores.css";
@@ -43,10 +44,14 @@ import "./alerti/topic-pages.css";
 import "./alerti/landing.css";
 import "./alerti/craft-reference.css";
 import "./alerti/playful-reference.css";
+import "./github-linear.css";
+import "./reference-theme.css";
+import "./reference-global.css";
 import "./pages/linear-site.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();
+  useReferenceMotion([pathname]);
   useScrollMotion([pathname]);
   return null;
 }
@@ -85,6 +90,7 @@ function SiteRoutes() {
         <Route element={<Layout />}>
           <Route path="atherva-preview" element={<AthervaPreview />} />
           <Route index element={<LinearDirection />} />
+          <Route path="reference-direction" element={<ReferenceDirection />} />
           <Route path="linear-direction" element={<LinearDirection />} />
           <Route path="explore" element={<Home />} />
           <Route path="marketify" element={<><h1 className="sr-only">Marketify</h1><MarketifySection /><ProductDetails product="marketify" /></>} />
