@@ -108,19 +108,21 @@ export function Sitemap() {
     { title: "Support", links: [["FAQ", "/faq"], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Sitemap", "/sitemap"]] },
   ];
   return (
-    <>
-      <PageHero eyebrow="SITEMAP" title="Every page on this site" lead="A complete index of the site, useful for finding a specific detail quickly." />
-      <Band>
-        <div className="pg-sitemap">
+    <div className="sitemap-page">
+      <header className="sitemap-page__intro">
+        <span>SITEMAP</span>
+        <h1>Every page on this site</h1>
+        <p>A complete index of the site, useful for finding a specific detail quickly.</p>
+      </header>
+      <section className="sitemap-index" aria-label="Site pages">
           {groups.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h2>{group.title}</h2>
               <ul>{group.links.map(([label, to]) => <li key={to + label}><Link to={to}>{label}</Link></li>)}</ul>
             </nav>
           ))}
-        </div>
-      </Band>
-    </>
+      </section>
+    </div>
   );
 }
 

@@ -8,6 +8,7 @@ export default function EdgeTouch() {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const handle = (event: PointerEvent) => {
       if (event.pointerType !== "touch" || !(event.target instanceof Element)) return;
+      if (event.target.closest(".resource-pages")) return;
       const surface = event.target.closest(selector);
       if (!surface) return;
       active?.classList.remove("edge-touched");

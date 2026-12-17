@@ -17,7 +17,7 @@ export function Platform() {
   const { openAlyxa } = useOutletContext<{ openAlyxa: () => void }>();
   const navigate = useNavigate();
   return (
-    <>
+    <div className="platform-page">
       <PageHero
         eyebrow="THE PLATFORM"
         title={<>Explore a working<br />sample dashboard.</>}
@@ -75,7 +75,7 @@ export function Platform() {
         primary={{ label: "Book a scoping call", to: "/contact" }}
         secondary={{ label: "Data Analysis service", to: "/services/data-analysis" }}
       />
-    </>
+    </div>
   );
 }
 
@@ -90,7 +90,7 @@ export function WorkIndex() {
       />
 
       <Band title="See our project presentations" lead="Four project presentations, available as PowerPoint files hosted on MediaFire.">
-        <div className="project-work-grid">{PROJECT_DEMOS.map((project) => <Link key={project.id} to={`/?demo=${project.id}`} className="pg-mini-card"><span className="pg-mini-card__tag">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="pg-mini-card__meta">POWERPOINT / MEDIAFIRE</span><span className="pg-service-card__link">Download presentation <Icon name="download" size={14} /></span></Link>)}</div>
+        <div className="project-work-grid">{PROJECT_DEMOS.map((project) => <Link key={project.id} to={`/explore?demo=${project.id}`} className="pg-mini-card"><span className="pg-mini-card__tag">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><span className="pg-mini-card__meta">POWERPOINT / MEDIAFIRE</span><span className="pg-service-card__link">Download presentation <Icon name="download" size={14} /></span></Link>)}</div>
       </Band>
 
       <div className="pg-notice">
