@@ -159,3 +159,20 @@
   border: 0 !important;
   box-shadow: none !important;
 }
+
+
+/* Product Intelligence uses plain white/orange text, never orange-filled cards. */
+.awork .alerti-products-page :is(.alerti-products-stats article,.alerti-product-list,.alerti-product-detail,.alerti-product-metrics article,.alerti-price-panel,.alerti-product-list__heading,.alerti-product-item,.alerti-product-item:hover,.alerti-product-item.is-selected,.alerti-range-tabs,.alerti-range-tabs button,.alerti-range-tabs button.is-active,.alerti-stock-pill,.alerti-stock-pill.is-in,.alerti-stock-pill.is-out) {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.awork .alerti-products-page :is(h1,h2,h3,h4,strong,.alerti-product-item__copy b) { color: #f5eee7 !important; }
+.awork .alerti-products-page :is(.alerti-products-heading h1 span,.alerti-overline,.alerti-product-item__copy b,.alerti-product-detail__identity a,.alerti-products-empty > a,.alerti-stock-pill,.alerti-stock-pill.is-in,.alerti-stock-pill.is-out,.alerti-range-tabs button.is-active) { color: #ff9a3c !important; }
+.awork .alerti-products-page :is(.alerti-product-list__heading,.alerti-product-item,.alerti-product-detail__top,.alerti-price-panel__footer) { border-color: #51402f !important; }
+.awork .alerti-products-page .alerti-product-item:is(:hover,.is-selected) { background: transparent !important; }
+.awork .alerti-products-page .alerti-product-item.is-selected { box-shadow: none !important; }
+.awork .alerti-products-page .alerti-product-item__placeholder { background: transparent !important; border: 0 !important; }
+.awork .alerti-products-page .alerti-price-panel { padding-left: 0; padding-right: 0; }
