@@ -129,3 +129,33 @@
 .awork .alerti-chart-grid,.awork .alerti-price-chart--directional .alerti-chart-grid { stroke: #51402f; }
 .awork .alerti-chart-label { fill: #c8b9a9; }
 .awork .alerti-chart-point { fill: #1d1915; }
+
+
+/* Keep the competitor list completely flat: only a divider separates stores. */
+.awork .alerti-stores-list {
+  width: min(100%, 820px) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.awork .alerti-store-row {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-bottom: 1px solid #51402f !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.awork .alerti-store-row:last-child { border-bottom: 0 !important; }
+.awork .alerti-store-status {
+  background: transparent !important;
+  border: 0 !important;
+  color: #ffad62 !important;
+}
+.awork .alerti-store-discover,
+.awork .alerti-store-remove {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
