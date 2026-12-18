@@ -51,6 +51,7 @@ import "./linear-polish.css";
 import "./pages/dark-pages.css";
 import "./alerti/workspace-dark.css";
 import "./fresh-design.css";
+import "./interaction-polish.css";
 
 function MotionRoot() {
   const { pathname } = useLocation();

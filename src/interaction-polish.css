@@ -1,0 +1,80 @@
+/* Restrained interactive motion, without moving layout or creating card borders. */
+.fh .fh-product__art, .fh .fh-principles__art img, .fh .fh-tools__visual img,
+.product-page .product-hero__line, .service-page__item, .awork-overview__card {
+  transition: transform .28s ease, filter .28s ease !important;
+  transform-origin:center;
+}
+@media (hover:hover) {
+ .fh .fh-product:is(:hover,:focus-visible) .fh-product__art,
+ .fh .fh-principles__art:hover img, .fh .fh-tools__visual:hover img,
+ .product-page .product-hero__line:hover { transform:scale(1.035) !important; filter:brightness(1.08); }
+ .service-page__item:hover, .awork-overview__card:hover { transform:translateY(-3px) !important; filter:brightness(1.12); }
+}
+.fh .fh-product:active .fh-product__art, .fh .fh-principles__art:active img { transform:scale(1.035) !important; }
+.fh .fh-principles__art { overflow:hidden; }
+@media (prefers-reduced-motion:reduce) { .fh .fh-product__art,.fh .fh-principles__art img,.fh .fh-tools__visual img,.product-page .product-hero__line,.service-page__item,.awork-overview__card { transition:none !important; transform:none !important; } }
+
+/* Alerti typography remains consistent across the landing, feature pages and workspace. */
+:root body :is(.product-page--alerti,.alerti-topic-page,.awork),
+:root body :is(.product-page--alerti,.alerti-topic-page,.awork) :is(h1,h2,h3,h4,p,span,a,button,input,select,textarea,label,small,strong,em,i) {
+ font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+ font-style:normal !important;
+}
+
+/* A small dimensional orange bot, with an accessible label instead of visible text. */
+:root body .alyxa-launcher.alyxa-launcher.alyxa-launcher {
+ width:64px !important; height:64px !important; min-width:64px !important; padding:0 !important;
+ display:grid !important; place-items:center !important; border:0 !important; border-radius:50% !important;
+ background:transparent !important; box-shadow:0 8px 22px #0007 !important; animation:none !important;
+}
+:root body .alyxa-launcher.alyxa-launcher.alyxa-launcher .alyxa-launcher__simple-icon { width:64px !important; height:64px !important; margin:0 !important; }
+:root body .alyxa-launcher.alyxa-launcher.alyxa-launcher:hover { transform:translateY(-3px) scale(1.04); }
+
+/* Alyxa: one quiet glass surface, messages in a clear vertical flow. */
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel.alyxa-panel {
+ background:rgba(31,20,15,.97) !important; background-image:none !important; color:#f8eee8 !important;
+ border:0 !important; border-radius:14px !important; box-shadow:0 18px 65px #000a !important; animation:none !important;
+}
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel :is(.alyxa-header,.alyxa-disclosure,.alyxa-feed,.alyxa-suggest-label,.alyxa-questions,.alyxa-composer,.alyxa-local-note,.alyxa-handoff) {
+ background:transparent !important; background-image:none !important; border:0 !important; box-shadow:none !important;
+}
+:root body .alyxa-panel.alyxa-panel .alyxa-feed { display:flex; flex-direction:column; gap:14px; min-height:110px; padding:16px; overflow-y:auto; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-message {
+ display:block; position:static; max-width:95%; margin:0; padding:12px 14px; color:#f9e9df !important;
+ background:rgba(255,150,79,.10) !important; background-image:none !important; border:0 !important; border-radius:10px !important;
+ box-shadow:none !important; animation:none !important; overflow-wrap:anywhere; line-height:1.6;
+}
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-message--you { align-self:flex-end; background:rgba(232,113,42,.23) !important; }
+:root body .alyxa-panel.alyxa-panel :is(.alyxa-header strong,.alyxa-message__text) { color:#fff1e8 !important; }
+:root body .alyxa-panel.alyxa-panel :is(.alyxa-header > div > span,.alyxa-disclosure,.alyxa-local-note,.alyxa-suggest-label) { color:#d4b8a8 !important; }
+:root body .alyxa-panel.alyxa-panel .alyxa-questions { display:flex; flex-wrap:wrap; gap:6px; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-questions > button { background:rgba(255,151,83,.09) !important; border:0 !important; box-shadow:none !important; color:#ffbf97 !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-composer > input { background:#271a14 !important; color:#fff4ec !important; border:0 !important; border-bottom:1px solid #8e5438 !important; border-radius:0 !important; box-shadow:none !important; }
+:root body .alyxa-panel.alyxa-panel .alyxa-composer > input::placeholder { color:#c7a998 !important; }
+:root body .alyxa-panel.alyxa-panel .alyxa-composer > button { background:#ee792e !important; border:0 !important; box-shadow:none !important; }
+:root body .alyxa-panel.alyxa-panel :is(.alyxa-handoff,.alyxa-citation) { color:#ffad76 !important; }
+:root body .alyxa-panel.alyxa-panel .icon-button { color:#ffdbc3 !important; background:transparent !important; border:0 !important; box-shadow:none !important; }
+
+/* Feature requests stay linear with clear field spacing and visible checkboxes. */
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .site-frame dialog.marketify-modal .marketify-form { gap:22px; }
+:root body .site-frame dialog.marketify-modal .marketify-form__row { gap:20px; }
+:root body .site-frame dialog.marketify-modal .marketify-form label { min-width:0; line-height:1.5; }
+:root body .site-frame dialog.marketify-modal .marketify-form__section i { display:none; }
+:root body .site-frame dialog.marketify-modal .marketify-features > div { gap:12px 18px; }
+:root body .site-frame dialog.marketify-modal .marketify-features label { min-height:24px; align-items:flex-start; line-height:1.45; }
+:root body .site-frame dialog.marketify-modal .marketify-features label span { min-width:0; overflow-wrap:anywhere; }
+:root body .site-frame dialog.marketify-modal .marketify-form :is(input:not([type=checkbox]),select,textarea) { min-height:42px; line-height:1.5; }
+:root body .site-frame dialog.marketify-modal .marketify-form select option { color:#f7eee8; background:#211610; }
+:root body .site-frame dialog.marketify-modal .marketify-form :is(input,select,textarea):focus-visible { outline:2px solid #ffab71 !important; outline-offset:3px; }
+@media(max-width:700px) { :root body .site-frame dialog.marketify-modal .marketify-form__row { grid-template-columns:1fr; gap:18px; } }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-composer > button { background:#ec792f !important; color:#24120b !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-composer > button:disabled { background:#6f3c22 !important; color:#e0b99f !important; opacity:.75; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-composer input:focus { outline:2px solid #ffad75 !important; outline-offset:2px !important; }
+@media (prefers-reduced-motion:reduce) { .fh .fh-product:active .fh-product__art,.fh .fh-principles__art:active img { transform:none !important; } }
+/* Alyxa floats freely; conversation entries read as a simple vertical thread. */
+:root body .alyxa-launcher.alyxa-launcher { box-shadow:none !important; }
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-message,
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-message--you {
+ background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:4px 0 !important;
+}
+:root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-message--you { color:#ffb785 !important; }

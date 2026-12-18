@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <defs><radialGradient id="orb" cx="32%" cy="19%" r="82%"><stop stop-color="#ffce91"/><stop offset=".35" stop-color="#ff9c48"/><stop offset=".76" stop-color="#ef6e1a"/><stop offset="1" stop-color="#a93b0c"/></radialGradient><linearGradient id="face" x2=".3" y2="1"><stop stop-color="#fffaf1"/><stop offset="1" stop-color="#ffddba"/></linearGradient></defs>
+ <circle cx="50" cy="48" r="44" fill="url(#orb)"/><ellipse cx="50" cy="50" rx="30" ry="26" fill="url(#face)"/><rect x="39" y="37" width="8" height="17" rx="4" fill="#ed721e" transform="rotate(-25 43 45)"/><rect x="58" y="32" width="8" height="17" rx="4" fill="#ed721e" transform="rotate(-25 62 40)"/><ellipse cx="36" cy="19" rx="16" ry="6" fill="#fff" opacity=".23"/>
+</svg>

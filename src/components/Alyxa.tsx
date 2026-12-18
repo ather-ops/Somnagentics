@@ -67,12 +67,7 @@ export default function Alyxa({ open, onOpen, onClose, onContact }: { open: bool
     <>
       {!open && (
         <button ref={launcher} type="button" onClick={onOpen} className="alyxa-launcher" aria-label="Open Alyxa, the Somnagentics assistant" aria-expanded={false} aria-controls="alyxa-panel">
-          <span className="alyxa-launcher__simple-icon"><img src="/images/branding/alyxa-mark.svg" alt="" /></span>
-          <span className="alyxa-launcher__copy">
-            <strong>Tap to ask Alyxa</strong>
-            <span>Site guide · ready</span>
-          </span>
-          <span className="alyxa-launcher__dot" />
+          <span className="alyxa-launcher__simple-icon"><img src="/images/branding/alyxa-orb.svg" alt="" /></span>
         </button>
       )}
       {open && <section id="alyxa-panel" className={`alyxa-panel ${typing || answering ? "alyxa-panel--answering" : ""}`} role="dialog" aria-modal="false" aria-label="Chat with Alyxa">
