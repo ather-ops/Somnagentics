@@ -168,3 +168,84 @@
   .alerti-store-discover { grid-column: 2; grid-row: 3; width: 100%; }
   .alerti-store-remove { grid-column: 2; grid-row: 4; width: 100%; }
 }
+
+
+/* Minimal competitor list: plain rows, no cards, fills, or shadows. */
+.alerti-stores-list {
+  display: block !important;
+  width: min(100%, 820px);
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.alerti-store-row,
+.awork .alerti-store-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px 18px;
+  min-width: 0;
+  padding: 15px 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #51402f !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.alerti-store-row:last-child { border-bottom: 0 !important; }
+.alerti-store-row__icon { display: none !important; }
+.alerti-store-row__details {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px !important;
+  min-width: 0;
+}
+.alerti-store-row__details strong { font-size: 14px; }
+.alerti-store-row__details a { max-width: 100%; }
+.alerti-store-row__details small { font-size: 11px; }
+.alerti-store-status {
+  justify-self: end;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #ffad62 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+.alerti-store-discover,
+.alerti-store-remove {
+  min-height: 0 !important;
+  padding: 4px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #ffad62 !important;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+.alerti-store-remove { color: #c9a58b !important; }
+.alerti-store-discover:hover:not(:disabled),
+.alerti-store-remove:hover:not(:disabled) {
+  background: transparent !important;
+  color: #ffd0a8 !important;
+  text-decoration: underline;
+}
+@media (max-width: 640px) {
+  .alerti-stores-list { width: 100%; }
+  .alerti-store-row,
+  .awork .alerti-store-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 12px;
+    padding: 14px 0 !important;
+  }
+  .alerti-store-row__details { grid-column: 1 / -1; }
+  .alerti-store-status { grid-column: 1; justify-self: start; }
+  .alerti-store-discover { grid-column: 1; justify-self: start; }
+  .alerti-store-remove { grid-column: 2; justify-self: end; }
+}
