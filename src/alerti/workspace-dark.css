@@ -59,3 +59,73 @@
 .awork :is(.alerti-store-form label,.alerti-recipient-form label) { color:#e7e0e8 !important; font-size:13px; }
 .awork :is(.awork-nav a,.awork-sidebar__bottom p) { line-height:1.5; }
 .awork :is(button:disabled,input:disabled,select:disabled) { cursor:not-allowed; opacity:.65; }
+
+
+/* Alerti orange-on-charcoal theme. Keep the workspace dark and use orange as its
+   single action/accent color instead of the previous rose/plum palette. */
+.awork {
+  --aw-ink: #f5eee7;
+  --ink: #f5eee7;
+  --muted: #c0b3a7;
+  --faint: #a99a8d;
+  background: #11100f !important;
+  color: #f5eee7 !important;
+}
+.awork .awork-main { background: #11100f !important; color: #f5eee7 !important; }
+.awork .awork-sidebar { background: #191511 !important; border-color: #3b2d22 !important; }
+.awork :is(.alerti-stores-heading,.awork-overview__hero) {
+  background: #1d1915 !important;
+  border-color: #493526 !important;
+}
+.awork :is(.alerti-stores-heading__summary,.alerti-stores-panel,.alerti-stores-list,.alerti-stores-empty,
+ .alerti-products-stats article,.alerti-product-metrics article,.alerti-products-empty,.alerti-products-blocked,
+ .alerti-product-list,.alerti-product-detail,.alerti-price-panel,.alerti-recipient-card,.alerti-recipient-info,
+ .alerti-report-card,.alerti-dashboard-panel,.alerti-dashboard-stats article,.awork-empty) {
+  background: #1d1915 !important;
+  border-color: #493a2d !important;
+  color: #f5eee7 !important;
+}
+.awork :is(.alerti-product-list__heading,.alerti-product-item,.alerti-store-row,.alerti-report-row) {
+  background: #201a15 !important;
+  border-color: #443528 !important;
+  color: #f5eee7 !important;
+}
+.awork :is(h1,h2,h3,h4,strong,.alerti-product-item__copy b,.alerti-stores-heading__summary strong) { color: #f5eee7 !important; }
+.awork :is(.alerti-stores-heading h1 em,.awork-overview h1 em,.alerti-dashboard-heading h1 span,
+ .alerti-products-heading h1 span,.alerti-reports-heading h1 span,.alerti-recipients-heading h1 span) {
+  color: #ff9a3c !important;
+}
+.awork :is(.alerti-stores-heading__symbol,.alerti-stores-icon,.alerti-store-row__icon,.alerti-recipient-icon,
+ .alerti-schedule-store__icon,.alerti-alert-event__icon,.awork-overview__card-icon,.alerti-product-item__placeholder) {
+  background: #382416 !important;
+  color: #ff9a3c !important;
+  border-color: #68401f !important;
+}
+.awork :is(input,select,textarea):focus { border-color: #e9822d !important; box-shadow: 0 0 0 3px #e9822d2a !important; }
+.awork :is(input,select,textarea,button,a):focus-visible { outline-color: #ff9a3c !important; }
+.awork :is(.alerti-store-form button,.alerti-stores-list-heading button,.alerti-store-remove,.alerti-store-verify,.alerti-store-discover,
+ .alerti-products-refresh,.alerti-dashboard-refresh,.alerti-reports-heading button,.alerti-settings-footer button,
+ .alerti-recipient-form button,.alerti-schedule-time button,.alerti-schedule-toggle,.awork-overview__actions a) {
+  background: #c65d13 !important;
+  color: #fffaf5 !important;
+  border: 1px solid #e17a2b !important;
+}
+.awork :is(.alerti-store-form button,.alerti-stores-list-heading button,.alerti-store-remove,.alerti-store-verify,.alerti-store-discover,
+ .alerti-products-refresh,.alerti-dashboard-refresh,.alerti-reports-heading button,.alerti-settings-footer button,
+ .alerti-recipient-form button,.alerti-schedule-time button,.alerti-schedule-toggle,.awork-overview__actions a):hover:not(:disabled) {
+  background: #e0711c !important;
+  border-color: #ff9a3c !important;
+}
+.awork :is(.alerti-store-status,.alerti-stores-count,.alerti-recipient-state,.alerti-stock-pill,.alerti-settings-saved,.alerti-settings-status) {
+  background: #382416 !important;
+  color: #ffc184 !important;
+  border-color: #75451f !important;
+}
+.awork :is(.alerti-store-row__details a,.alerti-product-detail__identity a,.alerti-products-empty > a,.alerti-product-item__copy b) {
+  color: #ffad62 !important;
+}
+.awork .alerti-product-item:is(:hover,.is-selected) { background: #302115 !important; }
+.awork .alerti-product-item.is-selected { box-shadow: inset 3px 0 #ff9a3c !important; }
+.awork .alerti-chart-grid,.awork .alerti-price-chart--directional .alerti-chart-grid { stroke: #51402f; }
+.awork .alerti-chart-label { fill: #c8b9a9; }
+.awork .alerti-chart-point { fill: #1d1915; }
