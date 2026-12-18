@@ -80,3 +80,54 @@
 .alerti-price-chart__legend i.is-down{background:#dc5555}
 .alerti-price-chart__legend i.is-up{background:#3b2399}
 @media(max-width:620px){.alerti-price-chart__legend{justify-content:center}.alerti-price-panel__heading{flex-direction:column}.alerti-range-tabs{max-width:100%;overflow-x:auto}}
+
+
+/* Product Intelligence: plain typography, no cards or orange highlight blocks. */
+.alerti-products-page .alerti-products-stats article,
+.alerti-products-page .alerti-product-list,
+.alerti-products-page .alerti-product-detail,
+.alerti-products-page .alerti-product-metrics article,
+.alerti-products-page .alerti-price-panel {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.alerti-products-page .alerti-products-stats,
+.alerti-products-page .alerti-product-metrics { gap: 18px; }
+.alerti-products-page .alerti-products-stats article,
+.alerti-products-page .alerti-product-metrics article { padding: 12px 0; }
+.alerti-products-page .alerti-product-list { overflow: visible; }
+.alerti-products-page .alerti-product-list__heading,
+.alerti-products-page .alerti-product-item,
+.alerti-products-page .alerti-product-detail__top,
+.alerti-products-page .alerti-price-panel__footer {
+  background: transparent !important;
+  border-color: #51402f !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.alerti-products-page .alerti-product-item { padding: 12px 0; }
+.alerti-products-page .alerti-product-item:hover,
+.alerti-products-page .alerti-product-item.is-selected { background: transparent !important; }
+.alerti-products-page .alerti-product-item.is-selected { box-shadow: none !important; }
+.alerti-products-page .alerti-product-item img,
+.alerti-products-page .alerti-product-item__placeholder,
+.alerti-products-page .alerti-product-detail__identity > img { border-radius: 0; }
+.alerti-products-page .alerti-stock-pill,
+.alerti-products-page .alerti-stock-pill.is-in,
+.alerti-products-page .alerti-stock-pill.is-out {
+  padding: 0;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.alerti-products-page .alerti-range-tabs { background: transparent !important; border-radius: 0; }
+.alerti-products-page .alerti-range-tabs button,
+.alerti-products-page .alerti-range-tabs button.is-active {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0;
+}
