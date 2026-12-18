@@ -65,12 +65,9 @@ export default function StoresPage() {
       const verificationMessage = payload.verified_count === 1
         ? "Competitor verified as an accessible Shopify store."
         : "Competitor could not be verified. See the diagnostic under the store below.";
-      // Backend messages already end in punctuation; don't produce "saved..".
-      const emailText = (payload.email_message || "email delivery is not configured")
-        .trim().replace(/[.!?\s]+$/, "");
       const emailMessage = payload.email_sent
         ? ` Confirmation email accepted by the email provider for ${payload.report_email || reportEmail.trim()}.`
-        : ` Confirmation email was not confirmed: ${emailText}.`;
+        : " Confirmation email was not confirmed. Email delivery may be limited by workspace configuration.";
       setNotice(`${payload.message || verificationMessage}${emailMessage}`);
       setNoticeIsError(payload.email_sent !== true || payload.verified_count !== 1);
       if (typeof payload.email_sender_warning === "string") setSenderWarning(payload.email_sender_warning);
@@ -173,7 +170,7 @@ export default function StoresPage() {
       </form>
     </div>
     {error && <div className="alerti-stores-message is-error" role="alert">{error}</div>}
-    {senderWarning && <div className="alerti-stores-message is-error" role="alert"><strong>Email delivery blocked:</strong> {senderWarning}</div>}
+    {senderWarning && <div className="alerti-stores-message is-error" role="alert">Email delivery may be limited by your workspace configuration.</div>}
     {notice && <div className={noticeIsError ? "alerti-stores-message is-error" : "alerti-stores-message"} role={noticeIsError ? "alert" : "status"}>{notice}</div>}
     <div className="alerti-stores-list-heading"><div><h2>Your competitors</h2><p>{loading || error ? "Verification status unavailable." : `${verifiedCount} of ${stores.length} stores verified.`}</p></div><button type="button" onClick={() => void loadStores()} disabled={loading} aria-label="Refresh stores"><Icon name="arrow" size={16} /> Refresh</button></div>
     {loading ? <div className="alerti-stores-empty">Loading your private competitor list...</div> : error && stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="info" size={25} /><h3>Couldn’t load competitors</h3><p>Check your connection and try refresh. Your list may still be available in your workspace.</p></div> : stores.length === 0 ? <div className="alerti-stores-empty"><Icon name="box" size={25} /><h3>No competitors added yet</h3><p>Add your first competitor above. Alerti will save it privately to this workspace.</p></div> :

@@ -14,13 +14,6 @@
 .fh .fh-principles__art { overflow:hidden; }
 @media (prefers-reduced-motion:reduce) { .fh .fh-product__art,.fh .fh-principles__art img,.fh .fh-tools__visual img,.product-page .product-hero__line,.service-page__item,.awork-overview__card { transition:none !important; transform:none !important; } }
 
-/* Alerti typography remains consistent across the landing, feature pages and workspace. */
-:root body :is(.product-page--alerti,.alerti-topic-page,.awork),
-:root body :is(.product-page--alerti,.alerti-topic-page,.awork) :is(h1,h2,h3,h4,p,span,a,button,input,select,textarea,label,small,strong,em,i) {
- font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
- font-style:normal !important;
-}
-
 /* A small dimensional orange bot, with an accessible label instead of visible text. */
 :root body .alyxa-launcher.alyxa-launcher.alyxa-launcher {
  width:64px !important; height:64px !important; min-width:64px !important; padding:0 !important;
@@ -78,3 +71,38 @@
  background:transparent !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; padding:4px 0 !important;
 }
 :root body:not(:has(.atlas-page,.atlas-app,.alerti-page,.alerti-topic-page,.awork)) .alyxa-panel.alyxa-panel .alyxa-message--you { color:#ffb785 !important; }
+/* Orange, accessible checkbox controls rather than the browser's white tick. */
+:root body .site-frame dialog.marketify-modal .marketify-form input[type="checkbox"] {
+ appearance:none !important; -webkit-appearance:none !important; position:relative !important;
+ width:18px !important; height:18px !important; min-width:18px !important; margin:2px 0 0 !important;
+ opacity:1 !important; background:#211610 !important; border:1px solid #b66b3d !important;
+ border-radius:4px !important; box-shadow:none !important; flex:0 0 18px; cursor:pointer;
+}
+:root body .site-frame dialog.marketify-modal .marketify-form input[type="checkbox"]:checked::after {
+ content:""; position:absolute; left:5px; top:2px; width:5px; height:9px;
+ border:solid #ff984e; border-width:0 2px 2px 0; transform:rotate(45deg);
+}
+:root body .site-frame dialog.marketify-modal .marketify-form input[type="checkbox"]:focus-visible { outline:2px solid #ffab71 !important; outline-offset:3px; }
+:root body .site-frame dialog.marketify-modal .marketify-form .marketify-consent { gap:10px; align-items:flex-start; line-height:1.65 !important; }
+:root body .site-frame dialog.marketify-modal .marketify-form .marketify-consent span { min-width:0; }
+
+/* Play a warm confetti animation only after a confirmed server response. */
+:root body .site-frame dialog.marketify-modal .marketify-success { overflow:hidden; isolation:isolate; }
+:root body .site-frame dialog.marketify-modal .marketify-celebration { z-index:2; pointer-events:none; }
+:root body .site-frame dialog.marketify-modal .marketify-celebration i,
+:root body .site-frame dialog.marketify-modal .marketify-celebration i:nth-child(n) {
+ width:7px; height:12px; background:#ff8534; border-radius:2px; opacity:0;
+ animation:syndock-confetti 2.8s calc(var(--piece) * 55ms) ease-out forwards;
+}
+:root body .site-frame dialog.marketify-modal .marketify-celebration i:nth-child(3n) { width:7px; height:7px; border-radius:50%; background:#ffc28e; }
+:root body .site-frame dialog.marketify-modal .marketify-celebration i:nth-child(4n) { background:#e85b1b; }
+@keyframes syndock-confetti { 0% { opacity:0; transform:translateY(-20px) rotate(0deg); } 15% { opacity:1; } 100% { opacity:0; transform:translateY(360px) rotate(300deg); } }
+
+/* Keep a real keyboard-accessible control, but only the floating bot is visible. */
+:root body .alyxa-launcher.alyxa-launcher.alyxa-launcher { background:transparent !important; border:0 !important; box-shadow:none !important; }
+:root body .alyxa-launcher.alyxa-launcher.alyxa-launcher .alyxa-launcher__simple-icon { animation:alyxa-floating 4s ease-in-out infinite; transform-origin:center; }
+@keyframes alyxa-floating { 0%,100% { transform:translateY(0) rotate(-3deg); } 50% { transform:translateY(-7px) rotate(3deg); } }
+@media (prefers-reduced-motion:reduce) {
+ :root body .alyxa-launcher.alyxa-launcher.alyxa-launcher .alyxa-launcher__simple-icon { animation:none; }
+ :root body .site-frame dialog.marketify-modal .marketify-celebration i:nth-child(n) { animation:none; }
+}
