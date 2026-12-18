@@ -176,3 +176,29 @@
 .awork .alerti-products-page .alerti-product-item.is-selected { box-shadow: none !important; }
 .awork .alerti-products-page .alerti-product-item__placeholder { background: transparent !important; border: 0 !important; }
 .awork .alerti-products-page .alerti-price-panel { padding-left: 0; padding-right: 0; }
+
+
+/* Competitor actions are text links, not filled buttons. */
+.awork .alerti-stores-page :is(.alerti-stores-list-heading button,.alerti-store-row .alerti-store-discover,.alerti-store-row .alerti-store-remove,.alerti-store-row .alerti-store-verify) {
+  appearance: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  color: #ffad62 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 4px 0 !important;
+  font: inherit;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+.awork .alerti-stores-page .alerti-stores-list-heading button { color: #f5eee7 !important; }
+.awork .alerti-stores-page :is(.alerti-store-discover,.alerti-store-remove,.alerti-store-verify):hover:not(:disabled),
+.awork .alerti-stores-page .alerti-stores-list-heading button:hover:not(:disabled) {
+  background: transparent !important;
+  color: #ffd0a8 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-decoration: underline;
+}
+.awork .alerti-stores-page :is(.alerti-store-discover,.alerti-store-remove,.alerti-store-verify):disabled { opacity: .55; }
