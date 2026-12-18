@@ -136,7 +136,7 @@ export default function StoresPage() {
 
   function statusLabel(store: Store) {
     if (store.catalogue_status === "blocked" || store.verification_error?.startsWith("catalogue_blocked")) return "Catalogue needs attention";
-    if (store.status === "active" && store.platform === "shopify") return "Verified";
+    if (store.status === "active" && store.platform === "shopify") return "Active";
     if (store.verification_error === "catalogue_http_403_homepage_http_206_non_shopify_html") return "Access restricted";
     if (store.verification_error?.includes("non_shopify_")) return "Not identified";
     if (store.status === "error") return "Verification failed";
