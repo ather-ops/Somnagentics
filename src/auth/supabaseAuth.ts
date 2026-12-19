@@ -80,7 +80,7 @@ export async function signInWithGoogle() {
   const verifier = randomVerifier();
   const challenge = await sha256(verifier);
   sessionStorage.setItem(VERIFIER_KEY, verifier);
-  const redirectTo = `${window.location.origin}/auth/callback`;
+  const redirectTo = `${window.location.origin}/alerti/auth/callback`;
   const authUrl = new URL(`${url}/auth/v1/authorize`);
   authUrl.searchParams.set("provider", "google");
   authUrl.searchParams.set("redirect_to", redirectTo);
@@ -123,7 +123,7 @@ export async function signOut() {
 
 export async function sendPasswordReset(email: string) {
   const { url, key } = config();
-  const response = await fetch(`${url}/auth/v1/recover?redirect_to=${encodeURIComponent(`${window.location.origin}/auth/reset-password`)}`, {
+  const response = await fetch(`${url}/auth/v1/recover?redirect_to=${encodeURIComponent(`${window.location.origin}/alerti/auth/reset-password`)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: key },
     body: JSON.stringify({ email }),
