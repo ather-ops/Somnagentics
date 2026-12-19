@@ -33,8 +33,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await signOutRequest();
-    setSessionState(null);
+    try { await signOutRequest(); } finally { setSessionState(null); }
   }, []);
 
   const value = useMemo(() => ({ user: session?.user ?? null, loading, signOut, setSession }), [session, loading, signOut, setSession]);
