@@ -1,4 +1,6 @@
 import ReferenceDirection from "./pages/ReferenceDirection";
+import { AuthProvider } from "./auth/AuthProvider";
+import { AlertiAuthPage, AlertiAuthCallback, AlertiResetPassword, AlertiAuthGate } from "./alerti/AlertiAuth";
 import LinearDirection from "./pages/LinearDirection";
 import LinearHome from "./pages/LinearHome";
 import AthervaPreview from "./pages/AthervaPreview";
@@ -73,9 +75,13 @@ function LegacyRolevityRedirect() {
 function SiteRoutes() {
   return (
       <Routes>
+        <Route path="/alerti/login" element={<AlertiAuthPage initialMode="login" />} />
+        <Route path="/alerti/signup" element={<AlertiAuthPage initialMode="signup" />} />
+        <Route path="/alerti/auth/callback" element={<AlertiAuthCallback />} />
+        <Route path="/alerti/auth/reset-password" element={<AlertiResetPassword />} />
         <Route path="/alerti" element={<AlertiNew />} />
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
-        <Route path="/alerti/app" element={<Workspace />}>
+        <Route path="/alerti/app" element={<AlertiAuthGate><Workspace /></AlertiAuthGate>}>
           <Route index element={<WorkspacePlaceholder />} />
           <Route path="stores" element={<StoresPage />} />
           <Route path="products" element={<ProductIntelligencePage />} />
@@ -128,5 +134,5 @@ function SiteRoutes() {
 }
 
 export default function App() {
-  return <BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /></BrowserRouter>;
+  return <AuthProvider><BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /></BrowserRouter></AuthProvider>;
 }
