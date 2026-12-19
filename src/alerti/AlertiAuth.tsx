@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
 import { acceptRecoverySession, completeOAuth, sendPasswordReset, signIn, signInWithGoogle, signUp, updatePassword } from "../auth/supabaseAuth";
@@ -71,7 +71,7 @@ export function AlertiAuthPage({ initialMode = "login" }: { initialMode?: Mode }
           <form onSubmit={submit}>
             {mode==="signup"&&<label>Full name<input value={name} onChange={e=>setName(e.target.value)} placeholder="Your name" autoComplete="name" required /></label>}
             <label>Email address<input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Email address" autoComplete="email" required /></label>
-            {mode!=="forgot"&&<label>Password<div className="alerti-auth__password"><input type={showPassword?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password" autoComplete={mode==="signup"?"new-password":"current-password"} minLength={8} required /><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}><Icon name={showPassword?"eyeOff":"eye"} size={16}/></button></div></label>}
+            {mode!=="forgot"&&<label>Password<div className="alerti-auth__password"><input type={showPassword?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="Password" autoComplete={mode==="signup"?"new-password":"current-password"} minLength={8} required /><button type="button" onClick={()=>setShowPassword(v=>!v)} aria-label={showPassword?"Hide password":"Show password"}>{showPassword?"Hide":"Show"}</button></div></label>}
             {mode==="login"&&<button className="alerti-auth__forgot" type="button" onClick={()=>{setMode("forgot");setError("");setNotice("");}}>Forgot password?</button>}
             {error&&<p className="alerti-auth__message is-error" role="alert">{error}</p>}
             {notice&&<p className="alerti-auth__message is-notice" role="status">{notice}</p>}
@@ -98,7 +98,7 @@ export function AlertiResetPassword(){
  return <main className="alerti-auth alerti-auth--message"><form onSubmit={async e=>{e.preventDefault();setBusy(true);setError("");try{await updatePassword(password);setMessage("Password updated. You can now sign in.");setTimeout(()=>navigate("/alerti/login"),1200);}catch(err){setError(err instanceof Error?err.message:"Could not update password.");}finally{setBusy(false);}}}><img src="/images/branding/somnagentics-mark.png" alt=""/><h1>Choose a new password</h1><input type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="New password"/>{error&&<p className="alerti-auth__message is-error">{error}</p>}{message&&<p className="alerti-auth__message is-notice">{message}</p>}<button className="alerti-auth__submit" disabled={busy}>{busy?"Saving…":"Update password"}</button></form></main>;
 }
 
-export function AlertiAuthGate({children}:{children:React.ReactNode}){
+export function AlertiAuthGate({children}:{children:ReactNode}){
  const {user,loading}=useAuth();const location=useLocation();
  if(loading)return <main className="alerti-auth alerti-auth--message"><div><img src="/images/branding/somnagentics-mark.png" alt=""/><p>Checking your Alerti session…</p></div></main>;
  if(!user)return <Navigate to={"/alerti/login?next="+encodeURIComponent(location.pathname+location.search)} replace/>;
