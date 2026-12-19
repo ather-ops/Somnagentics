@@ -106,7 +106,7 @@ export default function Layout() {
         {!["/linear-direction", "/reference-direction"].includes(pathname) && <header className="masthead sl-header">
           <Link className="sl-brand" to="/" aria-label="Somnagentics home"><Brand /></Link>
           <nav className="sl-nav" aria-label="Main navigation">
-            <Link to="/services">Services</Link><Link to="/#fh-products">Products</Link>
+            <Link to="/services">Services</Link><Link to="/#fh-products">Products</Link><Link to="/login">Sign in</Link>
           </nav>
           <Link to="/contact" className="sl-header__cta">Start a project <Icon name="arrowUp" size={13} /></Link>
           <button type="button" className="sl-menu-button" aria-expanded={menuOpen} aria-controls="sl-mobile-nav" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen(value => !value)}><Icon name={menuOpen ? "close" : "menu"} size={21} /></button>
