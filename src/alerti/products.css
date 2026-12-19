@@ -131,3 +131,256 @@
   box-shadow: none !important;
   border-radius: 0;
 }
+
+
+/* Product Intelligence dashboard refresh: responsive, structured and orange-led. */
+.alerti-products-page {
+  width: 100%;
+  max-width: 1480px;
+  padding: clamp(20px, 3vw, 42px);
+  box-sizing: border-box;
+}
+.alerti-products-heading {
+  align-items: center;
+  margin-bottom: 24px;
+}
+.alerti-products-heading h1 {
+  font-size: clamp(30px, 3.6vw, 44px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.alerti-products-heading p {
+  max-width: 620px;
+  line-height: 1.65;
+}
+.alerti-products-refresh {
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+.alerti-products-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.alerti-products-page .alerti-products-stats article {
+  min-width: 0;
+  min-height: 112px;
+  align-content: space-between;
+  gap: 12px;
+  padding: 17px 19px;
+  border: 1px solid #493a2d !important;
+  border-radius: 14px !important;
+  background: linear-gradient(145deg, #282018, #1d1915) !important;
+}
+.alerti-products-stats span {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.alerti-products-stats strong {
+  font-size: clamp(25px, 2.6vw, 32px);
+  line-height: 1;
+}
+.alerti-products-layout {
+  grid-template-columns: minmax(260px, 330px) minmax(0, 1fr);
+  gap: 16px;
+}
+.alerti-products-page .alerti-product-list,
+.alerti-products-page .alerti-product-detail {
+  min-width: 0;
+  border: 1px solid #493a2d !important;
+  border-radius: 15px !important;
+  background: #1d1915 !important;
+  overflow: hidden;
+}
+.alerti-products-page .alerti-product-list__heading {
+  min-height: 54px;
+  padding: 15px 16px;
+  border-bottom: 1px solid #493a2d !important;
+}
+.alerti-product-list__heading strong { font-size: 13px; }
+.alerti-products-page .alerti-product-item {
+  min-height: 82px;
+  padding: 11px 13px;
+  border-bottom: 1px solid #382d23 !important;
+  background: transparent !important;
+  transition: background .16s ease;
+}
+.alerti-products-page .alerti-product-item:hover,
+.alerti-products-page .alerti-product-item.is-selected {
+  background: #2a2119 !important;
+}
+.alerti-products-page .alerti-product-item.is-selected {
+  box-shadow: inset 3px 0 #ff9a3c !important;
+}
+.alerti-product-item img,
+.alerti-product-item__placeholder {
+  width: 52px;
+  height: 56px;
+  border-radius: 9px;
+  background: #302416;
+}
+.alerti-product-item__copy strong {
+  font-size: 12px;
+  line-height: 1.4;
+}
+.alerti-product-item__copy b { font-size: 12px; }
+.alerti-products-page .alerti-product-detail {
+  padding: clamp(16px, 2vw, 24px);
+}
+.alerti-product-detail__top {
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 18px;
+}
+.alerti-product-detail__identity { gap: 15px; }
+.alerti-product-detail__identity > img {
+  width: 84px;
+  height: 88px;
+  border-radius: 11px;
+  background: #302416;
+}
+.alerti-product-detail__identity h2 {
+  font-size: clamp(17px, 2vw, 22px);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.alerti-products-page .alerti-stock-pill,
+.alerti-products-page .alerti-stock-pill.is-in,
+.alerti-products-page .alerti-stock-pill.is-out {
+  padding: 7px 10px;
+  border: 1px solid #75451f !important;
+  border-radius: 999px;
+  background: #382416 !important;
+  color: #ffc184 !important;
+  font-size: 10px;
+}
+.alerti-product-metrics {
+  gap: 12px;
+  margin: 18px 0;
+}
+.alerti-products-page .alerti-product-metrics article {
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid #493a2d !important;
+  border-radius: 12px !important;
+  background: #211b16 !important;
+}
+.alerti-product-metrics article strong {
+  font-size: clamp(19px, 2vw, 25px);
+  overflow-wrap: anywhere;
+}
+.alerti-product-metrics article small { line-height: 1.55; }
+.alerti-products-page .alerti-price-panel {
+  padding: 17px 16px 12px;
+  border: 1px solid #493a2d !important;
+  border-radius: 13px !important;
+  background: #1a1713 !important;
+}
+.alerti-price-panel__heading {
+  align-items: center;
+  flex-wrap: wrap;
+}
+.alerti-price-panel__heading h3 { font-size: 15px; }
+.alerti-range-tabs {
+  flex-wrap: wrap;
+  padding: 3px;
+  border-radius: 9px;
+  background: #2a2119 !important;
+}
+.alerti-range-tabs button {
+  min-height: 32px;
+  padding: 7px 11px;
+  border-radius: 7px;
+}
+.alerti-range-tabs button.is-active {
+  background: #c65d13 !important;
+  color: #fffaf5 !important;
+  box-shadow: none !important;
+}
+.alerti-price-chart { min-width: 0; }
+.alerti-price-chart svg { min-height: 180px; }
+.alerti-price-panel__footer {
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+.alerti-products-page .alerti-products-empty {
+  border: 1px dashed #654324 !important;
+  border-radius: 14px !important;
+  background: #211b16 !important;
+}
+.alerti-products-page .alerti-products-empty > a {
+  color: #ffad62 !important;
+}
+@media (max-width: 1050px) {
+  .alerti-products-layout { grid-template-columns: minmax(0, 1fr); }
+  .alerti-products-page .alerti-product-list {
+    max-height: 330px;
+    overflow: auto;
+  }
+  .alerti-products-page .alerti-product-list__heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #1d1915 !important;
+  }
+  .alerti-products-page .alerti-product-detail { overflow: hidden; }
+}
+@media (max-width: 640px) {
+  .alerti-products-page { padding: 20px 14px 30px; }
+  .alerti-products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .alerti-products-heading h1 { font-size: clamp(28px, 8vw, 36px); }
+  .alerti-products-heading p { font-size: 12px; }
+  .alerti-products-refresh { min-height: 40px; }
+  .alerti-products-stats {
+    grid-template-columns: repeat(3, minmax(148px, 1fr));
+    gap: 9px;
+    margin: 0 -14px 19px;
+    padding: 0 14px 5px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+  }
+  .alerti-products-page .alerti-products-stats article {
+    min-height: 94px;
+    padding: 13px;
+    scroll-snap-align: start;
+  }
+  .alerti-products-stats span { font-size: 10px; }
+  .alerti-products-stats strong { font-size: 24px; }
+  .alerti-products-page .alerti-product-list { max-height: 290px; }
+  .alerti-products-page .alerti-product-list__heading { padding: 13px; }
+  .alerti-products-page .alerti-product-item { min-height: 72px; padding: 9px 11px; }
+  .alerti-product-item img,
+  .alerti-product-item__placeholder { width: 44px; height: 48px; }
+  .alerti-products-page .alerti-product-detail { padding: 14px; }
+  .alerti-product-detail__top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .alerti-product-detail__identity { align-items: flex-start; gap: 11px; }
+  .alerti-product-detail__identity > img { width: 64px; height: 68px; }
+  .alerti-product-detail__identity h2 { font-size: 16px; }
+  .alerti-product-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .alerti-products-page .alerti-product-metrics article { padding: 12px; }
+  .alerti-product-metrics article strong { font-size: 18px; }
+  .alerti-product-metrics article small { font-size: 10px; }
+  .alerti-products-page .alerti-price-panel { padding: 13px 10px 10px; }
+  .alerti-price-panel__heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .alerti-range-tabs { width: 100%; }
+  .alerti-range-tabs button { flex: 1; min-width: 0; padding: 7px 5px; font-size: 10px; }
+  .alerti-price-chart svg { min-height: 150px; }
+  .alerti-price-panel__footer { gap: 6px 12px; font-size: 9px; }
+}
+@media (max-width: 380px) {
+  .alerti-product-metrics { grid-template-columns: minmax(0, 1fr); }
+  .alerti-product-detail__identity > img { width: 54px; height: 58px; }
+}
