@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthProvider";
-import { completeOAuth, sendPasswordReset, signIn, signInWithGoogle, signUp, updatePassword } from "../auth/supabaseAuth";
+import { acceptRecoverySession, completeOAuth, sendPasswordReset, signIn, signInWithGoogle, signUp, updatePassword } from "../auth/supabaseAuth";
 import "./auth.css";
 
 type Mode = "login" | "signup" | "forgot";
@@ -92,5 +92,6 @@ export function ResetPasswordPage() {
   const [error,setError] = useState("");
   const [busy,setBusy] = useState(false);
   const navigate=useNavigate();
+  useEffect(() => { acceptRecoverySession().catch(err => setError(err instanceof Error ? err.message : "This reset link is invalid or expired.")); }, []);
   return <main className="sa-page sa-callback"><form className="sa-callback-card" onSubmit={async e=>{e.preventDefault();setBusy(true);setError("");setMessage("");try{await updatePassword(password);setMessage("Password updated. You can now sign in.");setTimeout(()=>navigate("/login"),1200);}catch(err){setError(err instanceof Error?err.message:"Could not update password.");}finally{setBusy(false);}}}><span className="sa-mark">S</span><h1>Choose a new password</h1><input className="sa-reset-input" type="password" minLength={8} required value={password} onChange={e=>setPassword(e.target.value)} placeholder="New password" />{error&&<p className="sa-message sa-error">{error}</p>}{message&&<p className="sa-message sa-notice">{message}</p>}<button className="sa-submit" disabled={busy}>{busy?"Saving...":"Update password"} <span>↗</span></button></form></main>;
 }
