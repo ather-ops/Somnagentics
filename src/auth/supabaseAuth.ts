@@ -139,3 +139,15 @@ export async function updatePassword(password: string) {
   if (!current?.access_token) throw new Error("Your reset link has expired. Request a new one.");
   await request("/user", { method: "PUT", body: JSON.stringify({ password }) }, current.access_token);
 }
+
+export async function acceptRecoverySession() {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+  const accessToken = params.get("access_token");
+  const refreshToken = params.get("refresh_token");
+  const type = params.get("type");
+  if (!accessToken || !refreshToken || type !== "recovery") return false;
+  const user = await request<AuthUser>("/user", { method: "GET" }, accessToken);
+  saveSession({ access_token: accessToken, refresh_token: refreshToken, expires_at: Number(params.get("expires_at")) || undefined, user });
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  return true;
+}
