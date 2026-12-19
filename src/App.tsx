@@ -1,4 +1,6 @@
 import ReferenceDirection from "./pages/ReferenceDirection";
+import { AuthProvider } from "./auth/AuthProvider";
+import { AuthPage, AuthCallbackPage, AccountPage, ResetPasswordPage } from "./pages/AuthPage";
 import LinearDirection from "./pages/LinearDirection";
 import LinearHome from "./pages/LinearHome";
 import AthervaPreview from "./pages/AthervaPreview";
@@ -73,6 +75,11 @@ function LegacyRolevityRedirect() {
 function SiteRoutes() {
   return (
       <Routes>
+        <Route path="/login" element={<AuthPage initialMode="login" />} />
+        <Route path="/signup" element={<AuthPage initialMode="signup" />} />
+        <Route path="/auth/callback" element={<AuthCallbackPage />} />
+        <Route path="/auth/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/account" element={<AccountPage />} />
         <Route path="/alerti" element={<AlertiNew />} />
         <Route path="/alerti/features/:slug" element={<FeaturePage />} />
         <Route path="/alerti/app" element={<Workspace />}>
@@ -128,5 +135,5 @@ function SiteRoutes() {
 }
 
 export default function App() {
-  return <BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /></BrowserRouter>;
+  return <AuthProvider><BrowserRouter><MotionRoot /><EdgeTouch /><AnimatedRoutes /></BrowserRouter></AuthProvider>;
 }
