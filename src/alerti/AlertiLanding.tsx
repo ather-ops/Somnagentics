@@ -125,8 +125,8 @@ export default function AlertiLanding() {
           <a href="#alerti-faq">FAQ</a>
         </nav>
         <div className="al-nav__actions">
-          <Link className="al-ghost" to="/alerti/app">Workspace</Link>
-          <Link className="al-solid" to="/alerti/app/stores">Add a competitor</Link>
+          <Link className="al-ghost" to="/alerti/login">Login</Link>
+          <Link className="al-solid" to="/alerti/login">Get started</Link>
         </div>
       </header>
 
@@ -137,7 +137,7 @@ export default function AlertiLanding() {
         <h1>Know your market.<br /><em>Notice what changes.</em></h1>
         <p data-motion="rise" data-delay="90">A clearer way to follow the public Shopify catalogs that matter to your business.</p>
         <div className="al-hero__actions" data-motion="rise" data-delay="160">
-          <Link to="/alerti/app" className="al-solid al-solid--lg">Explore the workspace <Icon name="arrow" size={14} /></Link>
+          <Link to="/alerti/login" className="al-solid al-solid--lg">Explore the workspace <Icon name="arrow" size={14} /></Link>
           <a href="#alerti-features" className="al-soft al-soft--lg">See the features</a>
         </div>
         <span className="al-hero__note" data-motion="fade" data-delay="230">Workspace availability depends on configuration</span>
