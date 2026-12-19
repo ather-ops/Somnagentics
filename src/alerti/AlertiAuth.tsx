@@ -48,11 +48,6 @@ export function AlertiAuthPage({ initialMode = "login" }: { initialMode?: Mode }
           <h1>{mode==="signup"?"A clearer view of your market.":"Stay ahead of what changes."}</h1>
           <p>Keep an eye on the public Shopify catalogs that matter to your business. Your market, made easier to understand.</p>
         </div>
-        <div className="alerti-auth__visual" aria-hidden="true">
-          <img src="/images/alerti/monitoring-3d.png" alt="" />
-          <span className="alerti-auth__visual-orbit alerti-auth__visual-orbit--one" />
-          <span className="alerti-auth__visual-orbit alerti-auth__visual-orbit--two" />
-        </div>
         <span className="alerti-auth__story-foot">NOTICE THE SIGNAL. UNDERSTAND THE SHIFT.</span>
       </aside>
       <section className="alerti-auth__form-side">
